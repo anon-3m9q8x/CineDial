@@ -403,3 +403,8 @@ body { font-size: 15px; line-height: 1.6; }
 .cd-status { color: var(--blue); font-weight: 600; margin: -6px 0 14px; }
 .cd-img { position: relative; }
 .cd-img:empty::after { content: "画像なし"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); font-size: 13px; }
+
+.cd-img.portrait { background: #222; }
+.cd-img.portrait::before { content: ""; position: absolute; inset: -20px; background: var(--bg-img) center / cover; filter: blur(18px) brightness(.75); }
+.cd-img.portrait img { position: relative; object-fit: contain; transform: none; }
+.cd-tile:hover .cd-img.portrait img { transform: scale(1.03); }

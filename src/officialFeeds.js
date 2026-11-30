@@ -5,7 +5,11 @@
 // - 公開予定作品：公式の公開日（日本時間）になったら、その日から「上映中」として表示する。
 // - 上映中作品の公開終了：公式データに終了日がないため、公式の上映中一覧から外れた時点で表示しない。
 // - 日付が変わったら（日本時間0時）キャッシュを無視して公式データを取り直す。
+import fs from 'node:fs/promises';
 import { jstDateStr } from './util.js';
+
+const GDCS_FILE = new URL('../data/gdcs.json', import.meta.url);
+const FILE_STALE_MS = 36 * 3600e3; // GitHub Actions の取得がこれより古ければ注意を表示
 
 const UA = 'CineDial/0.1 (+https://cinedial.onrender.com)';
 const TTL_MS = 6 * 3600e3;      // 正常時の再取得間隔
@@ -65,7 +69,20 @@ const SOURCES = [
     theaterId: 'gdcs-ikebukuro',
     name: 'グランドシネマサンシャイン 池袋',
     pageUrl: 'https://www.cinemasunshine.co.jp/theater/gdcs/movies/',
-    unsupported: '公式ページの作品一覧は画面上で組み立てられる形式のため、自動取得に対応していません。公式の作品一覧でご確認ください。',
+    upcomingPageUrl: 'https://www.cinemasunshine.co.jp/theater/gdcs/movies/',
+    note: '公式の作品一覧ページを1日2回読み取っています（GitHub Actions）。',
+    // scripts/scrape-gdcs.mjs が保存したファイルを読む
+    async load({ today, files }) {
+      const d = JSON.parse(await fs.readFile(files.gdcs || GDCS_FILE, 'utf8'));
+      if (!Array.isArray(d.now)) throw new Error('unexpected format');
+      const map = (m) => ({ id: String(m.id), title: m.title, subTitle: m.subTitle || '', director: '', cast: '', copyright: '', image: m.image || null, imageShape: 'portrait', formats: m.formats || [], url: m.url });
+      return {
+        films: d.now.map(map),
+        upcoming: (d.upcoming || []).map((m) => ({ ...map(m), releaseDate: m.releaseDate || null, releaseLabel: m.releaseLabel || null })),
+        fetchedAt: Date.parse(d.fetchedAt),
+        today,
+      };
+    },
   },
   {
     theaterId: 'tjoy-tokorozawa',
@@ -75,7 +92,7 @@ const SOURCES = [
   },
 ];
 
-export function createOfficialFeeds({ fetchImpl = globalThis.fetch, now = () => Date.now() } = {}) {
+export function createOfficialFeeds({ fetchImpl = globalThis.fetch, now = () => Date.now(), files = {} } = {}) {
   const state = new Map(); // theaterId -> { films, upcoming, fetchedAt, fetchedDay, error, nextAt, inflight, ended }
 
   async function getJson(url) {
@@ -95,10 +112,15 @@ export function createOfficialFeeds({ fetchImpl = globalThis.fetch, now = () => 
     st.inflight = (async () => {
       const today = jstDateStr(now());
       try {
-        const films = src.parse(await getJson(src.dataUrl));
-        let upcoming = st.upcoming;
-        if (src.upcomingUrl) {
-          try { upcoming = src.parseUpcoming(await getJson(src.upcomingUrl), today); } catch { /* 公開予定だけ失敗したら前回分を使う */ }
+        let films; let upcoming = st.upcoming; let fetchedAt = now();
+        if (src.load) {
+          ({ films, upcoming, fetchedAt } = await src.load({ today, files }));
+          if (now() - fetchedAt > FILE_STALE_MS) st.fileStale = true; else st.fileStale = false;
+        } else {
+          films = src.parse(await getJson(src.dataUrl));
+          if (src.upcomingUrl) {
+            try { upcoming = src.parseUpcoming(await getJson(src.upcomingUrl), today); } catch { /* 公開予定だけ失敗したら前回分を使う */ }
+          }
         }
         // 前回は上映中だったが今回の公式一覧にない作品＝公開終了
         if (st.films) {
@@ -106,7 +128,7 @@ export function createOfficialFeeds({ fetchImpl = globalThis.fetch, now = () => 
           const ended = st.films.filter((f) => !ids.has(f.id)).map((f) => ({ id: f.id, title: f.title, endedOn: today }));
           st.ended = [...ended, ...st.ended].slice(0, 100);
         }
-        Object.assign(st, { films, upcoming, fetchedAt: now(), fetchedDay: today, error: null, nextAt: now() + TTL_MS });
+        Object.assign(st, { films, upcoming, fetchedAt, fetchedDay: today, error: null, nextAt: now() + (src.load ? 10 * 60e3 : TTL_MS) });
       } catch (e) {
         Object.assign(st, { error: String(e.message || e), nextAt: now() + RETRY_MS });
       } finally {
@@ -134,8 +156,8 @@ export function createOfficialFeeds({ fetchImpl = globalThis.fetch, now = () => 
       const upcoming = (s.upcoming || []).filter((f) => !nowIds.has(f.id) && !(f.releaseDate && f.releaseDate <= today));
       out.push({
         theaterId: src.theaterId, name: src.name, pageUrl: src.pageUrl, upcomingPageUrl: src.upcomingPageUrl, note: src.note,
-        status: s.films ? (s.error ? 'stale' : 'ok') : 'error',
-        message: s.films ? (s.error ? '最新の取得に失敗したため、前回取得した一覧を表示しています。' : null) : '公式サイトから作品を取得できませんでした。公式サイトでご確認ください。',
+        status: s.films ? (s.error || s.fileStale ? 'stale' : 'ok') : 'error',
+        message: s.films ? (s.error || s.fileStale ? '最新の取得に失敗したため、前回取得した一覧を表示しています。' : null) : '公式サイトから作品を取得できませんでした。公式サイトでご確認ください。',
         fetchedAt: s.fetchedAt,
         films: [...(s.films || []), ...opened.map(({ releaseLabel, ...f }) => ({ ...f, openedOn: f.releaseDate }))],
         upcoming,
@@ -157,11 +179,11 @@ export function mergeFilms(sources, field = 'films') {
   for (const src of sources) {
     for (const f of src[field] || []) {
       const key = normTitle(f.title);
-      if (!map.has(key)) map.set(key, { id: `${src.theaterId}-${f.id}`, title: f.title, image: f.image, director: f.director, cast: f.cast, copyright: f.copyright, releaseDate: f.releaseDate || null, theaters: [] });
+      if (!map.has(key)) map.set(key, { id: `${src.theaterId}-${f.id}`, title: f.title, image: f.image, imageShape: f.image ? (f.imageShape || 'wide') : null, director: f.director, cast: f.cast, copyright: f.copyright, releaseDate: f.releaseDate || null, theaters: [] });
       const m = map.get(key);
-      m.image ||= f.image; m.director ||= f.director; m.cast ||= f.cast; m.copyright ||= f.copyright;
+      if (!m.image && f.image) { m.image = f.image; m.imageShape = f.imageShape || 'wide'; } m.director ||= f.director; m.cast ||= f.cast; m.copyright ||= f.copyright;
       if (f.releaseDate && (!m.releaseDate || f.releaseDate < m.releaseDate)) m.releaseDate = f.releaseDate;
-      m.theaters.push({ theaterId: src.theaterId, name: src.name, url: f.url, releaseDate: f.releaseDate || null });
+      m.theaters.push({ theaterId: src.theaterId, name: src.name, url: f.url, releaseDate: f.releaseDate || null, subTitle: f.subTitle || '', formats: f.formats || [] });
     }
   }
   return [...map.values()];

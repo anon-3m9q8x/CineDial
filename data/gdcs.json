@@ -1,0 +1,807 @@
+{
+  "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
+  "fetchedAt": "2026-11-30T12:37:07.004Z",
+  "now": [
+    {
+      "id": "2698",
+      "title": "魔法使いの夜",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2698/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
+      "formats": [
+        "4DX",
+        "SCREENX",
+        "ULTRA4DX",
+        "Dolby Vision+Atmos"
+      ]
+    },
+    {
+      "id": "2654",
+      "title": "デューン 砂の惑星PART2",
+      "subTitle": "※IMAX®リバイバル上映　11/27（金）～1週間限定",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2654/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Dune_Part_Two_jkt_4f607e96e9.webp",
+      "formats": [
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2653",
+      "title": "DUNE/デューン 砂の惑星",
+      "subTitle": "※IMAX®リバイバル上映　11/27（金）～1週間限定",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2653/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Dune_jkt_d38ce39222.webp",
+      "formats": [
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2633",
+      "title": "ワンダンス",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2633/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_FIX_b2014dcae0.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2606",
+      "title": "三代目 J SOUL BROTHERS 15TH ANNIVERSARY STADIUM LIVE \"JSB FOREVER ～ONE～\" THE MOVIE",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2606/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1127_JSB_8526122ba5.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "SCREENX",
+        "ULTRA4DX"
+      ]
+    },
+    {
+      "id": "2558",
+      "title": "映画『タコピーの原罪 -ありがとう、また明日-』",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2558/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_tkp_movie_KV_rgb_OL_biling_3f6906c91e.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ]
+    },
+    {
+      "id": "2546",
+      "title": "君の話",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2546/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1127_WEB_kimino_honposter_RGB_eb9ce04bb6.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2521",
+      "title": "ハウスメイド",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2521/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__27657013ad.webp",
+      "formats": [
+        "2D",
+        "R15+"
+      ]
+    },
+    {
+      "id": "2288",
+      "title": "【午前十時の映画祭16】ガス人間第1号",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2288/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_18_c76285ec46.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2622",
+      "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2622/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_11_12_2bd32d30a0.webp",
+      "formats": [
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2615",
+      "title": "劇場版『遊☆戯☆王THE DARK SIDE OF DIMENSIONS』リバイバル上映",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2615/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20260609_JPEG_2b7539a1eb.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2522",
+      "title": "魔法使いの夜",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2522/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2520",
+      "title": "装甲騎兵ボトムズ 灰色の魔女",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2520/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1023_70b454fa07.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2517",
+      "title": "ファーザー マザー シスター ブラザー",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2517/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__6930bf0176.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2483",
+      "title": "ないものねだりの君に光の花束を",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2483/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_9_3_7_5b8b9b16c7.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2631",
+      "title": "ゴジラ-0.0",
+      "subTitle": "※4DX版",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2631/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_261002_G_0_0_PLF_poster_4_DX_2babdbae99.webp",
+      "formats": [
+        "4DX"
+      ]
+    },
+    {
+      "id": "2565",
+      "title": "クリスマス・キャロル／3人のゴーストたち",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2565/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_CC_Japanese_Teaser_pos_199409b7ff.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2516",
+      "title": "大富豪になるための正しい殺し方",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2516/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0814_42a9da9467.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2507",
+      "title": "すべて真夜中の恋人たち",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2507/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_A_a378a37a34.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2209",
+      "title": "楽園追放 心のレゾナンス",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2209/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_KV_6_image_03e0d2d80f.webp",
+      "formats": [
+        "2D",
+        "Dolby Vision+Atmos"
+      ]
+    },
+    {
+      "id": "2538",
+      "title": "ヴェリティ／真実",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2538/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__bbb43dcb79.webp",
+      "formats": [
+        "2D",
+        "R15+"
+      ]
+    },
+    {
+      "id": "2490",
+      "title": "GROTESQQQUE -グロテスク-",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2490/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_GROTESQQQUE_KV_3491811100.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ]
+    },
+    {
+      "id": "2482",
+      "title": "Ｖシネクスト「仮面ライダーカブト20th 天を継ぐもの」",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2482/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20th_54b2f6efc2.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2435",
+      "title": "ゴジラ-0.0",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2435/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_G_0_0_Hon_poster_RGB_e9ba2aceb8.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2537",
+      "title": "クレイフェイス",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2537/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__0a4086f2e8.webp",
+      "formats": [
+        "2D",
+        "R15+"
+      ]
+    },
+    {
+      "id": "2512",
+      "title": "バイオハザード",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2512/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__b55a10eeec.webp",
+      "formats": [
+        "2D",
+        "R15+"
+      ]
+    },
+    {
+      "id": "2432",
+      "title": "汝、星のごとく",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2432/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__f27e81ae7d.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ]
+    },
+    {
+      "id": "2382",
+      "title": "ママがもうこの世界にいなくても　私の命の日記",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2382/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_mamaga_teaserposter_0414_6b0fdb87ec.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2360",
+      "title": "踊る大捜査線 N.E.W. メトロポリスを駆け抜けろ！",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2360/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_NEW_Poster_RGB_ff8cc1a003.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2307",
+      "title": "映画ちいかわ 人魚の島のひみつ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2307/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_09fa2f1088.webp",
+      "formats": [
+        "2D"
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "id": "2661",
+      "title": "VIVANT",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2661/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_VIVANT_65a3537fe8.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ],
+      "releaseDate": "2026-12-04",
+      "releaseLabel": "2026/12/04(金)公開"
+    },
+    {
+      "id": "2605",
+      "title": "お姉ちゃんの翠くん",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2605/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_pos_fix_RGB_light_0728_c0f86ea73e.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-04",
+      "releaseLabel": "2026/12/04(金)公開"
+    },
+    {
+      "id": "2472",
+      "title": "ビリーと魔法のはじまり",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2472/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_60f008744d.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "Dolby Vision+Atmos"
+      ],
+      "releaseDate": "2026-12-04",
+      "releaseLabel": "2026/12/04(金)公開"
+    },
+    {
+      "id": "1890",
+      "title": "落下の王国 4Kデジタルリマスター",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1890/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_K_f254dd9e04.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-04",
+      "releaseLabel": "2026/12/04(金)公開"
+    },
+    {
+      "id": "2289",
+      "title": "【午前十時の映画祭16】マタンゴ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2289/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_19_0cf0a68b90.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-11",
+      "releaseLabel": "2026/12/11(金)公開"
+    },
+    {
+      "id": "2634",
+      "title": "映画『機動戦士ガンダム 閃光のハサウェイ キルケーの魔女』",
+      "subTitle": "期間限定再上映",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__ece3a0ed18.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "Dolby Vision+Atmos"
+      ],
+      "releaseDate": "2026-12-11",
+      "releaseLabel": "2026/12/11(金)公開"
+    },
+    {
+      "id": "2613",
+      "title": "NORMAL／ノーマル",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2613/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_NORMAL_a3190c0bb7.webp",
+      "formats": [
+        "2D",
+        "R15+"
+      ],
+      "releaseDate": "2026-12-11",
+      "releaseLabel": "2026/12/11(金)公開"
+    },
+    {
+      "id": "2602",
+      "title": "Vシネクスト「超宇宙刑事ギャバン インフィニティVSライヤ」",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2602/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_V_VS_8fc6695904.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-11",
+      "releaseLabel": "2026/12/11(金)公開"
+    },
+    {
+      "id": "2559",
+      "title": "劇場版 薬屋のひとりごと 亡妃の秘宝",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2559/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_31d8f3c33e.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-11",
+      "releaseLabel": "2026/12/11(金)公開"
+    },
+    {
+      "id": "2684",
+      "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2684/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_top_lgh_bb71a7f334.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-18",
+      "releaseLabel": "2026/12/18(金)公開"
+    },
+    {
+      "id": "2599",
+      "title": "デューン 砂の惑星PART3",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2599/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_DUNE_PART_3_dune3_pos_f_hires_5cc494bf3b.webp",
+      "formats": [
+        "2D",
+        "IMAX",
+        "4DX",
+        "Dolby Vision+Atmos"
+      ],
+      "releaseDate": "2026-12-18",
+      "releaseLabel": "2026/12/18(金)公開"
+    },
+    {
+      "id": "2598",
+      "title": "シークレット・エージェント",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2598/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_11_17_AM_11_d5c9989c80.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ],
+      "releaseDate": "2026-12-18",
+      "releaseLabel": "2026/12/18(金)公開"
+    },
+    {
+      "id": "2510",
+      "title": "人生を変えたコント",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2510/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_10_30_FIX_a87db942f9.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-18",
+      "releaseLabel": "2026/12/18(金)公開"
+    },
+    {
+      "id": "2506",
+      "title": "アベンジャーズ／ドゥームズデイ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2506/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_ADD_PAYOFF_JPN_B1_RGB_fix_3fff79db74.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "SCREENX",
+        "ULTRA4DX",
+        "Dolby Vision+Atmos"
+      ],
+      "releaseDate": "2026-12-18",
+      "releaseLabel": "2026/12/18(金)公開"
+    },
+    {
+      "id": "2642",
+      "title": "映画『文豪ストレイドッグス DEAD APPLE』",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2642/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_DEAD_APPLE_ee764fd023.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
+      "id": "2617",
+      "title": "ジュマンジ／オープンワールド",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2617/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_Ver_6ff013bbca.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
+      "id": "2574",
+      "title": "巨頭ｵ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2574/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_6a5a35ff7f.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
+      "id": "2560",
+      "title": "SUKIYAKI 上を向いて歩こう",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2560/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_SUKIYAKI_WEB_4c446ea01c.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
+      "id": "2525",
+      "title": "BYE BYE LOVE 探偵はBARにいる",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2525/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_FIX_rgb_BBL_Main_Poster_lowres_f9bc0407e3.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
+      "id": "2290",
+      "title": "【午前十時の映画祭16】オペラ座の怪人",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2290/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20_41ec2616f9.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
+      "id": "2635",
+      "title": "ジョン・レノン＆オノ・ヨーコ：One to One",
+      "subTitle": "※IMAX®限定先行上映",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2635/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_B1_0101_IMAX_4ca78391cb.webp",
+      "formats": [
+        "IMAX",
+        "PG12"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
+      "id": "2618",
+      "title": "陽だまりの歌が聴こえる",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2618/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1_51f32faaa6.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
+      "id": "2601",
+      "title": "グリーンランド ―地球最後の希望―",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2601/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__4ccf595575.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
+      "id": "2580",
+      "title": "コロニー／群体",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2580/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__8ec6a6b283.webp",
+      "formats": [
+        "2D",
+        "IMAX",
+        "4DX",
+        "SCREENX",
+        "ULTRA4DX",
+        "PG12"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
+      "id": "2336",
+      "title": "スパイダーマン：（ブランド・ニュー）ブランド・ニュー・デイ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2336/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SMBNBND_JPN_poster_8495138391.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
+      "id": "2291",
+      "title": "【午前十時の映画祭16】レ・ミゼラブル",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2291/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_21_33af7f40c9.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
+      "id": "2659",
+      "title": "とびらをあけたら",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2659/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0108_27ee0de331.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
+      "id": "2644",
+      "title": "映画 九条の大罪",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2644/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_2_005647_RGB_173777160e.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
+      "id": "2665",
+      "title": "ビーキーパー2",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2665/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0115_2_f10d67cb2e.webp",
+      "formats": [],
+      "releaseDate": "2027-01-15",
+      "releaseLabel": "2027/01/15(金)公開"
+    },
+    {
+      "id": "2645",
+      "title": "劇場版「虎に翼」",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2645/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0115_f2d504388e.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-15",
+      "releaseLabel": "2027/01/15(金)公開"
+    },
+    {
+      "id": "2608",
+      "title": "機動戦士ガンダムSEED FREEDOM ZERO",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2608/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_GSFZ_TSR_B1_JPN_RGB_0824_small_baf98045ff.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-15",
+      "releaseLabel": "2027/01/15(金)公開"
+    },
+    {
+      "id": "2478",
+      "title": "アイカツスターズ！ ～星々のProgress～",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2478/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_asm_main_B1pos_RGB_3d9e5c51de.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
+      "id": "2627",
+      "title": "無用の人",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2627/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__4f98942d4f.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-29",
+      "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
+      "id": "2571",
+      "title": "フュリアス　怒りの頂上決戦(バトルロワイヤル)",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2571/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__6bd77b47ad.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ],
+      "releaseDate": "2027-01-29",
+      "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
+      "id": "2640",
+      "title": "映画『ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章』",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2640/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_261007_niji_movie03_KV_poster_B2_ol_33333ffea5.webp",
+      "formats": [],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2625",
+      "title": "ハッピーリスト",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2625/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_hpl_tsr_20260910_FIX_RGB_9b3f0b5557.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2544",
+      "title": "ghost／夜の果て",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2544/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0211_ghost_2_66104e2ca4.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-11",
+      "releaseLabel": "2027/02/11(木)公開"
+    },
+    {
+      "id": "2568",
+      "title": "劇場版『メダリスト』",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2568/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_260828_medalist_poster_B2_RGB_7e090ebc59.webp",
+      "formats": [],
+      "releaseDate": "2027-02-19",
+      "releaseLabel": "2027/02/19(金)公開"
+    },
+    {
+      "id": "2301",
+      "title": "機動警察パトレイバー EZY　File 3",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2301/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_File3_POSTER_ol_RGB_0805_1_WEB_5b2d78164c.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-03-05",
+      "releaseLabel": "2027/03/05(金)公開"
+    }
+  ]
+}

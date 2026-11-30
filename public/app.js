@@ -71,7 +71,10 @@ async function loadNowShowing() {
 }
 
 function filmImg(f, cls = 'poster') {
-  return `<span class="${cls}">${f.image ? `<img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>`;
+  if (!f.image) return `<span class="${cls}"></span>`;
+  // 縦長ポスターは切らずに全体を見せ、背景にぼかした同じ画像を敷く
+  if (f.imageShape === 'portrait') return `<span class="${cls} portrait" style="--bg-img:url('${esc(f.image)}')"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.removeAttribute('style');this.remove()"></span>`;
+  return `<span class="${cls}"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
 }
 
 const nsState = { q: '', mode: 'now' };
@@ -137,7 +140,7 @@ async function viewFilm(id) {
         <dl class="cd-dl">${f.director ? `<dt>監督</dt><dd>${esc(f.director)}</dd>` : ''}${f.cast ? `<dt>出演</dt><dd>${esc(f.cast)}</dd>` : ''}</dl>
         <h2 class="cd-label">映画館を選ぶ</h2>
         <ul class="cd-theaters">${f.theaters.map((t) => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener">
-          <span><b>${esc(t.name)}</b><span class="cd-sub">${soon ? `${t.releaseDate ? `${md(t.releaseDate)} 公開予定` : '公開予定'}・作品情報と前売りは公式サイトで` : '上映中・上映時刻と予約は公式サイトで'}</span></span><span class="cd-go">${soon ? '公式で作品情報を見る' : '公式で上映時刻を見る'} ${ICON.ext}</span></a></li>`).join('')}
+          <span><b>${esc(t.name)}</b>${t.formats?.length ? `<span class="cd-sub">${t.formats.map(esc).join('・')}</span>` : ''}${t.subTitle ? `<span class="cd-sub">${esc(t.subTitle)}</span>` : ''}<span class="cd-sub">${soon ? `${t.releaseDate ? `${md(t.releaseDate)} 公開予定` : '公開予定'}・作品情報と前売りは公式サイトで` : '上映中・上映時刻と予約は公式サイトで'}</span></span><span class="cd-go">${soon ? '公式で作品情報を見る' : '公式で上映時刻を見る'} ${ICON.ext}</span></a></li>`).join('')}
           ${others.map((x) => `<li class="muted-row"><a href="${esc(x.pageUrl)}" target="_blank" rel="noopener">
           <span><b>${esc(x.name)}</b><span class="cd-sub">上映状況を取得できません・公式サイトで確認</span></span><span class="cd-go">公式サイトを開く ${ICON.ext}</span></a></li>`).join('')}</ul>
         <p class="cd-src">外部サイト（映画館公式）へ移動します。予約とお支払いは公式サイトで行います。</p>
