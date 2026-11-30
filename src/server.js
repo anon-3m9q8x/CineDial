@@ -164,5 +164,5 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 3000);
   const { server } = createApp();
-  server.listen(port, () => console.log(`KOMA 映画予約サイト: http://localhost:${port}`));
+  server.listen(port, () => console.log(`Cinedial 映画予約サイト: http://localhost:${port}`));
 }

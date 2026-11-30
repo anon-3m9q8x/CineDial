@@ -231,7 +231,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
       await applyResult(tx, r, 'confirm');
     } catch {
       log(tx, 'theater.pending', '映画館の応答待ち。結果を照会します（再請求はしません）。');
-      if (!tx.mailedPending) { tx.mailedPending = true; mail(tx.email, '【KOMA】予約確認中のお知らせ', `お支払いを受け付けました。映画館での予約成立を確認しています。\n状況: ${txUrl(tx)}`, tx.id); }
+      if (!tx.mailedPending) { tx.mailedPending = true; mail(tx.email, '【Cinedial】予約確認中のお知らせ', `お支払いを受け付けました。映画館での予約成立を確認しています。\n状況: ${txUrl(tx)}`, tx.id); }
     }
     return { status: 200, body: { tx: txView(tx) } };
   }
@@ -246,7 +246,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
       tx.reservation = { no: r.reservationNo, ticketUrl: r.ticketUrl };
       log(tx, 'reservation.confirmed', `予約成立（公式予約番号 ${r.reservationNo}・${via}）`);
       const sh = showingInfo(tx.theaterId, tx.showingId);
-      mail(tx.email, `【KOMA】ご予約完了 ${sh.film.title} ${sh.date} ${sh.time}`,
+      mail(tx.email, `【Cinedial】ご予約完了 ${sh.film.title} ${sh.date} ${sh.time}`,
         `${theaterById(tx.theaterId).name} ${sh.screen}\n座席: ${tx.seats.join('・')}\nお支払い: ${yen(tx.amount)}\n公式予約番号: ${r.reservationNo}\nチケット: ${r.ticketUrl}\n予約詳細: ${txUrl(tx)}`, tx.id);
       return true;
     }
@@ -257,7 +257,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
       tx.refunds.push({ id: rf.refundId, amount: rf.amount, reason: '予約不成立', at: now() });
       tx.status = 'refunded';
       log(tx, 'payment.refunded', `決済取消・返金 ${yen(rf.amount)}`);
-      mail(tx.email, '【KOMA】予約不成立と返金のお知らせ', `映画館で予約が成立しなかったため、${yen(rf.amount)} を返金しました。\n理由: ${r.reason}\n詳細: ${txUrl(tx)}`, tx.id);
+      mail(tx.email, '【Cinedial】予約不成立と返金のお知らせ', `映画館で予約が成立しなかったため、${yen(rf.amount)} を返金しました。\n理由: ${r.reason}\n詳細: ${txUrl(tx)}`, tx.id);
       return true;
     }
     return false;
@@ -283,7 +283,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
         tx.refunds.push({ id: rf.refundId, amount: rf.amount, reason: 'キャンセル', at: now() });
         tx.status = 'cancelled';
         log(tx, 'reservation.cancelled', `公式予約詳細でキャンセル。返金 ${yen(rf.amount)}（手数料 ${yen(evt.fee || 0)}）`);
-        mail(tx.email, '【KOMA】キャンセルと返金のお知らせ', `予約 ${evt.reservationNo} のキャンセルを映画館で確認し、${yen(rf.amount)} を返金しました。`, tx.id);
+        mail(tx.email, '【Cinedial】キャンセルと返金のお知らせ', `予約 ${evt.reservationNo} のキャンセルを映画館で確認し、${yen(rf.amount)} を返金しました。`, tx.id);
         break;
       }
       case 'reservation.changed': {
@@ -296,7 +296,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
           log(tx, 'payment.partial_refund', `差額返金 ${yen(rf.amount)}`);
         }
         tx.amount = evt.total;
-        mail(tx.email, '【KOMA】予約内容変更のお知らせ', `座席が ${evt.seats.join('・')} に変更されました。チケット表示を更新しました。`, tx.id);
+        mail(tx.email, '【Cinedial】予約内容変更のお知らせ', `座席が ${evt.seats.join('・')} に変更されました。チケット表示を更新しました。`, tx.id);
         break;
       }
       default: break;
@@ -326,7 +326,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
         const f = filmById(fid);
         if (f && f.releaseDate <= today && !m.notified.has(fid)) {
           m.notified.add(fid);
-          mail(m.email, `【KOMA】「${f.title}」の上映が始まりました`, '上映スケジュールから上映回をお選びください。');
+          mail(m.email, `【Cinedial】「${f.title}」の上映が始まりました`, '上映スケジュールから上映回をお選びください。');
         }
       }
     }

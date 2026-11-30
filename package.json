@@ -1,8 +1,8 @@
 {
-  "name": "koma-movie-reservation",
+  "name": "cinedial",
   "version": "0.1.0",
   "private": true,
-  "description": "映画館公式サイトで予約し、このサイトで支払う映画予約サイト（KOMA）",
+  "description": "映画館公式サイトで予約し、このサイトで支払う映画予約サイト（Cinedial）",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

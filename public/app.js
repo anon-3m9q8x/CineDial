@@ -1,4 +1,4 @@
-// シネマ KOMA フロントエンド（ハッシュルーティングの小さなSPA）
+// Cinedial フロントエンド（ハッシュルーティングの小さなSPA）
 const app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const yen = (n) => `¥${Number(n).toLocaleString('ja-JP')}`;
@@ -54,7 +54,7 @@ const ICON = {
 
 function payTag(th) {
   return th.capabilities.onsitePayment
-    ? '<span class="pay-tag onsite">KOMAで支払い可</span>'
+    ? '<span class="pay-tag onsite">Cinedialで支払い可</span>'
     : '<span class="pay-tag external">公式サイトで予約・決済</span>';
 }
 
@@ -73,46 +73,53 @@ function filmImg(f, cls = 'poster') {
   return `<span class="${cls}">${f.image ? `<img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>`;
 }
 
-const nsState = { tab: null, q: '' };
-async function renderNowShowing(el, { limit = 0, strip = null } = {}) {
+const nsState = { q: '' };
+/** 上映中作品を映画館をまたいで統合したグリッド（映画館は作品を選んだあとに選ぶ） */
+async function renderNowShowing(el) {
   const data = await loadNowShowing();
   if (!data) { el.innerHTML = '<p class="note warn">上映中作品を取得できませんでした。各映画館の公式サイトでご確認ください。</p>'; return; }
-  const { sources } = data;
-  if (!sources.some((x) => x.theaterId === nsState.tab)) nsState.tab = sources.find((x) => x.films.length)?.theaterId || sources[0].theaterId;
-  let all = !limit;
   const draw = () => {
-    const src = sources.find((x) => x.theaterId === nsState.tab);
     const q = nsState.q.trim().normalize('NFKC');
-    const matched = src.films.filter((f) => !q || f.title.normalize('NFKC').includes(q));
-    const films = all || q ? matched : matched.slice(0, limit);
+    const films = data.films.filter((f) => !q || f.title.normalize('NFKC').includes(q));
+    const fetched = data.sources.filter((x) => x.fetchedAt);
     el.innerHTML = `
-      <div class="chips" role="tablist" aria-label="映画館">${sources.map((x) => `<button class="chip" role="tab" data-src="${esc(x.theaterId)}" aria-pressed="${x.theaterId === nsState.tab}" aria-selected="${x.theaterId === nsState.tab}">${esc(x.name)}${x.films.length ? `（${x.films.length}）` : ''}</button>`).join('')}</div>
-      ${src.films.length ? `<div class="filters"><div class="search">${ICON.search}<input id="nsq" type="search" placeholder="作品名で探す" value="${esc(nsState.q)}" aria-label="作品名で探す"></div></div>` : ''}
-      <div class="src" style="margin:10px 2px">表示元：<a href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)} 公式サイト</a>${src.fetchedAt ? ` ／ 取得 ${dt(src.fetchedAt)}` : ''}${src.note && src.films.length ? `<span>${esc(src.note)}</span>` : ''}</div>
-      ${src.message ? `<p class="note ${src.status === 'stale' ? 'warn' : 'info'}">${esc(src.message)}</p>` : ''}
-      ${!src.films.length ? `<a class="btn sub" href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)}の公式サイトで見る ${ICON.ext}</a>` : ''}
-      ${src.films.length && !films.length ? '<p class="empty">該当する作品はありません。</p>' : ''}
-      <div class="nw-grid">${films.map((f) => `<article class="card nw-card">
-        <div class="nw-head">${filmImg(f)}<div class="nw-body">
-          <h3>${esc(f.title)}</h3>
-          <span class="badge">上映中</span>
-          <div class="nw-th">${esc(src.name)}</div>
-          ${f.director ? `<div class="meta">監督：${esc(f.director)}</div>` : ''}
-          ${f.cast ? `<div class="meta cast">${esc(f.cast)}</div>` : ''}
-        </div></div>
-        <a class="btn wide" href="${esc(f.url)}" target="_blank" rel="noopener">${ICON.cal}公式で上映時刻を見る<span class="chev">›</span></a>
-        ${f.copyright ? `<div class="copy">${esc(f.copyright)}</div>` : ''}
-      </article>`).join('')}</div>
-      ${!all && !q && matched.length > limit ? `<button class="btn sub wide" id="nsAll" style="margin-top:14px">すべて表示（${matched.length}作品）</button>` : ''}`;
-    el.querySelectorAll('[data-src]').forEach((b) => b.onclick = () => { nsState.tab = b.dataset.src; all = !limit; draw(); });
-    el.querySelector('#nsAll')?.addEventListener('click', () => { all = true; draw(); });
+      <div class="cd-bar"><div class="search">${ICON.search}<input id="nsq" type="search" placeholder="作品名で探す" value="${esc(nsState.q)}" aria-label="作品名で探す"></div>
+        <span class="cd-count">${films.length}作品</span></div>
+      ${films.length ? `<ul class="cd-grid">${films.map((f) => `<li><a class="cd-tile" href="#/film/${encodeURIComponent(f.id)}">
+        ${filmImg(f, 'cd-img')}<span class="cd-title">${esc(f.title)}</span>
+        <span class="cd-sub">${f.theaters.length > 2 ? `${f.theaters.length}館で上映中` : f.theaters.map((t) => esc(t.name)).join('・')}</span></a></li>`).join('')}</ul>`
+        : `<p class="empty">${data.films.length ? '該当する作品はありません。' : '上映中作品を取得できませんでした。'}</p>`}
+      <p class="cd-src">表示元：${fetched.map((x) => `<a href="${esc(x.pageUrl)}" target="_blank" rel="noopener">${esc(x.name)}</a>（取得 ${dt(x.fetchedAt)}）`).join('、') || 'なし'}。
+        ${data.sources.filter((x) => !x.films.length).map((x) => esc(x.name)).join('・')}は自動取得できないため、作品を選んだあと公式サイトでご確認ください。</p>`;
     const inp = el.querySelector('#nsq');
-    if (inp) inp.oninput = () => { nsState.q = inp.value; const pos = inp.selectionStart; draw(); const n = el.querySelector('#nsq'); n.focus(); n.setSelectionRange(pos, pos); };
-    if (strip) {
-      strip.innerHTML = src.films.slice(0, 12).map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${filmImg(f)}<b>${esc(f.title)}</b></a>`).join('');
-    }
+    inp.oninput = () => { nsState.q = inp.value; const pos = inp.selectionStart; draw(); const n = el.querySelector('#nsq'); n.focus(); n.setSelectionRange(pos, pos); };
   };
   draw();
+}
+
+/** 作品詳細：ここで映画館を選ぶ */
+async function viewFilm(id) {
+  app.innerHTML = '<p class="empty">読み込んでいます…</p>';
+  const data = await loadNowShowing();
+  const f = data?.films.find((x) => x.id === id);
+  if (!f) { app.innerHTML = '<p class="note warn">作品が見つかりません。上映が終了した可能性があります。</p><a class="btn sub" href="#/">上映中の作品へ</a>'; return; }
+  const showing = new Set(f.theaters.map((t) => t.theaterId));
+  const others = data.sources.filter((x) => !showing.has(x.theaterId));
+  app.innerHTML = `<a class="back" href="#/">‹ 上映中の作品</a>
+    <article class="cd-film">
+      ${filmImg(f, 'cd-img cd-hero')}
+      <div class="cd-info">
+        <h1>${esc(f.title)}</h1>
+        <dl class="cd-dl">${f.director ? `<dt>監督</dt><dd>${esc(f.director)}</dd>` : ''}${f.cast ? `<dt>出演</dt><dd>${esc(f.cast)}</dd>` : ''}</dl>
+        <h2 class="cd-label">映画館を選ぶ</h2>
+        <ul class="cd-theaters">${f.theaters.map((t) => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener">
+          <span><b>${esc(t.name)}</b><span class="cd-sub">上映中・上映時刻と予約は公式サイトで</span></span><span class="cd-go">公式で上映時刻を見る ${ICON.ext}</span></a></li>`).join('')}
+          ${others.map((x) => `<li class="muted-row"><a href="${esc(x.pageUrl)}" target="_blank" rel="noopener">
+          <span><b>${esc(x.name)}</b><span class="cd-sub">上映状況を取得できません・公式サイトで確認</span></span><span class="cd-go">公式サイトを開く ${ICON.ext}</span></a></li>`).join('')}</ul>
+        <p class="cd-src">外部サイト（映画館公式）へ移動します。予約とお支払いは公式サイトで行います。</p>
+        ${f.copyright ? `<p class="cd-copy">${esc(f.copyright)}</p>` : ''}
+      </div>
+    </article>`;
 }
 
 // ---------- ホーム：上映スケジュール ----------
@@ -127,10 +134,10 @@ async function viewHome(params) {
   if (!days.includes(homeState.date)) homeState.date = today;
 
   app.innerHTML = `
-    <h1 class="page-title">${ICON.cal}上映中の作品</h1>
+    <h1 class="cd-h1">上映中の作品</h1>
     <section id="official" aria-label="各映画館の上映中作品"><p class="empty">各映画館の公式サイトから上映中作品を読み込んでいます…</p></section>
     ${appConfig.demo ? `<div class="sec-head"><h2>上映時刻表と座席予約（デモ）</h2></div>
-    <p class="note info small"><b>接続テスト用デモ劇場</b>上映時刻・空席・座席予約・KOMAでのお支払いまでの流れを試せるデモ劇場です。下の作品と上映回は架空のものです。</p>
+    <p class="note info small"><b>接続テスト用デモ劇場</b>上映時刻・空席・座席予約・Cinedialでのお支払いまでの流れを試せるデモ劇場です。下の作品と上映回は架空のものです。</p>
     <div class="dates">
       <button class="arrow" data-scroll="-1" aria-label="前の日付">‹</button>
       <div class="date-list" role="group" aria-label="日付を選ぶ">${days.map((d) => {
@@ -145,9 +152,8 @@ async function viewHome(params) {
     </div>
     <div class="chips" id="thChips" role="group" aria-label="映画館"></div>
     <div id="sched"><p class="empty">上映情報を読み込んでいます…</p></div>` : ''}
-    <div class="sec-head"><h2>注目の作品</h2><a href="#/films">作品一覧 ›</a></div>
-    <div class="strip" id="strip"></div>`;
-  renderNowShowing(app.querySelector('#official'), { limit: 12, strip: app.querySelector('#strip') });
+`;
+  renderNowShowing(app.querySelector('#official'));
   if (!appConfig.demo) return;
 
   app.querySelectorAll('[data-date]').forEach((b) => b.onclick = () => { homeState.date = b.dataset.date; viewHome(new URLSearchParams()); });
@@ -217,7 +223,7 @@ async function viewHome(params) {
           <p class="small" style="margin:0">${esc(t.entryGuide)}</p>
           <div class="status-line"><span>上映情報：${esc(t.connection.schedule)}</span><span>座席在庫：${esc(t.connection.seats)}</span><span>上映回リンク：${esc(t.connection.deepLink)}</span><span>本サイト決済：${esc(t.connection.payment)}</span></div>
           <a class="btn sub" href="${esc(t.entryUrl)}" target="_blank" rel="noopener">${esc(t.entryLabel)}を開く ${ICON.ext}</a>
-          <div class="muted small">外部サイトへ移動します。KOMAでのお支払いはありません。</div>
+          <div class="muted small">外部サイトへ移動します。Cinedialでのお支払いはありません。</div>
         </div>`).join('')}</div>`;
     }
     app.querySelector('#sched').innerHTML = html;
@@ -331,9 +337,9 @@ async function viewShowing(id) {
     if (!d.salesOpen) notice = '<div class="note bad"><b>販売終了</b>この上映回は予約の対象外です。</div>';
     else if (st.error) notice = `<div class="note bad"><b>最新の空席を確認できません</b>席の選択を停止しました。最新の空席は公式サイトで確認してください。</div>`;
     else if (stale) notice = '<div class="note warn"><b>空席情報が古くなっています</b>席の選択を停止しました。再取得してください。</div>';
-    else if (!cap.deepLink) notice = `<div class="note warn"><b>外部サイトへの案内のみ</b>この映画館は上映回を直接開けません。公式の上映時刻表で ${esc(sh.time)} の回を選び直してください。KOMAでのお支払いはありません。</div>`;
-    else if (!cap.onsitePayment) notice = '<div class="note warn"><b>外部サイトへの案内のみ</b>予約・お支払いは映画館の公式サイトで完了します。KOMAでのお支払いはありません。</div>';
-    else notice = `<div class="note info"><b>公式サイトで仮押さえ → KOMAでお支払い</b>${cap.seatHandoff && cap.ticketHandoff ? '選んだ券種・枚数・希望席を公式サイトへ引き継ぎます。' : '座席・券種は公式サイトで選択してください。'}希望の選択だけでは席は確保されません。</div>`;
+    else if (!cap.deepLink) notice = `<div class="note warn"><b>外部サイトへの案内のみ</b>この映画館は上映回を直接開けません。公式の上映時刻表で ${esc(sh.time)} の回を選び直してください。Cinedialでのお支払いはありません。</div>`;
+    else if (!cap.onsitePayment) notice = '<div class="note warn"><b>外部サイトへの案内のみ</b>予約・お支払いは映画館の公式サイトで完了します。Cinedialでのお支払いはありません。</div>';
+    else notice = `<div class="note info"><b>公式サイトで仮押さえ → Cinedialでお支払い</b>${cap.seatHandoff && cap.ticketHandoff ? '選んだ券種・枚数・希望席を公式サイトへ引き継ぎます。' : '座席・券種は公式サイトで選択してください。'}希望の選択だけでは席は確保されません。</div>`;
 
     const ctaLabel = cap.deepLink ? `${esc(officialName)}公式で${esc(sh.time)}の回を予約` : '公式の上映時刻表を見る';
     const ctaDisabled = !d.salesOpen || (cap.deepLink && !ready);
@@ -535,7 +541,7 @@ async function viewReservation(token) {
       <section class="card panel"><h2>処理の履歴</h2><ul class="timeline">${t.events.map((e) => `<li><time>${dt(e.at)}</time>${esc(e.msg)}</li>`).join('')}</ul></section>
     </div><div class="side">
       ${t.status === 'confirmed' ? `<section class="card panel"><h2>変更・キャンセル</h2><p class="small">${esc(t.theater.changePolicy)}</p>
-        <p class="small muted">日時・座席の変更やキャンセルは映画館の公式予約詳細で行います。結果に応じて、KOMAでの差額返金・返金とチケット表示を更新します。</p>
+        <p class="small muted">日時・座席の変更やキャンセルは映画館の公式予約詳細で行います。結果に応じて、Cinedialでの差額返金・返金とチケット表示を更新します。</p>
         <a class="btn sub wide" href="${esc(t.officialDetailUrl)}" target="_blank" rel="noopener">公式の予約詳細を開く ${ICON.ext}</a></section>` : ''}
       <section class="card panel"><h2>送信したメール</h2>${t.mails.length ? t.mails.map((m) => `<div class="mail"><b>${esc(m.subject)}</b><span class="muted">${dt(m.at)} → ${esc(m.to)}</span>\n${esc(m.body)}</div>`).join('') : '<p class="muted small">まだありません</p>'}</section>
       <section class="card panel"><h2>このページのリンク</h2><p class="small muted">ゲストの方は、このページのURLで予約とお支払いを確認できます（確認メールにも記載）。</p></section>
@@ -547,8 +553,9 @@ async function viewReservation(token) {
 
 // ---------- 作品一覧 ----------
 async function viewFilms() {
-  app.innerHTML = `<h1 class="page-title">作品一覧</h1><section id="official"><p class="empty">読み込んでいます…</p></section>${appConfig.demo ? '<div id="demoFilms"></div>' : ''}`;
-  renderNowShowing(app.querySelector('#official'));
+  app.innerHTML = `<h1 class="cd-h1">作品を探す</h1><section id="official"><p class="empty">読み込んでいます…</p></section>${appConfig.demo ? '<div id="demoFilms"></div>' : ''}`;
+  await renderNowShowing(app.querySelector('#official'));
+  app.querySelector('#nsq')?.focus();
   if (!appConfig.demo) return;
   const r = await api('/api/films');
   const films = r.data.films || [];
@@ -656,6 +663,7 @@ async function router() {
   window.scrollTo(0, 0);
   try {
     if (!parts.length || parts[0] === 'schedule') return await viewHome(params);
+    if (parts[0] === 'film') return await viewFilm(decodeURIComponent(parts[1] || ''));
     if (parts[0] === 'showing') return await viewShowing(decodeURIComponent(parts[1]));
     if (parts[0] === 'pay') return await viewPay(parts[1]);
     if (parts[0] === 'r') { const r = await api('/api/me'); me = r.data.member; return await viewReservation(parts[1]); }

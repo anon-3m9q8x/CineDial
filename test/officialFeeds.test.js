@@ -29,3 +29,14 @@ test('取得に失敗したら前回の一覧を残し、初回失敗なら公�
   const e = (await f2.nowShowing()).sources.find((s) => s.theaterId === 'toho');
   assert.equal(e.status, 'error'); assert.equal(e.films.length, 0);
 });
+
+test('作品は映画館をまたいで1つに統合し、上映館の一覧を持つ', async () => {
+  const { mergeFilms } = await import('../src/officialFeeds.js');
+  const films = mergeFilms([
+    { theaterId: 'toho', name: 'TOHOシネマズ', films: [{ id: '1', title: 'ゴジラ－０．０', url: 'a', image: 'x.jpg' }] },
+    { theaterId: 'gdcs-ikebukuro', name: '池袋', films: [{ id: '9', title: 'ゴジラ-0.0', url: 'b' }, { id: '8', title: '君の話', url: 'c' }] },
+  ]);
+  assert.equal(films.length, 2);
+  assert.deepEqual(films[0].theaters.map((t) => t.theaterId), ['toho', 'gdcs-ikebukuro']);
+  assert.equal(films[0].image, 'x.jpg');
+});

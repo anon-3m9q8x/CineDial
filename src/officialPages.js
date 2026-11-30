@@ -80,7 +80,7 @@ export function renderOfficial({ off, films, path, query, method, form }) {
       <p class="muted">${fmt ? `${esc(sh.format)}料金 +${yen(fmt)}／人。` : ''}H列はプレミアシート（+${yen(off.priceTable.premiumSeat.price)}／席）。</p></section>
       <section><h2>座席</h2><div class="screen">SCREEN</div><div class="grid">${grid}</div>
       <p class="muted">灰色の席は選択できません。</p></section>
-      <section><p>「支払いに進む」を押すと座席を仮押さえし（${Math.round(off.holdTtlMs / 60000)}分間）、お支払いサイト（KOMA）へ移動します。</p>
+      <section><p>「支払いに進む」を押すと座席を仮押さえし（${Math.round(off.holdTtlMs / 60000)}分間）、お支払いサイト（Cinedial）へ移動します。</p>
       <button class="btn">支払いに進む</button></section></form>`) };
   }
 
@@ -119,7 +119,7 @@ export function renderOfficial({ off, films, path, query, method, form }) {
     return { status: 200, html: page('予約詳細', `${msg}<section><h1>予約詳細 ${esc(r.reservationNo)}</h1>
       <div>${esc(filmTitle(sh.filmId))} ／ ${esc(sh.date)} ${esc(sh.time)}〜 ${esc(sh.screen)}</div>
       <div>座席 ${esc(r.seats.join('・'))} ／ 合計 ${yen(r.total)} ／ 状態 ${active ? '予約済み' : 'キャンセル済み'}</div>
-      <p class="muted">変更・キャンセルは上映開始30分前まで（手数料無料）。返金はお支払いサイト（KOMA）から行われます。</p>
+      <p class="muted">変更・キャンセルは上映開始30分前まで（手数料無料）。返金はお支払いサイト（Cinedial）から行われます。</p>
       <a class="btn sub" href="/official/${off.theaterId}/ticket/${esc(r.reservationNo)}">チケットを表示</a></section>
       ${active ? `<form method="post"><section><h2>座席の変更（同じ枚数・差額なしの範囲）</h2><div class="screen">SCREEN</div><div class="grid">${grid}</div>
       <p><button class="btn" name="action" value="change">座席を変更する</button></p></section></form>

@@ -80,8 +80,25 @@ export function createOfficialFeeds({ fetchImpl = globalThis.fetch, now = () => 
         fetchedAt: s.fetchedAt, films: s.films || [],
       });
     }
-    return { sources: out };
+    return { sources: out, films: mergeFilms(out) };
   }
 
   return { nowShowing };
+}
+
+const normTitle = (t) => t.normalize('NFKC').replace(/[\s　・:：「」『』"'“”]/g, '').toLowerCase();
+
+/** 各映画館の上映中作品を作品単位に統合する（同じ作品名は1つにまとめ、上映館を並べる） */
+export function mergeFilms(sources) {
+  const map = new Map();
+  for (const src of sources) {
+    for (const f of src.films) {
+      const key = normTitle(f.title);
+      if (!map.has(key)) map.set(key, { id: `${src.theaterId}-${f.id}`, title: f.title, image: f.image, director: f.director, cast: f.cast, copyright: f.copyright, theaters: [] });
+      const m = map.get(key);
+      m.image ||= f.image; m.director ||= f.director; m.cast ||= f.cast; m.copyright ||= f.copyright;
+      m.theaters.push({ theaterId: src.theaterId, name: src.name, url: f.url });
+    }
+  }
+  return [...map.values()];
 }

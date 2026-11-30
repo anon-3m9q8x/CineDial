@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>シネマ KOMA｜上映スケジュールと座席予約</title>
-<meta name="description" content="複数の映画館の上映時刻表から希望の回を選び、料金と座席の候補を確認。予約は映画館公式で、お支払いはKOMAで。">
+<title>Cinedial｜上映スケジュールと座席予約</title>
+<meta name="description" content="複数の映画館の上映時刻表から希望の回を選び、料金と座席の候補を確認。予約は映画館公式で、お支払いはCinedialで。">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b57d0'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b57d0'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="logo" href="#/" aria-label="シネマ KOMA ホーム"><b>KOMA</b><small>シネマ KOMA</small></a>
+    <a class="logo" href="#/" aria-label="Cinedial ホーム"><b>Cinedial</b></a>
     <nav class="top-nav" aria-label="メイン">
       <a href="#/" data-nav="home">上映中の作品</a>
-      <a href="#/films" data-nav="films">作品一覧</a>
+      <a href="#/films" data-nav="films">作品を探す</a>
       <a href="#/tickets" data-nav="tickets">チケット確認</a>
     </nav>
     <div class="top-icons">
@@ -25,19 +27,19 @@
     </div>
   </div>
   <div class="menu" id="menu" hidden>
-    <a href="#/">上映中の作品</a><a href="#/films">作品一覧</a><a href="#/tickets">チケット確認</a><a href="#/mypage">マイページ</a><a href="#/admin">運営画面（デモ）</a>
+    <a href="#/">上映中の作品</a><a href="#/films">作品を探す</a><a href="#/tickets">チケット確認</a><a href="#/mypage">マイページ</a><a href="#/admin">運営画面（デモ）</a>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot">
-  <p>予約手続き・座席在庫・予約番号は各映画館の公式サイトが管理します。KOMA は上映情報の案内と、対応館のお支払いを提供します。</p>
+  <p>予約手続き・座席在庫・予約番号は各映画館の公式サイトが管理します。Cinedial は上映情報の案内と、対応館のお支払いを提供します。</p>
   <p class="foot-links"><a href="#/admin">運営画面（デモ）</a></p>
 </footer>
 <nav class="tabbar" aria-label="タブ">
-  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>ホーム</a>
-  <a href="#/films" data-nav="films"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>作品一覧</a>
-  <a href="#/schedule" data-nav="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>上映スケジュール</a>
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>上映中</a>
+  <a href="#/films" data-nav="films"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>作品を探す</a>
   <a href="#/tickets" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>チケット確認</a>
+  <a href="#/mypage" data-nav="mypage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg>マイページ</a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="/app.js"></script>
