@@ -293,3 +293,12 @@ table.price td.num, table.price th.num { text-align: right; font-variant-numeric
 .st-row .btn { grid-area: btn; }
 .st-row .st-info { grid-area: info; }
 @media (max-width: 359px) { .st-row { grid-template-areas: "time" "btn" "info"; } }
+
+.now-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.now-list a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; background: var(--row); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.now-list a:hover { border-color: var(--blue); background: var(--blue-50); }
+.now-list b { font-size: 16px; line-height: 1.4; }
+.now-list .cast { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.now-list .go { color: var(--blue); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+.now-list .go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+details summary { cursor: pointer; }

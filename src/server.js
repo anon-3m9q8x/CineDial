@@ -5,12 +5,14 @@ import { fileURLToPath } from 'node:url';
 import { createBooking } from './booking.js';
 import { createDemoTheaters } from './demoOfficial.js';
 import { renderOfficial } from './officialPages.js';
+import { createOfficialFeeds } from './officialFeeds.js';
 import { hmac, safeEqual } from './util.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
-export function createApp({ now, config = {}, demoOptions = {}, reconcileIntervalMs = 2000 } = {}) {
+export function createApp({ now, config = {}, demoOptions = {}, reconcileIntervalMs = 2000, feedFetch } = {}) {
+  const feeds = createOfficialFeeds(feedFetch ? { fetchImpl: feedFetch } : {});
   const officials = createDemoTheaters({ ...(now ? { now } : {}), ...demoOptions });
   const booking = createBooking({ officials, ...(now ? { now } : {}), config });
   const webhookSecret = process.env.THEATER_WEBHOOK_SECRET || 'demo-webhook-secret';
@@ -79,6 +81,7 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
         return send(res, 200, await booking.schedule(date));
       }
       if (M === 'GET' && p === '/api/films') return send(res, 200, { films: booking.films });
+      if (M === 'GET' && p === '/api/now-showing') return send(res, 200, await feeds.nowShowing());
       if (M === 'GET' && (m = /^\/api\/showings\/([\w-]+)\/availability$/.exec(p))) {
         const r = await booking.availability(m[1]);
         return send(res, r.status, r.body || { error: 'not_found' });

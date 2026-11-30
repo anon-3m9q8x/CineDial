@@ -57,6 +57,38 @@ function payTag(th) {
     : '<span class="pay-tag external">公式サイトで予約・決済</span>';
 }
 
+// ---------- 各映画館の公式サイトから取得した上映中作品 ----------
+let nowShowingCache = null;
+async function renderNowShowing(el, { limit = 0 } = {}) {
+  if (!nowShowingCache || Date.now() - nowShowingCache.at > 10 * 60e3) {
+    const r = await api('/api/now-showing');
+    if (!r.ok) { el.innerHTML = '<p class="note warn">上映中作品を取得できませんでした。各映画館の公式サイトでご確認ください。</p>'; return; }
+    nowShowingCache = { at: Date.now(), data: r.data };
+  }
+  const { sources } = nowShowingCache.data;
+  const state = { tab: sources.find((x) => x.films.length)?.theaterId || sources[0].theaterId, all: !limit };
+  const draw = () => {
+    const src = sources.find((x) => x.theaterId === state.tab);
+    const films = state.all ? src.films : src.films.slice(0, limit);
+    el.innerHTML = `<div class="sec-head" style="margin-top:8px"><h2>上映中の作品</h2><span class="muted small">各映画館の公式サイトより</span></div>
+      <div class="chips" role="tablist" aria-label="映画館">${sources.map((x) => `<button class="chip" role="tab" data-src="${esc(x.theaterId)}" aria-pressed="${x.theaterId === state.tab}" aria-selected="${x.theaterId === state.tab}">${esc(x.name)}${x.films.length ? `（${x.films.length}）` : ''}</button>`).join('')}</div>
+      <div class="card panel" style="margin-top:12px">
+        <div class="src" style="margin-bottom:8px">表示元：<a href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)} 公式サイト</a>${src.fetchedAt ? ` ／ 取得 ${dt(src.fetchedAt)}` : ''}</div>
+        ${src.message ? `<p class="note ${src.status === 'stale' ? 'warn' : 'info'}" style="margin-top:0">${esc(src.message)}</p>` : ''}
+        ${src.note && src.films.length ? `<p class="muted small" style="margin:0 0 10px">${esc(src.note)}</p>` : ''}
+        ${films.length ? `<ul class="now-list">${films.map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener"><b>${esc(f.title)}</b>
+          ${f.director ? `<span class="small muted">監督：${esc(f.director)}</span>` : ''}${f.cast ? `<span class="small muted cast">${esc(f.cast)}</span>` : ''}
+          <span class="small go">公式で上映時刻を見る ${ICON.ext}</span></a></li>`).join('')}</ul>` : ''}
+        ${!state.all && src.films.length > limit ? `<button class="btn sub wide" id="nsAll" style="margin-top:12px">すべて表示（${src.films.length}作品）</button>` : ''}
+        ${!src.films.length ? `<a class="btn sub" href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)}の公式サイトで見る ${ICON.ext}</a>` : ''}
+        ${films.some((f) => f.copyright) ? `<details class="small muted" style="margin-top:10px"><summary>著作権表示</summary>${films.map((f) => esc(f.copyright)).filter(Boolean).join('　')}</details>` : ''}
+      </div>`;
+    el.querySelectorAll('[data-src]').forEach((b) => b.onclick = () => { state.tab = b.dataset.src; state.all = !limit; draw(); });
+    el.querySelector('#nsAll')?.addEventListener('click', () => { state.all = true; draw(); });
+  };
+  draw();
+}
+
 // ---------- ホーム：上映スケジュール ----------
 const homeState = { date: jstToday(), theater: 'all', lang: 'all', q: '' };
 let scheduleCache = new Map();
@@ -70,6 +102,9 @@ async function viewHome(params) {
 
   app.innerHTML = `
     <h1 class="page-title">${ICON.cal}上映スケジュール</h1>
+    <section id="official" aria-label="各映画館の上映中作品"><p class="empty">各映画館の公式サイトから上映中作品を読み込んでいます…</p></section>
+    <div class="sec-head"><h2>上映時刻表と座席予約</h2></div>
+    <p class="note info small"><b>接続テスト用デモ劇場</b>上映時刻・空席・座席予約・KOMAでのお支払いまでの流れを試せるデモ劇場です。下の作品と上映回は架空のものです。</p>
     <div class="dates">
       <button class="arrow" data-scroll="-1" aria-label="前の日付">‹</button>
       <div class="date-list" role="group" aria-label="日付を選ぶ">${days.map((d) => {
@@ -83,9 +118,8 @@ async function viewHome(params) {
       <div class="seg" role="group" aria-label="字幕・吹替">${[['all', 'すべて'], ['字幕', '字幕'], ['吹替', '吹替']].map(([v, l]) => `<button data-lang="${v}" aria-pressed="${homeState.lang === v}">${l}</button>`).join('')}</div>
     </div>
     <div class="chips" id="thChips" role="group" aria-label="映画館"></div>
-    <div id="sched"><p class="empty">上映情報を読み込んでいます…</p></div>
-    <div class="sec-head"><h2>上映中の作品</h2><a href="#/films">作品一覧 ›</a></div>
-    <div class="strip" id="strip"></div>`;
+    <div id="sched"><p class="empty">上映情報を読み込んでいます…</p></div>`;
+  renderNowShowing(app.querySelector('#official'), { limit: 12 });
 
   app.querySelectorAll('[data-date]').forEach((b) => b.onclick = () => { homeState.date = b.dataset.date; viewHome(new URLSearchParams()); });
   app.querySelectorAll('[data-scroll]').forEach((b) => b.onclick = () => app.querySelector('.date-list').scrollBy({ left: Number(b.dataset.scroll) * 240, behavior: 'smooth' }));
@@ -159,9 +193,6 @@ async function viewHome(params) {
     }
     app.querySelector('#sched').innerHTML = html;
 
-    const strip = app.querySelector('#strip');
-    strip.innerHTML = films.filter((f) => f.releaseDate <= jstToday()).map((f) => `<a href="#/?film=${encodeURIComponent(f.title)}" data-film="${esc(f.title)}">${poster(f.poster)}<b>${esc(f.title)}</b></a>`).join('');
-    strip.querySelectorAll('[data-film]').forEach((a) => a.onclick = (e) => { e.preventDefault(); homeState.q = a.dataset.film; q.value = a.dataset.film; renderSchedule(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
 }
 
@@ -491,6 +522,8 @@ async function viewFilms() {
   const films = r.data.films || [];
   const fav = new Set(me?.favorites || []); const ntf = new Set(me?.notify || []);
   app.innerHTML = `<h1 class="page-title">作品一覧</h1>
+    <section id="official"></section>
+    <div class="sec-head"><h2>デモ劇場の作品（架空）</h2></div>
     ${me ? '' : '<p class="note info">お気に入り作品と上映開始通知は会員向けの機能です。<a href="#/mypage">ログイン</a></p>'}
     <div class="films-grid">${films.map((f) => `<article class="card">${poster(f.poster)}
       <h2 style="font-size:18px">${esc(f.title)}</h2>
@@ -501,6 +534,7 @@ async function viewFilms() {
         ${me ? `<button class="toggle" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}">${fav.has(f.id) ? '★' : '☆'} お気に入り</button>
         <button class="toggle" data-ntf="${f.id}" aria-pressed="${ntf.has(f.id)}">🔔 上映開始通知</button>` : ''}
       </div></article>`).join('')}</div>`;
+  renderNowShowing(app.querySelector('#official'));
   app.querySelectorAll('[data-fav],[data-ntf]').forEach((b) => b.onclick = async () => {
     const field = b.dataset.fav ? 'favorites' : 'notify';
     const filmId = b.dataset.fav || b.dataset.ntf;
