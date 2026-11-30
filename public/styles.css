@@ -393,3 +393,13 @@ body { font-size: 15px; line-height: 1.6; }
   .note.warn { background: #2c2210; border-color: #4a3816; color: #f1d9a6; }
   .card, .chip, .seg, .toggle, .search input { background: var(--card); color: var(--ink); }
 }
+
+.cd-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.cd-tabs button { background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; font-weight: 600; color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.cd-tabs button span { font-weight: 400; margin-left: 4px; }
+.cd-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.cd-date { font-size: 15px; font-weight: 600; margin: 28px 0 12px; }
+.cd-date:first-of-type { margin-top: 4px; }
+.cd-status { color: var(--blue); font-weight: 600; margin: -6px 0 14px; }
+.cd-img { position: relative; }
+.cd-img:empty::after { content: "画像なし"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); font-size: 13px; }

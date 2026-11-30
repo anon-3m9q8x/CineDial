@@ -61,7 +61,8 @@ function payTag(th) {
 // ---------- 各映画館の公式サイトから取得した上映中作品 ----------
 let nowShowingCache = null;
 async function loadNowShowing() {
-  if (!nowShowingCache || Date.now() - nowShowingCache.at > 10 * 60e3) {
+  // 10分ごと、または日付が変わったら取り直す（公開日・公開終了を反映）
+  if (!nowShowingCache || Date.now() - nowShowingCache.at > 10 * 60e3 || nowShowingCache.data.today !== jstToday()) {
     const r = await api('/api/now-showing');
     if (!r.ok) return null;
     nowShowingCache = { at: Date.now(), data: r.data };
@@ -73,24 +74,44 @@ function filmImg(f, cls = 'poster') {
   return `<span class="${cls}">${f.image ? `<img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>`;
 }
 
-const nsState = { q: '' };
-/** 上映中作品を映画館をまたいで統合したグリッド（映画館は作品を選んだあとに選ぶ） */
+const nsState = { q: '', mode: 'now' };
+const jpDate = (d) => `${Number(d.slice(5, 7))}月${Number(d.slice(8))}日（${WD[dow(d)]}）`;
+const theaterLine = (f) => (f.theaters.length > 2 ? `${f.theaters.length}館` : f.theaters.map((t) => esc(t.name)).join('・'));
+
+function tile(f, mode) {
+  return `<li><a class="cd-tile" href="#/film/${encodeURIComponent(f.id)}">
+    ${filmImg(f, 'cd-img')}<span class="cd-title">${esc(f.title)}</span>
+    <span class="cd-sub">${mode === 'soon' ? `${f.releaseDate ? `${md(f.releaseDate)} 公開` : '公開日未定'}・` : ''}${theaterLine(f)}</span></a></li>`;
+}
+
+/** 上映中／公開予定の作品を映画館をまたいで統合したグリッド（映画館は作品を選んだあとに選ぶ） */
 async function renderNowShowing(el) {
   const data = await loadNowShowing();
-  if (!data) { el.innerHTML = '<p class="note warn">上映中作品を取得できませんでした。各映画館の公式サイトでご確認ください。</p>'; return; }
+  if (!data) { el.innerHTML = '<p class="note warn">作品を取得できませんでした。各映画館の公式サイトでご確認ください。</p>'; return; }
   const draw = () => {
     const q = nsState.q.trim().normalize('NFKC');
-    const films = data.films.filter((f) => !q || f.title.normalize('NFKC').includes(q));
+    const list = nsState.mode === 'soon' ? data.upcoming : data.films;
+    const films = list.filter((f) => !q || f.title.normalize('NFKC').includes(q));
     const fetched = data.sources.filter((x) => x.fetchedAt);
+    let body = '';
+    if (!films.length) body = `<p class="empty">${list.length ? '該当する作品はありません。' : '作品を取得できませんでした。'}</p>`;
+    else if (nsState.mode === 'soon') {
+      const groups = new Map();
+      for (const f of films) { const k = f.releaseDate || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
+      body = [...groups].map(([d, fs]) => `<h2 class="cd-date">${d ? `${jpDate(d)} 公開` : '公開日未定'}</h2><ul class="cd-grid">${fs.map((f) => tile(f, 'soon')).join('')}</ul>`).join('');
+    } else body = `<ul class="cd-grid">${films.map((f) => tile(f, 'now')).join('')}</ul>`;
     el.innerHTML = `
+      <div class="cd-tabs" role="tablist" aria-label="表示する作品">
+        <button role="tab" data-mode="now" aria-selected="${nsState.mode === 'now'}">上映中 <span>${data.films.length}</span></button>
+        <button role="tab" data-mode="soon" aria-selected="${nsState.mode === 'soon'}">公開予定 <span>${data.upcoming.length}</span></button>
+      </div>
       <div class="cd-bar"><div class="search">${ICON.search}<input id="nsq" type="search" placeholder="作品名で探す" value="${esc(nsState.q)}" aria-label="作品名で探す"></div>
         <span class="cd-count">${films.length}作品</span></div>
-      ${films.length ? `<ul class="cd-grid">${films.map((f) => `<li><a class="cd-tile" href="#/film/${encodeURIComponent(f.id)}">
-        ${filmImg(f, 'cd-img')}<span class="cd-title">${esc(f.title)}</span>
-        <span class="cd-sub">${f.theaters.length > 2 ? `${f.theaters.length}館で上映中` : f.theaters.map((t) => esc(t.name)).join('・')}</span></a></li>`).join('')}</ul>`
-        : `<p class="empty">${data.films.length ? '該当する作品はありません。' : '上映中作品を取得できませんでした。'}</p>`}
-      <p class="cd-src">表示元：${fetched.map((x) => `<a href="${esc(x.pageUrl)}" target="_blank" rel="noopener">${esc(x.name)}</a>（取得 ${dt(x.fetchedAt)}）`).join('、') || 'なし'}。
+      ${body}
+      <p class="cd-src">表示元：${fetched.map((x) => `<a href="${esc(nsState.mode === 'soon' && x.upcomingPageUrl ? x.upcomingPageUrl : x.pageUrl)}" target="_blank" rel="noopener">${esc(x.name)}</a>（取得 ${dt(x.fetchedAt)}）`).join('、') || 'なし'}。
+        公開予定の作品は公開日に自動で上映中へ移り、公式の上映中一覧から外れた作品は表示しません。
         ${data.sources.filter((x) => !x.films.length).map((x) => esc(x.name)).join('・')}は自動取得できないため、作品を選んだあと公式サイトでご確認ください。</p>`;
+    el.querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => { nsState.mode = b.dataset.mode; draw(); });
     const inp = el.querySelector('#nsq');
     inp.oninput = () => { nsState.q = inp.value; const pos = inp.selectionStart; draw(); const n = el.querySelector('#nsq'); n.focus(); n.setSelectionRange(pos, pos); };
   };
@@ -101,19 +122,22 @@ async function renderNowShowing(el) {
 async function viewFilm(id) {
   app.innerHTML = '<p class="empty">読み込んでいます…</p>';
   const data = await loadNowShowing();
-  const f = data?.films.find((x) => x.id === id);
+  let f = data?.films.find((x) => x.id === id);
+  const soon = !f && data?.upcoming.find((x) => x.id === id);
+  f ||= soon;
   if (!f) { app.innerHTML = '<p class="note warn">作品が見つかりません。上映が終了した可能性があります。</p><a class="btn sub" href="#/">上映中の作品へ</a>'; return; }
   const showing = new Set(f.theaters.map((t) => t.theaterId));
   const others = data.sources.filter((x) => !showing.has(x.theaterId));
-  app.innerHTML = `<a class="back" href="#/">‹ 上映中の作品</a>
+  app.innerHTML = `<a class="back" href="#/">‹ ${soon ? '公開予定の作品' : '上映中の作品'}</a>
     <article class="cd-film">
       ${filmImg(f, 'cd-img cd-hero')}
       <div class="cd-info">
         <h1>${esc(f.title)}</h1>
+        <p class="cd-status">${soon ? (f.releaseDate ? `${jpDate(f.releaseDate)} 公開予定` : '公開日未定') : '上映中'}</p>
         <dl class="cd-dl">${f.director ? `<dt>監督</dt><dd>${esc(f.director)}</dd>` : ''}${f.cast ? `<dt>出演</dt><dd>${esc(f.cast)}</dd>` : ''}</dl>
         <h2 class="cd-label">映画館を選ぶ</h2>
         <ul class="cd-theaters">${f.theaters.map((t) => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener">
-          <span><b>${esc(t.name)}</b><span class="cd-sub">上映中・上映時刻と予約は公式サイトで</span></span><span class="cd-go">公式で上映時刻を見る ${ICON.ext}</span></a></li>`).join('')}
+          <span><b>${esc(t.name)}</b><span class="cd-sub">${soon ? `${t.releaseDate ? `${md(t.releaseDate)} 公開予定` : '公開予定'}・作品情報と前売りは公式サイトで` : '上映中・上映時刻と予約は公式サイトで'}</span></span><span class="cd-go">${soon ? '公式で作品情報を見る' : '公式で上映時刻を見る'} ${ICON.ext}</span></a></li>`).join('')}
           ${others.map((x) => `<li class="muted-row"><a href="${esc(x.pageUrl)}" target="_blank" rel="noopener">
           <span><b>${esc(x.name)}</b><span class="cd-sub">上映状況を取得できません・公式サイトで確認</span></span><span class="cd-go">公式サイトを開く ${ICON.ext}</span></a></li>`).join('')}</ul>
         <p class="cd-src">外部サイト（映画館公式）へ移動します。予約とお支払いは公式サイトで行います。</p>
@@ -128,13 +152,14 @@ let scheduleCache = new Map();
 
 async function viewHome(params) {
   if (params.get('film')) homeState.q = params.get('film');
+  if (params.get('tab') === 'soon') nsState.mode = 'soon';
   if (params.get('date')) homeState.date = params.get('date');
   const today = jstToday();
   const days = Array.from({ length: 7 }, (_, i) => addDays(today, i));
   if (!days.includes(homeState.date)) homeState.date = today;
 
   app.innerHTML = `
-    <h1 class="cd-h1">上映中の作品</h1>
+    <h1 class="cd-h1">作品</h1>
     <section id="official" aria-label="各映画館の上映中作品"><p class="empty">各映画館の公式サイトから上映中作品を読み込んでいます…</p></section>
     ${appConfig.demo ? `<div class="sec-head"><h2>上映時刻表と座席予約（デモ）</h2></div>
     <p class="note info small"><b>接続テスト用デモ劇場</b>上映時刻・空席・座席予約・Cinedialでのお支払いまでの流れを試せるデモ劇場です。下の作品と上映回は架空のものです。</p>
