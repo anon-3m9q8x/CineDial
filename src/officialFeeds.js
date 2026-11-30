@@ -19,6 +19,7 @@ const SOURCES = [
         director: m.kantokuNm || '',
         cast: m.syutuenSyaNm || '',
         copyright: m.copyrightNm || '',
+        image: m.sakuhinGazouNm && /^[\w.-]+$/.test(m.sakuhinGazouNm) && /^\d+$/.test(m.mcode) ? `https://www.tohotheater.jp/images_net/movie/${m.mcode}/${m.sakuhinGazouNm}` : null,
         url: `https://hlo.tohotheater.jp/net/movie/TNPI3060J01.do?sakuhin_cd=${encodeURIComponent(m.mcode)}`,
       }));
     },

@@ -45,9 +45,10 @@ export function createMockPsp() {
   };
 }
 
-export function createBooking({ officials, psp = createMockPsp(), now = () => Date.now(), config = {} }) {
+export function createBooking({ officials, demo = true, psp = createMockPsp(), now = () => Date.now(), config = {} }) {
   const cfg = { linkTtlMs: 30 * 60e3, confirmTimeoutMs: 2500, staleMs: 60e3, ...config };
-  const films = buildFilms(jstDateStr(now()));
+  const films = demo ? buildFilms(jstDateStr(now())) : [];
+  const visibleTheaters = theaters.filter((th) => demo || th.kind !== 'demo');
   const filmById = (id) => films.find((f) => f.id === id);
   const links = new Map();
   const txs = new Map();
@@ -72,7 +73,7 @@ export function createBooking({ officials, psp = createMockPsp(), now = () => Da
   // ---------- 上映情報 ----------
   async function schedule(date) {
     const result = [];
-    for (const th of theaters) {
+    for (const th of visibleTheaters) {
       const entry = { theater: publicTheater(th), showings: [], error: null, fetchedAt: null };
       const off = official(th.id);
       if (th.capabilities.schedule && off) {
@@ -364,7 +365,7 @@ export function createBooking({ officials, psp = createMockPsp(), now = () => Da
 
   function adminView() {
     return {
-      theaters: theaters.map((th) => ({ ...publicTheater(th), flags: official(th.id)?.flags || null })),
+      theaters: visibleTheaters.map((th) => ({ ...publicTheater(th), flags: official(th.id)?.flags || null })),
       transactions: [...txs.values()].sort((a, b) => b.createdAt - a.createdAt).map((tx) => ({ ...txView(tx), memberId: tx.memberId, email: tx.email, holdId: tx.holdId, attempts: tx.attempts })),
       outbox: outbox.slice(0, 50),
       links: links.size,

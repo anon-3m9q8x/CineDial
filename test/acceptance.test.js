@@ -8,7 +8,7 @@ let app; let base;
 const tomorrow = addDays(jstDateStr(), 1);
 
 before(async () => {
-  app = createApp({ reconcileIntervalMs: 0, config: { confirmTimeoutMs: 150 }, demoOptions: {} });
+  app = createApp({ demo: true, reconcileIntervalMs: 0, config: { confirmTimeoutMs: 150 }, demoOptions: {} });
   app.officials['demo-chuo'].flags.confirmDelayMs = 400;
   await new Promise((r) => app.server.listen(0, r));
   base = `http://127.0.0.1:${app.server.address().port}`;

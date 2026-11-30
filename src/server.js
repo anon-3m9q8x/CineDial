@@ -11,10 +11,11 @@ import { hmac, safeEqual } from './util.js';
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
-export function createApp({ now, config = {}, demoOptions = {}, reconcileIntervalMs = 2000, feedFetch } = {}) {
+export function createApp({ now, config = {}, demoOptions = {}, reconcileIntervalMs = 2000, feedFetch, demo = process.env.DEMO_THEATERS === '1' } = {}) {
   const feeds = createOfficialFeeds(feedFetch ? { fetchImpl: feedFetch } : {});
-  const officials = createDemoTheaters({ ...(now ? { now } : {}), ...demoOptions });
-  const booking = createBooking({ officials, ...(now ? { now } : {}), config });
+  // デモ劇場（架空の作品・上映回）は DEMO_THEATERS=1 のときだけ有効
+  const officials = demo ? createDemoTheaters({ ...(now ? { now } : {}), ...demoOptions }) : {};
+  const booking = createBooking({ officials, demo, ...(now ? { now } : {}), config });
   const webhookSecret = process.env.THEATER_WEBHOOK_SECRET || 'demo-webhook-secret';
   const adminToken = process.env.ADMIN_TOKEN || '';
 
@@ -81,6 +82,7 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
         return send(res, 200, await booking.schedule(date));
       }
       if (M === 'GET' && p === '/api/films') return send(res, 200, { films: booking.films });
+      if (M === 'GET' && p === '/api/config') return send(res, 200, { demo });
       if (M === 'GET' && p === '/api/now-showing') return send(res, 200, await feeds.nowShowing());
       if (M === 'GET' && (m = /^\/api\/showings\/([\w-]+)\/availability$/.exec(p))) {
         const r = await booking.availability(m[1]);

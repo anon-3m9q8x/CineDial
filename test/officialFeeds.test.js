@@ -12,6 +12,7 @@ test('TOHOの上映中作品を公式データから取得し、劇場ページ�
   assert.equal(toho.status, 'ok');
   assert.equal(toho.films[0].title, 'ゴジラ－０．０');
   assert.match(toho.films[0].url, /sakuhin_cd=029201$/);
+  assert.equal(toho.films[0].image, null, '画像名がなければ画像なし');
   await feeds.nowShowing();
   assert.equal(calls, 1, 'キャッシュ期間中は再取得しない');
   for (const id of ['gdcs-ikebukuro', 'tjoy-tokorozawa']) assert.equal(sources.find((s) => s.theaterId === id).status, 'unsupported');

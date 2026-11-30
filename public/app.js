@@ -13,6 +13,7 @@ const dt = (ms) => new Date(ms).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo'
 let cleanup = [];
 const onLeave = (fn) => cleanup.push(fn);
 let me = null;
+let appConfig = { demo: false };
 
 async function api(path, opts = {}) {
   const res = await fetch(path, { headers: { 'content-type': 'application/json', ...(opts.headers || {}) }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
@@ -59,32 +60,57 @@ function payTag(th) {
 
 // ---------- 各映画館の公式サイトから取得した上映中作品 ----------
 let nowShowingCache = null;
-async function renderNowShowing(el, { limit = 0 } = {}) {
+async function loadNowShowing() {
   if (!nowShowingCache || Date.now() - nowShowingCache.at > 10 * 60e3) {
     const r = await api('/api/now-showing');
-    if (!r.ok) { el.innerHTML = '<p class="note warn">上映中作品を取得できませんでした。各映画館の公式サイトでご確認ください。</p>'; return; }
+    if (!r.ok) return null;
     nowShowingCache = { at: Date.now(), data: r.data };
   }
-  const { sources } = nowShowingCache.data;
-  const state = { tab: sources.find((x) => x.films.length)?.theaterId || sources[0].theaterId, all: !limit };
+  return nowShowingCache.data;
+}
+
+function filmImg(f, cls = 'poster') {
+  return `<span class="${cls}">${f.image ? `<img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>`;
+}
+
+const nsState = { tab: null, q: '' };
+async function renderNowShowing(el, { limit = 0, strip = null } = {}) {
+  const data = await loadNowShowing();
+  if (!data) { el.innerHTML = '<p class="note warn">上映中作品を取得できませんでした。各映画館の公式サイトでご確認ください。</p>'; return; }
+  const { sources } = data;
+  if (!sources.some((x) => x.theaterId === nsState.tab)) nsState.tab = sources.find((x) => x.films.length)?.theaterId || sources[0].theaterId;
+  let all = !limit;
   const draw = () => {
-    const src = sources.find((x) => x.theaterId === state.tab);
-    const films = state.all ? src.films : src.films.slice(0, limit);
-    el.innerHTML = `<div class="sec-head" style="margin-top:8px"><h2>上映中の作品</h2><span class="muted small">各映画館の公式サイトより</span></div>
-      <div class="chips" role="tablist" aria-label="映画館">${sources.map((x) => `<button class="chip" role="tab" data-src="${esc(x.theaterId)}" aria-pressed="${x.theaterId === state.tab}" aria-selected="${x.theaterId === state.tab}">${esc(x.name)}${x.films.length ? `（${x.films.length}）` : ''}</button>`).join('')}</div>
-      <div class="card panel" style="margin-top:12px">
-        <div class="src" style="margin-bottom:8px">表示元：<a href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)} 公式サイト</a>${src.fetchedAt ? ` ／ 取得 ${dt(src.fetchedAt)}` : ''}</div>
-        ${src.message ? `<p class="note ${src.status === 'stale' ? 'warn' : 'info'}" style="margin-top:0">${esc(src.message)}</p>` : ''}
-        ${src.note && src.films.length ? `<p class="muted small" style="margin:0 0 10px">${esc(src.note)}</p>` : ''}
-        ${films.length ? `<ul class="now-list">${films.map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener"><b>${esc(f.title)}</b>
-          ${f.director ? `<span class="small muted">監督：${esc(f.director)}</span>` : ''}${f.cast ? `<span class="small muted cast">${esc(f.cast)}</span>` : ''}
-          <span class="small go">公式で上映時刻を見る ${ICON.ext}</span></a></li>`).join('')}</ul>` : ''}
-        ${!state.all && src.films.length > limit ? `<button class="btn sub wide" id="nsAll" style="margin-top:12px">すべて表示（${src.films.length}作品）</button>` : ''}
-        ${!src.films.length ? `<a class="btn sub" href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)}の公式サイトで見る ${ICON.ext}</a>` : ''}
-        ${films.some((f) => f.copyright) ? `<details class="small muted" style="margin-top:10px"><summary>著作権表示</summary>${films.map((f) => esc(f.copyright)).filter(Boolean).join('　')}</details>` : ''}
-      </div>`;
-    el.querySelectorAll('[data-src]').forEach((b) => b.onclick = () => { state.tab = b.dataset.src; state.all = !limit; draw(); });
-    el.querySelector('#nsAll')?.addEventListener('click', () => { state.all = true; draw(); });
+    const src = sources.find((x) => x.theaterId === nsState.tab);
+    const q = nsState.q.trim().normalize('NFKC');
+    const matched = src.films.filter((f) => !q || f.title.normalize('NFKC').includes(q));
+    const films = all || q ? matched : matched.slice(0, limit);
+    el.innerHTML = `
+      <div class="chips" role="tablist" aria-label="映画館">${sources.map((x) => `<button class="chip" role="tab" data-src="${esc(x.theaterId)}" aria-pressed="${x.theaterId === nsState.tab}" aria-selected="${x.theaterId === nsState.tab}">${esc(x.name)}${x.films.length ? `（${x.films.length}）` : ''}</button>`).join('')}</div>
+      ${src.films.length ? `<div class="filters"><div class="search">${ICON.search}<input id="nsq" type="search" placeholder="作品名で探す" value="${esc(nsState.q)}" aria-label="作品名で探す"></div></div>` : ''}
+      <div class="src" style="margin:10px 2px">表示元：<a href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)} 公式サイト</a>${src.fetchedAt ? ` ／ 取得 ${dt(src.fetchedAt)}` : ''}${src.note && src.films.length ? `<span>${esc(src.note)}</span>` : ''}</div>
+      ${src.message ? `<p class="note ${src.status === 'stale' ? 'warn' : 'info'}">${esc(src.message)}</p>` : ''}
+      ${!src.films.length ? `<a class="btn sub" href="${esc(src.pageUrl)}" target="_blank" rel="noopener">${esc(src.name)}の公式サイトで見る ${ICON.ext}</a>` : ''}
+      ${src.films.length && !films.length ? '<p class="empty">該当する作品はありません。</p>' : ''}
+      <div class="nw-grid">${films.map((f) => `<article class="card nw-card">
+        <div class="nw-head">${filmImg(f)}<div class="nw-body">
+          <h3>${esc(f.title)}</h3>
+          <span class="badge">上映中</span>
+          <div class="nw-th">${esc(src.name)}</div>
+          ${f.director ? `<div class="meta">監督：${esc(f.director)}</div>` : ''}
+          ${f.cast ? `<div class="meta cast">${esc(f.cast)}</div>` : ''}
+        </div></div>
+        <a class="btn wide" href="${esc(f.url)}" target="_blank" rel="noopener">${ICON.cal}公式で上映時刻を見る<span class="chev">›</span></a>
+        ${f.copyright ? `<div class="copy">${esc(f.copyright)}</div>` : ''}
+      </article>`).join('')}</div>
+      ${!all && !q && matched.length > limit ? `<button class="btn sub wide" id="nsAll" style="margin-top:14px">すべて表示（${matched.length}作品）</button>` : ''}`;
+    el.querySelectorAll('[data-src]').forEach((b) => b.onclick = () => { nsState.tab = b.dataset.src; all = !limit; draw(); });
+    el.querySelector('#nsAll')?.addEventListener('click', () => { all = true; draw(); });
+    const inp = el.querySelector('#nsq');
+    if (inp) inp.oninput = () => { nsState.q = inp.value; const pos = inp.selectionStart; draw(); const n = el.querySelector('#nsq'); n.focus(); n.setSelectionRange(pos, pos); };
+    if (strip) {
+      strip.innerHTML = src.films.slice(0, 12).map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${filmImg(f)}<b>${esc(f.title)}</b></a>`).join('');
+    }
   };
   draw();
 }
@@ -101,9 +127,9 @@ async function viewHome(params) {
   if (!days.includes(homeState.date)) homeState.date = today;
 
   app.innerHTML = `
-    <h1 class="page-title">${ICON.cal}上映スケジュール</h1>
+    <h1 class="page-title">${ICON.cal}上映中の作品</h1>
     <section id="official" aria-label="各映画館の上映中作品"><p class="empty">各映画館の公式サイトから上映中作品を読み込んでいます…</p></section>
-    <div class="sec-head"><h2>上映時刻表と座席予約</h2></div>
+    ${appConfig.demo ? `<div class="sec-head"><h2>上映時刻表と座席予約（デモ）</h2></div>
     <p class="note info small"><b>接続テスト用デモ劇場</b>上映時刻・空席・座席予約・KOMAでのお支払いまでの流れを試せるデモ劇場です。下の作品と上映回は架空のものです。</p>
     <div class="dates">
       <button class="arrow" data-scroll="-1" aria-label="前の日付">‹</button>
@@ -118,8 +144,11 @@ async function viewHome(params) {
       <div class="seg" role="group" aria-label="字幕・吹替">${[['all', 'すべて'], ['字幕', '字幕'], ['吹替', '吹替']].map(([v, l]) => `<button data-lang="${v}" aria-pressed="${homeState.lang === v}">${l}</button>`).join('')}</div>
     </div>
     <div class="chips" id="thChips" role="group" aria-label="映画館"></div>
-    <div id="sched"><p class="empty">上映情報を読み込んでいます…</p></div>`;
-  renderNowShowing(app.querySelector('#official'), { limit: 12 });
+    <div id="sched"><p class="empty">上映情報を読み込んでいます…</p></div>` : ''}
+    <div class="sec-head"><h2>注目の作品</h2><a href="#/films">作品一覧 ›</a></div>
+    <div class="strip" id="strip"></div>`;
+  renderNowShowing(app.querySelector('#official'), { limit: 12, strip: app.querySelector('#strip') });
+  if (!appConfig.demo) return;
 
   app.querySelectorAll('[data-date]').forEach((b) => b.onclick = () => { homeState.date = b.dataset.date; viewHome(new URLSearchParams()); });
   app.querySelectorAll('[data-scroll]').forEach((b) => b.onclick = () => app.querySelector('.date-list').scrollBy({ left: Number(b.dataset.scroll) * 240, behavior: 'smooth' }));
@@ -518,12 +547,14 @@ async function viewReservation(token) {
 
 // ---------- 作品一覧 ----------
 async function viewFilms() {
+  app.innerHTML = `<h1 class="page-title">作品一覧</h1><section id="official"><p class="empty">読み込んでいます…</p></section>${appConfig.demo ? '<div id="demoFilms"></div>' : ''}`;
+  renderNowShowing(app.querySelector('#official'));
+  if (!appConfig.demo) return;
   const r = await api('/api/films');
   const films = r.data.films || [];
   const fav = new Set(me?.favorites || []); const ntf = new Set(me?.notify || []);
-  app.innerHTML = `<h1 class="page-title">作品一覧</h1>
-    <section id="official"></section>
-    <div class="sec-head"><h2>デモ劇場の作品（架空）</h2></div>
+  const box = app.querySelector('#demoFilms');
+  box.innerHTML = `<div class="sec-head"><h2>デモ劇場の作品（架空）</h2></div>
     ${me ? '' : '<p class="note info">お気に入り作品と上映開始通知は会員向けの機能です。<a href="#/mypage">ログイン</a></p>'}
     <div class="films-grid">${films.map((f) => `<article class="card">${poster(f.poster)}
       <h2 style="font-size:18px">${esc(f.title)}</h2>
@@ -534,8 +565,7 @@ async function viewFilms() {
         ${me ? `<button class="toggle" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}">${fav.has(f.id) ? '★' : '☆'} お気に入り</button>
         <button class="toggle" data-ntf="${f.id}" aria-pressed="${ntf.has(f.id)}">🔔 上映開始通知</button>` : ''}
       </div></article>`).join('')}</div>`;
-  renderNowShowing(app.querySelector('#official'));
-  app.querySelectorAll('[data-fav],[data-ntf]').forEach((b) => b.onclick = async () => {
+  box.querySelectorAll('[data-fav],[data-ntf]').forEach((b) => b.onclick = async () => {
     const field = b.dataset.fav ? 'favorites' : 'notify';
     const filmId = b.dataset.fav || b.dataset.ntf;
     const res = await api(`/api/me/${field}`, { method: 'POST', body: { filmId, on: b.getAttribute('aria-pressed') !== 'true' } });
@@ -622,6 +652,7 @@ async function router() {
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === nav || (nav === 'schedule' && a.dataset.nav === 'home' && a.closest('.top-nav'))));
   document.getElementById('menu').hidden = true;
   if (!me) { const r = await api('/api/me'); me = r.data.member; }
+  if (!appConfig.loaded) { const c = await api('/api/config'); appConfig = { demo: !!c.data.demo, loaded: true }; }
   window.scrollTo(0, 0);
   try {
     if (!parts.length || parts[0] === 'schedule') return await viewHome(params);
