@@ -1,0 +1,13 @@
+{
+  "name": "koma-movie-reservation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "映画館公式サイトで予約し、このサイトで支払う映画予約サイト（KOMA）",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
