@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-01T20:53:57.151Z",
+  "fetchedAt": "2026-12-02T13:03:27.241Z",
   "now": [
     {
       "id": "2698",
@@ -616,7 +616,7 @@
       "title": "コロニー／群体",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2580/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__8ec6a6b283.webp",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0101_e08caf033a.webp",
       "formats": [
         "2D",
         "IMAX",
@@ -629,23 +629,35 @@
       "releaseLabel": "2027/01/01(金)公開"
     },
     {
-      "id": "2336",
-      "title": "スパイダーマン：（ブランド・ニュー）ブランド・ニュー・デイ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2336/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SMBNBND_JPN_poster_8495138391.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
       "id": "2291",
       "title": "【午前十時の映画祭16】レ・ミゼラブル",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2291/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_21_33af7f40c9.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
+      "id": "2696",
+      "title": "ライヴ・アット・ウェンブリー・スタジアム １９８６",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2696/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Queen_Live_At_The_Bowl_1982_Live_At_Wembley_Stadium_1986_7539b577d2.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
+      "id": "2687",
+      "title": "KING OF PRISM-Your Endless Call-み～んなきらめけ！プリズム☆ツアーズ route1.5",
+      "subTitle": "【route1.5われらが青春Over The Rainbow with CGC】",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2687/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0108_KING_OF_PRISM_Your_Endless_Call_route1_5_fcde73b8a7.webp",
       "formats": [
         "2D"
       ],
@@ -670,6 +682,18 @@
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2644/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_2_005647_RGB_173777160e.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
+      "id": "2629",
+      "title": "王と生きる男",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2629/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0108_afb1b23f19.webp",
       "formats": [
         "2D"
       ],
