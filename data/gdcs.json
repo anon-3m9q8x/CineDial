@@ -1,7 +1,50 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-03T02:01:30.539Z",
+  "fetchedAt": "2026-12-03T17:11:28.413Z",
   "now": [
+    {
+      "id": "2661",
+      "title": "VIVANT",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2661/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_VIVANT_65a3537fe8.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2605",
+      "title": "お姉ちゃんの翠くん",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2605/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_pos_fix_RGB_light_0728_c0f86ea73e.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2472",
+      "title": "ビリーと魔法のはじまり",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2472/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_60f008744d.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "Dolby Vision+Atmos"
+      ]
+    },
+    {
+      "id": "1890",
+      "title": "落下の王国 4Kデジタルリマスター",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1890/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_K_f254dd9e04.webp",
+      "formats": [
+        "2D"
+      ]
+    },
     {
       "id": "2698",
       "title": "魔法使いの夜",
@@ -13,26 +56,6 @@
         "SCREENX",
         "ULTRA4DX",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2654",
-      "title": "デューン 砂の惑星PART2",
-      "subTitle": "※IMAX®リバイバル上映　11/27（金）～1週間限定",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2654/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Dune_Part_Two_jkt_4f607e96e9.webp",
-      "formats": [
-        "IMAX"
-      ]
-    },
-    {
-      "id": "2653",
-      "title": "DUNE/デューン 砂の惑星",
-      "subTitle": "※IMAX®リバイバル上映　11/27（金）～1週間限定",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2653/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Dune_jkt_d38ce39222.webp",
-      "formats": [
-        "IMAX"
       ]
     },
     {
@@ -101,26 +124,6 @@
       ]
     },
     {
-      "id": "2622",
-      "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2622/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_11_12_2bd32d30a0.webp",
-      "formats": [
-        "IMAX"
-      ]
-    },
-    {
-      "id": "2615",
-      "title": "劇場版『遊☆戯☆王THE DARK SIDE OF DIMENSIONS』リバイバル上映",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2615/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20260609_JPEG_2b7539a1eb.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2522",
       "title": "魔法使いの夜",
       "subTitle": "",
@@ -182,26 +185,6 @@
       ]
     },
     {
-      "id": "2516",
-      "title": "大富豪になるための正しい殺し方",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2516/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0814_42a9da9467.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
-      "id": "2507",
-      "title": "すべて真夜中の恋人たち",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2507/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_A_a378a37a34.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2209",
       "title": "楽園追放 心のレゾナンス",
       "subTitle": "",
@@ -235,16 +218,6 @@
       ]
     },
     {
-      "id": "2482",
-      "title": "Ｖシネクスト「仮面ライダーカブト20th 天を継ぐもの」",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2482/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20th_54b2f6efc2.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2435",
       "title": "ゴジラ-0.0",
       "subTitle": "",
@@ -253,28 +226,6 @@
       "formats": [
         "2D",
         "IMAX"
-      ]
-    },
-    {
-      "id": "2537",
-      "title": "クレイフェイス",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2537/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__0a4086f2e8.webp",
-      "formats": [
-        "2D",
-        "R15+"
-      ]
-    },
-    {
-      "id": "2512",
-      "title": "バイオハザード",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2512/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__b55a10eeec.webp",
-      "formats": [
-        "2D",
-        "R15+"
       ]
     },
     {
@@ -299,16 +250,6 @@
       ]
     },
     {
-      "id": "2360",
-      "title": "踊る大捜査線 N.E.W. メトロポリスを駆け抜けろ！",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2360/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_NEW_Poster_RGB_ff8cc1a003.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2307",
       "title": "映画ちいかわ 人魚の島のひみつ",
       "subTitle": "",
@@ -320,57 +261,6 @@
     }
   ],
   "upcoming": [
-    {
-      "id": "2661",
-      "title": "VIVANT",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2661/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_VIVANT_65a3537fe8.webp",
-      "formats": [
-        "2D",
-        "IMAX"
-      ],
-      "releaseDate": "2026-12-04",
-      "releaseLabel": "2026/12/04(金)公開"
-    },
-    {
-      "id": "2605",
-      "title": "お姉ちゃんの翠くん",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2605/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_pos_fix_RGB_light_0728_c0f86ea73e.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-04",
-      "releaseLabel": "2026/12/04(金)公開"
-    },
-    {
-      "id": "2472",
-      "title": "ビリーと魔法のはじまり",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2472/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_60f008744d.webp",
-      "formats": [
-        "2D",
-        "4DX",
-        "Dolby Vision+Atmos"
-      ],
-      "releaseDate": "2026-12-04",
-      "releaseLabel": "2026/12/04(金)公開"
-    },
-    {
-      "id": "1890",
-      "title": "落下の王国 4Kデジタルリマスター",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1890/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_K_f254dd9e04.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-04",
-      "releaseLabel": "2026/12/04(金)公開"
-    },
     {
       "id": "2289",
       "title": "【午前十時の映画祭16】マタンゴ",
@@ -829,6 +719,18 @@
       ],
       "releaseDate": "2027-02-11",
       "releaseLabel": "2027/02/11(木)公開"
+    },
+    {
+      "id": "2699",
+      "title": "ガチャ-廻世界-",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2699/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "PG12"
+      ],
+      "releaseDate": "2027-02-19",
+      "releaseLabel": "2027/02/19(金)公開"
     },
     {
       "id": "2568",
