@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-02T13:03:27.241Z",
+  "fetchedAt": "2026-12-03T02:01:30.539Z",
   "now": [
     {
       "id": "2698",
@@ -429,7 +429,8 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2559/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_31d8f3c33e.webp",
       "formats": [
-        "2D"
+        "2D",
+        "IMAX"
       ],
       "releaseDate": "2026-12-11",
       "releaseLabel": "2026/12/11(金)公開"
@@ -747,6 +748,18 @@
       "releaseLabel": "2027/01/22(金)公開"
     },
     {
+      "id": "2292",
+      "title": "【午前十時の映画祭16】ポリス・ストーリー/香港国際警察",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2292/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_22_a6044aa428.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
       "id": "2627",
       "title": "無用の人",
       "subTitle": "",
@@ -770,6 +783,18 @@
       ],
       "releaseDate": "2027-01-29",
       "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
+      "id": "2293",
+      "title": "【午前十時の映画祭16】ミッション：インポッシブル",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2293/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_23_4bdf5bfaa2.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
     },
     {
       "id": "2640",
