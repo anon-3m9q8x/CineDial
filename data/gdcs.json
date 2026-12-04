@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-04T04:08:11.815Z",
+  "fetchedAt": "2026-12-04T22:26:30.613Z",
   "now": [
     {
       "id": "2661",
@@ -46,19 +46,6 @@
       ]
     },
     {
-      "id": "2698",
-      "title": "魔法使いの夜",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2698/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
-      "formats": [
-        "4DX",
-        "SCREENX",
-        "ULTRA4DX",
-        "Dolby Vision+Atmos"
-      ]
-    },
-    {
       "id": "2633",
       "title": "ワンダンス",
       "subTitle": "",
@@ -76,9 +63,7 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1127_JSB_8526122ba5.webp",
       "formats": [
         "2D",
-        "4DX",
-        "SCREENX",
-        "ULTRA4DX"
+        "SCREENX"
       ]
     },
     {
@@ -131,7 +116,11 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
       "formats": [
         "2D",
-        "IMAX"
+        "IMAX",
+        "4DX",
+        "ULTRA4DX",
+        "SCREENX",
+        "Dolby Vision+Atmos"
       ]
     },
     {
@@ -193,17 +182,6 @@
       "formats": [
         "2D",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2538",
-      "title": "ヴェリティ／真実",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2538/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__bbb43dcb79.webp",
-      "formats": [
-        "2D",
-        "R15+"
       ]
     },
     {
@@ -624,6 +602,16 @@
       ],
       "releaseDate": "2027-01-15",
       "releaseLabel": "2027/01/15(金)公開"
+    },
+    {
+      "id": "2657",
+      "title": "韓国ミュージカル ON SCREEN『モンテ・クリスト伯』",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2657/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
     },
     {
       "id": "2478",
