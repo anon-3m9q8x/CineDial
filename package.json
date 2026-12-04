@@ -2,12 +2,18 @@
   "name": "cinedial",
   "version": "0.1.0",
   "private": true,
-  "description": "映画館公式サイトで予約し、このサイトで支払う映画予約サイト（Cinedial）",
+  "description": "上映中の映画ごとに、全国の映画館のスクリーン・音響・上映形式から最適な鑑賞環境を判断し、レビューを集めるサイト（Cinedial）",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "update:toho": "node scripts/scrape-toho-screens.mjs"
+  },
+  "optionalDependencies": {
+    "pg": "8.13.1"
   }
 }
