@@ -137,7 +137,7 @@ async function viewFilm(id) {
         <dl class="cd-dl">${f.director ? `<dt>監督</dt><dd>${esc(f.director)}</dd>` : ''}${f.cast ? `<dt>出演</dt><dd>${esc(f.cast)}</dd>` : ''}</dl>
         <h2 class="cd-label">映画館を選ぶ</h2>
         <ul class="cd-theaters">${f.theaters.map((t) => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener">
-          <span><b>${esc(t.name)}</b>${t.formats?.length ? `<span class="cd-sub">${t.formats.map(esc).join('・')}</span>` : ''}${t.subTitle ? `<span class="cd-sub">${esc(t.subTitle)}</span>` : ''}<span class="cd-sub">${soon ? `${t.releaseDate ? `${md(t.releaseDate)} 公開予定` : '公開予定'}・作品情報と前売りは公式サイトで` : '上映中・上映時刻と予約は公式サイトで'}</span></span><span class="cd-go">${soon ? '公式で作品情報を見る' : '公式で上映時刻を見る'} ${ICON.ext}</span></a></li>`).join('')}
+          <span><b>${esc(t.name)}</b>${t.formats?.length ? `<span class="cd-sub">${t.formats.map(esc).join('・')}</span>` : ''}${t.subTitle ? `<span class="cd-sub">${esc(t.subTitle)}</span>` : ''}<span class="cd-sub">${soon ? `${t.releaseDate ? `${md(t.releaseDate)} 公開予定` : '公開予定'}` : '上映中'}</span></span><span class="cd-go">公式の作品ページ ${ICON.ext}</span></a></li>`).join('')}
           ${others.map((x) => `<li class="muted-row"><a href="${esc(x.pageUrl)}" target="_blank" rel="noopener">
           <span><b>${esc(x.name)}</b><span class="cd-sub">上映状況を取得できません・公式サイトで確認</span></span><span class="cd-go">公式サイトを開く ${ICON.ext}</span></a></li>`).join('')}</ul>
         <p class="cd-src">外部サイト（映画館公式）へ移動します。予約とお支払いは公式サイトで行います。</p>
@@ -513,6 +513,82 @@ async function viewMypage() {
 }
 
 // ---------- 運営画面 ----------
+// ---------- 運営：劇場の手動登録 ----------
+const PREFS = ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県', '茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県', '新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県', '岐阜県', '静岡県', '愛知県', '三重県', '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県', '鳥取県', '島根県', '岡山県', '広島県', '山口県', '徳島県', '香川県', '愛媛県', '高知県', '福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'];
+const ADMIN_FORMATS = [['IMAX_LASER', 'IMAXレーザー'], ['IMAX_DIGITAL', 'IMAXデジタル'], ['DOLBY_CINEMA', 'ドルビーシネマ'], ['SCREENX', 'ScreenX'], ['4DX', '4DX'], ['MX4D', 'MX4D'], ['ULTIRA', 'ULTIRA'], ['DOLBY_ATMOS', 'ドルビーアトモス'], ['DTS_X', 'DTS:X'], ['PREMIUM_THEATER', 'プレミアムシアター']];
+async function renderTheaterAdmin(el) {
+  if (!el) return;
+  const [list, meta] = await Promise.all([api('/api/admin/theaters'), api('/api/optima/theaters?chain=custom')]);
+  const labels = meta.data.formatLabels || {};
+  const fmts = ADMIN_FORMATS.map(([k, l]) => [k, labels[k] || l]);
+  const theaters = list.data.theaters || [];
+  let seq = 0;
+  const screenRow = () => { const n = seq++; return `<fieldset class="ta-screen" data-row="${n}"><legend>スクリーン</legend>
+    <div class="ta-grid">
+      <label class="field">名称<input name="label" placeholder="例: スクリーン1" required></label>
+      <label class="field">座席数<input name="seats" type="number" min="0" inputmode="numeric"></label>
+      <label class="field">幅 (m)<input name="widthM" type="number" min="0" step="0.1" inputmode="decimal"></label>
+      <label class="field">高さ (m)<input name="heightM" type="number" min="0" step="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="ta-fmts">${fmts.map(([k, l]) => `<label class="ta-fmt"><input type="checkbox" name="fmt" value="${esc(k)}"> ${esc(l)}</label>`).join('')}</div>
+    <button type="button" class="btn ghost ta-rm">このスクリーンを削除</button></fieldset>`; };
+  el.innerHTML = `<section class="card panel ta" style="margin-top:16px" aria-labelledby="ta-t"><h2 id="ta-t">劇場の登録</h2>
+    <p class="muted small">シネママップや公式の施設紹介に載っていない劇場を手動で追加します。登録した劇場は「劇場・スクリーン」の一覧に「手動登録」として表示されます。</p>
+    <form id="taForm" novalidate>
+      <div class="ta-grid">
+        <label class="field">劇場名<input name="name" required placeholder="例: ○○シネマ 駅前"></label>
+        <label class="field">チェーン名<input name="chain" placeholder="例: イオンシネマ（独立系なら空欄）" list="ta-chains"></label>
+        <label class="field">都道府県<select name="prefecture" required><option value="">選択してください</option>${PREFS.map((p) => `<option>${p}</option>`).join('')}</select></label>
+        <label class="field ta-wide">住所<input name="address" placeholder="市区町村・番地"></label>
+        <label class="field ta-wide">公式サイトURL<input name="url" type="url" inputmode="url" placeholder="https://"></label>
+      </div>
+      <datalist id="ta-chains">${['イオンシネマ', 'MOVIX', 'ユナイテッド・シネマ', 'T・ジョイ', '109シネマズ', 'シネマサンシャイン', 'コロナシネマワールド', 'TOHOシネマズ'].map((c) => `<option value="${c}">`).join('')}</datalist>
+      <div id="taScreens">${screenRow()}</div>
+      <div class="op-actions"><button type="button" class="btn sub" id="taAdd">スクリーンを追加</button><button class="btn" id="taSubmit">登録する</button></div>
+      <div id="taErr" role="alert" aria-live="polite"></div>
+    </form>
+    <h3 class="ta-h3">登録済みの劇場 <span class="muted">${theaters.length}</span></h3>
+    ${theaters.length ? `<ul class="ta-list">${theaters.map((t) => `<li><div><a href="#/theater/${encodeURIComponent(t.id)}"><b>${esc(t.name)}</b></a><span class="muted small">${esc([t.chain, t.prefecture, `${t.screenCount ?? (t.screens || []).length}スクリーン`].filter(Boolean).join('・'))}</span></div>
+      <button type="button" class="btn ghost" data-del-th="${esc(t.id)}" data-name="${esc(t.name)}">削除</button></li>`).join('')}</ul>` : '<p class="muted small">まだ登録はありません。</p>'}
+  </section>`;
+  const box = el.querySelector('#taScreens');
+  const bindRm = () => box.querySelectorAll('.ta-rm').forEach((b) => (b.onclick = () => { if (box.children.length > 1) b.closest('.ta-screen').remove(); else toast('スクリーンは1つ以上必要です'); }));
+  bindRm();
+  el.querySelector('#taAdd').onclick = () => { box.insertAdjacentHTML('beforeend', screenRow()); bindRm(); box.lastElementChild.querySelector('input').focus(); };
+  const err = el.querySelector('#taErr');
+  el.querySelector('#taForm').onsubmit = async (e) => {
+    e.preventDefault(); err.innerHTML = '';
+    const f = new FormData(e.target);
+    const numOrNull = (v) => (v === '' || v == null ? null : Number(v));
+    const screens = [...box.querySelectorAll('.ta-screen')].map((fs) => ({
+      label: fs.querySelector('[name=label]').value.trim(), seats: numOrNull(fs.querySelector('[name=seats]').value),
+      widthM: numOrNull(fs.querySelector('[name=widthM]').value), heightM: numOrNull(fs.querySelector('[name=heightM]').value),
+      formats: [...fs.querySelectorAll('[name=fmt]:checked')].map((c) => c.value),
+    }));
+    const body = { name: String(f.get('name') || '').trim(), chain: String(f.get('chain') || '').trim(), prefecture: f.get('prefecture'), address: String(f.get('address') || '').trim(), url: String(f.get('url') || '').trim(), screens };
+    const local = [];
+    if (!body.name) local.push('劇場名を入力してください。');
+    if (!body.prefecture) local.push('都道府県を選択してください。');
+    if (screens.some((s) => !s.label)) local.push('スクリーンの名称を入力してください。');
+    if (local.length) { err.innerHTML = `<p class="note warn">${local.map(esc).join('<br>')}</p>`; return; }
+    const btn = el.querySelector('#taSubmit'); btn.disabled = true;
+    const x = await api('/api/admin/theaters', { method: 'POST', body });
+    btn.disabled = false;
+    if (!x.ok) {
+      const msgs = [x.data.message, ...(Array.isArray(x.data.errors) ? x.data.errors.map((m) => m.message || m) : [])].filter(Boolean);
+      err.innerHTML = `<p class="note warn">${msgs.length ? msgs.map(esc).join('<br>') : x.status === 401 || x.status === 403 ? '運営ログインが切れています。再読み込みしてください。' : `登録できませんでした（${esc(x.data.error || x.status)}）`}</p>`;
+      return;
+    }
+    toast(`「${x.data.theater?.name || body.name}」を登録しました`);
+    renderTheaterAdmin(el);
+  };
+  el.querySelectorAll('[data-del-th]').forEach((b) => (b.onclick = async () => {
+    if (!confirm(`「${b.dataset.name}」を削除します。よろしいですか？`)) return;
+    const x = await api(`/api/admin/theaters/${encodeURIComponent(b.dataset.delTh)}`, { method: 'DELETE' });
+    if (x.ok) { toast('削除しました'); renderTheaterAdmin(el); } else toast(x.data.message || '削除できませんでした');
+  }));
+}
+
 async function viewAdmin() {
   const r = await api('/api/admin');
   if (!r.ok) {
@@ -548,8 +624,10 @@ async function viewAdmin() {
         <td>${esc(t.theater.name)}<br>${esc(t.showing.film.title)} ${md(t.showing.date)} ${esc(t.showing.time)}</td><td>${esc(t.seats.join('・'))}</td><td>${yen(t.amount)}</td><td>${esc(t.payment?.id || '—')}<br><span class="muted">試行${t.attempts}回</span></td><td>${esc(t.reservation?.no || '—')}</td><td>${t.refunds.map((x) => `${yen(x.amount)}（${esc(x.reason)}）`).join('<br>') || '—'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">取引はまだありません</td></tr>'}
     </tbody></table></div></section>
     <div id="review-admin"></div>
+    <div id="theater-admin"></div>
     <section class="card panel" style="margin-top:16px"><h2>送信メール（最新50件）</h2>${a.outbox.map((m) => `<div class="mail"><b>${esc(m.subject)}</b><span class="muted">${dt(m.at)} → ${esc(m.to)}</span>\n${esc(m.body)}</div>`).join('') || '<p class="muted small">なし</p>'}</section></div>`;
   renderReviewAdmin(app.querySelector('#review-admin'));
+  renderTheaterAdmin(app.querySelector('#theater-admin'));
   app.querySelectorAll('[data-feed]').forEach((el) => el.onchange = async () => { await api('/api/admin/flags', { method: 'POST', body: { theaterId: el.dataset.feed, feedFail: el.checked } }); toast('切り替えました'); });
   app.querySelectorAll('[data-confirm]').forEach((el) => el.onchange = async () => { await api('/api/admin/flags', { method: 'POST', body: { theaterId: el.dataset.confirm, confirmMode: el.value } }); toast('切り替えました'); });
   app.querySelectorAll('[data-resend]').forEach((el) => el.onclick = async () => { const x = await api('/api/admin/resend-event', { method: 'POST', body: { theaterId: el.dataset.resend } }); toast(x.data.event ? `通知 ${x.data.event.type} を再送しました` : '再送できる通知がありません'); setTimeout(viewAdmin, 300); });

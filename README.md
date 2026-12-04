@@ -116,9 +116,13 @@ npm test           # 受入テスト 1〜7 ほか
 
 実在館とのAPI契約・接続、実際の決済代行（PSP）、永続DB、メール送信、本物の会員認証、運営画面の認証は含みません（いずれもモック）。
 
-## スクリーン寸法の補完（シネママップ）
+## 全国の劇場・スクリーン（シネママップ）
 
-`scripts/fetch-pmil-screens.mjs` が [シネママップ](https://cinema.pmil.me/ja/landing/largest-screens) の劇場ページからスクリーン寸法を読み取り `data/pmil-screens.json` に保存します（週1回の GitHub Actions）。公式の施設紹介に寸法がないスクリーンだけ、この値で補います（画面上は「シネママップ掲載」と表示）。
+`scripts/fetch-pmil-screens.mjs` が [シネママップ](https://cinema.pmil.me/ja/landing/largest-screens) の全劇場ページ（sitemap.xml から列挙）を読み取り、劇場のスクリーンタイプ（IMAX・ドルビーシネマ・ScreenX・4DX・ULTIRA など）と各スクリーンの寸法・座席数・設備を `data/pmil-theaters.json` に保存します（週1回の GitHub Actions）。
+
+- TOHOシネマズ：公式の施設紹介を優先し、寸法の記載がないスクリーンだけシネママップの値で補う
+- TOHO以外：シネママップの値で「劇場・スクリーン」に掲載（閉館は除く）。作品のおすすめ計算は TOHO の劇場のみ
+- 運営画面（#/admin）の「劇場の登録」から、その他の映画館を手動で登録できる（DATABASE_URL があれば PostgreSQL、なければ var/custom-theaters.json）
 
 ## 作品画像
 

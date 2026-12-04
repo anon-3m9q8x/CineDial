@@ -2,10 +2,11 @@
 // 作品ごとのおすすめ鑑賞環境を計算する。ファイルは GitHub Actions が定期更新する。
 import fs from 'node:fs/promises';
 import { evaluateScreen, FORMAT_LABEL } from './scoring.js';
+import { fromPmil, screenTypesOf, featureLabel, CHAIN_NAME } from './pmil.js';
 
 const SCREENS_FILE = new URL('../../data/toho-screens.json', import.meta.url);
 const FORMATS_FILE = new URL('../../data/toho-formats.json', import.meta.url);
-const PMIL_FILE = new URL('../../data/pmil-screens.json', import.meta.url);
+const PMIL_FILE = new URL('../../data/pmil-theaters.json', import.meta.url);
 
 // シネママップ（cinema.pmil.me）のスクリーンと対応づける：番号・本館/別館・座席数で照合
 const annexOf = (s) => (/別館/.test(s) ? 'annex' : /本館/.test(s) ? 'main' : /chanter|シャンテ/i.test(s) ? 'chanter' : '');
@@ -32,30 +33,58 @@ export const regionOf = (pref) => REGIONS.find(([, ps]) => ps.includes(pref))?.[
 
 const slug = (s) => s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'screen';
 
-export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMATS_FILE, pmilFile = PMIL_FILE } = {}) {
+export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMATS_FILE, pmilFile = PMIL_FILE, customStore = null } = {}) {
   let cache = null;
 
   async function load() {
     const [a, b, pm] = await Promise.all([fs.stat(screensFile).catch(() => null), fs.stat(formatsFile).catch(() => null), fs.stat(pmilFile).catch(() => null)]);
-    const key = `${a?.mtimeMs}:${b?.mtimeMs}:${pm?.mtimeMs}`;
+    const key = `${a?.mtimeMs}:${b?.mtimeMs}:${pm?.mtimeMs}:${customStore?.version ?? 0}`;
     if (cache && cache.key === key) return cache;
     const sd = a ? JSON.parse(await fs.readFile(screensFile, 'utf8')) : { theaters: [], fetchedAt: null };
     const fd = b ? JSON.parse(await fs.readFile(formatsFile, 'utf8')) : { services: [], fetchedAt: null };
-    const pd = pm ? JSON.parse(await fs.readFile(pmilFile, 'utf8')) : { theaters: {}, fetchedAt: null };
-    const theaters = sd.theaters.map((t) => {
+    const pd = pm ? JSON.parse(await fs.readFile(pmilFile, 'utf8')) : { theaters: [], fetchedAt: null };
+    const pmilById = new Map((pd.theaters || []).map((t) => [t.id, t]));
+    const withIds = (t, screens) => {
+      const used = new Map();
+      return screens.map((s) => {
+        let id = `${t.id}-${slug(s.label)}`;
+        const n = (used.get(id) || 0) + 1; used.set(id, n); if (n > 1) id += `-${n}`;
+        return { ...s, id, theaterId: t.id };
+      });
+    };
+    const official = sd.theaters.map((t) => {
+      const pt = pmilById.get(t.id);
       const used = new Map();
       const screens = t.screens.map((s) => {
         let id = `${t.id}-${slug(s.label)}`;
         const n = (used.get(id) || 0) + 1; used.set(id, n); if (n > 1) id += `-${n}`;
         // 寸法は公式記載を優先し、記載がないものだけシネママップの値で補う
-        const pt = pd.theaters?.[t.id];
         if (s.widthM && s.heightM) return { ...s, id, theaterId: t.id, sizeSource: 'official' };
         const x = pt && matchPmilScreen(s, pt.screens);
-        if (x?.widthM && x?.heightM) return { ...s, widthM: x.widthM, heightM: x.heightM, id, theaterId: t.id, sizeSource: 'pmil', sizeSourceUrl: pt.url };
+        if (x?.widthM && x?.heightM) return { ...s, widthM: x.widthM, heightM: x.heightM, id, theaterId: t.id, sizeSource: 'pmil', sizeSourceUrl: pt.pmilUrl };
         return { ...s, id, theaterId: t.id, sizeSource: null };
+      }).map((s) => {
+        const x = pt && matchPmilScreen(s, pt.screens);
+        return { ...s, featureLabels: x ? (x.features || []).map(featureLabel) : (s.formats || []).map((f) => FORMAT_LABEL[f] || f) };
       });
-      return { ...t, region: regionOf(t.prefecture), screens };
+      const feats = pt ? [...(pt.features || []), ...pt.screens.flatMap((x) => x.features || [])] : [];
+      const screenTypes = [...new Set([...screens.flatMap((s) => s.formats || []).map((f) => FORMAT_LABEL[f] || f), ...screenTypesOf(feats)])]
+        .map((x) => (x === 'SCREEN X' ? 'ScreenX' : x)).filter((x, i, a) => a.indexOf(x) === i);
+      return { ...t, chain: CHAIN_NAME.toho, chainKey: 'toho', source: 'official', sourceUrl: pt?.pmilUrl || null, screenTypes, region: regionOf(t.prefecture), screens };
     });
+    // TOHO 以外は シネママップ（閉館は除く）
+    const officialIds = new Set(official.map((t) => t.id));
+    const others = (pd.theaters || []).filter((t) => t.chainType !== 'toho' && !t.closed && !officialIds.has(t.id) && t.screens?.length).map((raw) => {
+      const t = fromPmil(raw);
+      return { ...t, region: regionOf(t.prefecture), screens: withIds(t, t.screens) };
+    });
+    // 運営が手動で登録した劇場
+    const custom = customStore ? (await customStore.all()).map((c) => {
+      const t = { id: c.id, code: null, chain: c.chain || 'その他', chainKey: 'custom', source: 'custom', name: c.name, prefecture: c.prefecture, address: c.address || '', url: c.url || null, scheduleUrl: null, sourceUrl: null };
+      const screens = c.screens.map((s) => ({ ...s, wheelchair: null, featureLabels: s.formats.map((f) => FORMAT_LABEL[f] || f), sound: null, soundTier: s.formats.includes('DOLBY_ATMOS') || s.formats.includes('DTS_X') || s.formats.includes('DOLBY_CINEMA') ? 'immersive' : null, sizeSource: s.widthM && s.heightM ? 'custom' : null }));
+      return { ...t, screenTypes: [...new Set(screens.flatMap((s) => s.featureLabels))], region: regionOf(t.prefecture), screens: withIds(t, screens) };
+    }) : [];
+    const theaters = [...official, ...others, ...custom];
     const screenById = new Map(theaters.flatMap((t) => t.screens.map((s) => [s.id, { screen: s, theater: t }])));
     const filmFormats = new Map(); // mcode -> Set(format)
     const okServices = fd.services.filter((s) => s.ok);
@@ -64,7 +93,7 @@ export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMAT
       // IMAX はスクリーン側でレーザー／デジタルを区別するため、作品側は IMAX にまとめる
       s.formats.forEach((f) => filmFormats.get(code).add(f.startsWith('IMAX') ? 'IMAX' : f));
     }
-    cache = { key, theaters, screenById, filmFormats, formatsOk: okServices.length > 0, screensFetchedAt: sd.fetchedAt, pmilFetchedAt: pd.fetchedAt, pmilSource: pd.source || null, formatsFetchedAt: fd.fetchedAt, services: fd.services, source: sd.source };
+    cache = { key, theaters, screenById, filmFormats, formatsOk: okServices.length > 0, screensFetchedAt: sd.fetchedAt, pmilFetchedAt: pd.fetchedAt, officialIds, pmilSource: pd.source || null, formatsFetchedAt: fd.fetchedAt, services: fd.services, source: sd.source };
     return cache;
   }
 
@@ -75,18 +104,27 @@ export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMAT
     return [...(c.filmFormats.get(String(mcode)) || [])].filter((f) => f !== 'TCX' && f !== 'DOLBY_ATMOS');
   }
 
-  async function theatersList({ pref, region, q } = {}) {
+  async function theatersList({ pref, region, q, chain } = {}) {
     const c = await load();
     const nq = q ? q.normalize('NFKC').toLowerCase() : '';
-    return c.theaters.filter((t) => (!pref || t.prefecture === pref) && (!region || t.region === region)
+    return c.theaters.filter((t) => (!chain || t.chainKey === chain) && (!pref || t.prefecture === pref) && (!region || t.region === region)
       && (!nq || `${t.name}${t.address || ''}`.normalize('NFKC').toLowerCase().includes(nq)));
+  }
+
+  async function chains() {
+    const c = await load();
+    const m = new Map();
+    for (const t of c.theaters) { const x = m.get(t.chainKey) || { key: t.chainKey, name: t.chainKey === 'custom' ? '手動登録' : t.chain, count: 0 }; x.count++; m.set(t.chainKey, x); }
+    return [...m.values()].sort((a, b) => (a.key === 'toho' ? -1 : b.key === 'toho' ? 1 : a.key === 'custom' ? 1 : b.key === 'custom' ? -1 : b.count - a.count));
   }
 
   async function recommend(film, { pref, region, limit = 50, reviewStats = new Map(), sort = 'score' } = {}) {
     const c = await load();
     const filmFmt = film.mcode ? await formatsOf(film.mcode) : null;
     const rows = [];
+    // 作品の上映形式は TOHO シネマズ公式の情報なので、おすすめは TOHO の劇場だけで計算する
     for (const t of c.theaters) {
+      if (t.chainKey !== 'toho') continue;
       if ((pref && t.prefecture !== pref) || (region && t.region !== region)) continue;
       for (const s of t.screens) {
         const r = evaluateScreen({ formats: filmFmt }, s);
@@ -111,7 +149,7 @@ export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMAT
   }
 
   return {
-    load, formatsOf, theatersList, recommend,
+    load, formatsOf, theatersList, recommend, chains,
     async theater(id) { const c = await load(); return c.theaters.find((t) => t.id === id) || null; },
     async screen(id) { const c = await load(); return c.screenById.get(id) || null; },
     async meta() { return meta(await load()); },

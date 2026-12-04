@@ -1,56 +1,93 @@
-// シネママップ（https://cinema.pmil.me）の劇場ページから、各スクリーンの寸法（幅×高さ）を読み取り
-// data/pmil-screens.json に保存する。対象は data/toho-screens.json にある劇場のみ。
-// アクセスは1劇場ずつ、間隔をあけて行う。
+// シネママップ（https://cinema.pmil.me）の全国の劇場ページから、劇場の採用スクリーンタイプ（設備）と
+// 各スクリーンの寸法・座席数・設備を読み取り data/pmil-theaters.json に保存する。
+// 劇場の一覧は sitemap.xml から作る。アクセスは1件ずつ、間隔をあけて行う。
 import fs from 'node:fs/promises';
 
 const ROOT = new URL('../', import.meta.url);
-const OUT = new URL('data/pmil-screens.json', ROOT);
-const BASE = 'https://cinema.pmil.me/ja/';
-const WAIT_MS = 800;
+const OUT = new URL('data/pmil-theaters.json', ROOT);
+const SITE = 'https://cinema.pmil.me';
+const WAIT_MS = Number(process.env.PMIL_WAIT_MS || 400);
+const UA = { 'user-agent': 'CinedialBot/1.0 (+https://cinedial.onrender.com)' };
+const NON_THEATER = new Set(['prefecture', 'feature', 'chain', 'chains', 'landing', 'guides', 'disclaimer']);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const num = (s) => (s === undefined ? null : Number(s));
 
-/** 劇場ページの HTML から screens:[{name_en, number, seats, width_m, height_m}] を取り出す */
-export function parseScreens(html) {
-  const i = html.indexOf('screens:$R[');
-  if (i < 0) return [];
-  // この劇場の screens 配列だけを切り出す（周辺劇場のデータが後ろに続くため）
-  const start = html.indexOf('[', html.indexOf(']=', i) + 1);
-  let depth = 0, end = start;
-  for (; end < html.length; end++) {
-    if (html[end] === '[') depth++;
-    else if (html[end] === ']' && --depth === 0) break;
+/** 開き括弧の位置から対応する閉じ括弧までを返す（文字列中の括弧は考慮） */
+function block(s, start) {
+  const open = s[start], close = open === '[' ? ']' : '}';
+  let depth = 0, q = false;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '\\') i++; else if (c === '"') q = false; continue; }
+    if (c === '"') q = true;
+    else if (c === open) depth++;
+    else if (c === close && --depth === 0) return s.slice(start, i + 1);
   }
-  const seg = html.slice(start, end + 1);
-  const out = [];
-  for (const m of seg.matchAll(/\{name_en:"([^"]*)",number:(\d+)([^{}]*?)(?:features:|\})/g)) {
-    const rest = m[3];
-    const g = (k) => num(rest.match(new RegExp(`${k}:([\\d.]+)`))?.[1]);
-    out.push({ name: m[1], number: Number(m[2]), seats: g('seats'), widthM: g('width_m'), heightM: g('height_m') });
-    if (out.length > 40) break;
+  return s.slice(start);
+}
+const str = (seg, k) => { const m = seg.match(new RegExp(`(?:^|[,{])${k}:"((?:[^"\\\\]|\\\\.)*)"`)); return m ? JSON.parse(`"${m[1]}"`) : null; };
+const numv = (seg, k) => { const m = seg.match(new RegExp(`(?:^|[,{])${k}:(-?[\\d.]+)`)); return m ? Number(m[1]) : null; };
+const bool = (seg, k) => new RegExp(`(?:^|[,{])${k}:!0`).test(seg);
+const arr = (seg, k) => {
+  const m = seg.match(new RegExp(`(?:^|[,{])${k}:(?:\\$R\\[\\d+\\]=)?\\[`));
+  if (!m) return [];
+  const b = block(seg, m.index + m[0].length - 1);
+  return [...b.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+};
+
+/** 劇場ページの HTML から劇場情報とスクリーン一覧を取り出す */
+export function parseTheater(html) {
+  const ti = html.indexOf('theater:$R[');
+  if (ti < 0) return null;
+  const obj = block(html, html.indexOf('{', ti));
+  const sm = obj.match(/[,{]screens:(?:\$R\[\d+\]=)?\[/);
+  const si = sm ? sm.index : -1;
+  const head = si >= 0 ? obj.slice(0, si) : obj;
+  const screensSeg = si >= 0 ? block(obj, si + sm[0].length - 1) : '[]';
+  const screens = [];
+  for (const m of screensSeg.matchAll(/\$R\[\d+\]=(?=\{)/g)) {
+    const seg = block(screensSeg, m.index + m[0].length);
+    screens.push({
+      name: str(seg, 'name_ja') || str(seg, 'name_en'), number: numv(seg, 'number'), seats: numv(seg, 'seats'),
+      widthM: numv(seg, 'width_m'), heightM: numv(seg, 'height_m'), features: arr(seg, 'features'),
+    });
   }
-  return out;
+  const headNoNearby = head.replace(/nearby_theater_ids:(?:\$R\[\d+\]=)?\[[^\]]*\]/, '').replace(/related_articles:(?:\$R\[\d+\]=)?\[.*?\}\]/, '');
+  return {
+    id: str(headNoNearby, 'id'), chainType: str(headNoNearby, 'type'), name: str(headNoNearby, 'name_ja') || str(headNoNearby, 'name_en'),
+    address: str(headNoNearby, 'location_ja'), officialUrl: str(headNoNearby, 'url'),
+    prefectureCode: str(headNoNearby, 'prefecture'), lat: numv(headNoNearby, 'latitude'), lng: numv(headNoNearby, 'longitude'),
+    closed: str(headNoNearby, 'operational_status') === 'closed', closedDate: str(headNoNearby, 'closed_date'),
+    features: arr(headNoNearby, 'features'), screens,
+  };
+}
+
+async function theaterSlugs() {
+  const xml = await (await fetch(`${SITE}/sitemap.xml`, { headers: UA })).text();
+  const slugs = new Set();
+  for (const m of xml.matchAll(/<loc>https:\/\/cinema\.pmil\.me\/ja\/([^<\/?#]+)<\/loc>/g)) {
+    const slug = m[1];
+    if (!NON_THEATER.has(slug.split('-')[0]) && !NON_THEATER.has(slug)) slugs.add(slug);
+  }
+  return [...slugs];
 }
 
 async function main() {
-  const sd = JSON.parse(await fs.readFile(new URL('data/toho-screens.json', ROOT), 'utf8'));
-  const theaters = {};
-  let ok = 0;
-  for (const t of sd.theaters) {
-    const url = BASE + encodeURIComponent(t.id);
+  const slugs = await theaterSlugs();
+  const theaters = [];
+  for (const slug of slugs) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': 'CinedialBot/1.0 (+https://cinedial.onrender.com)' } });
+      const res = await fetch(`${SITE}/ja/${encodeURIComponent(slug)}`, { headers: UA });
       if (res.ok) {
-        const screens = parseScreens(await res.text());
-        if (screens.length) { theaters[t.id] = { url, screens }; ok++; }
+        const t = parseTheater(await res.text());
+        if (t?.id) theaters.push({ ...t, pmilUrl: `${SITE}/ja/${slug}` });
       }
-    } catch (e) { console.error(t.id, e.message); }
+    } catch (e) { console.error(slug, e.message); }
     await sleep(WAIT_MS);
   }
-  if (!ok) throw new Error('シネママップから1件も読み取れませんでした');
-  await fs.writeFile(OUT, JSON.stringify({ source: 'https://cinema.pmil.me/ja/landing/largest-screens', fetchedAt: new Date().toISOString(), theaters }, null, 2) + '\n');
-  console.log(`読み取り ${ok}/${sd.theaters.length} 劇場`);
+  if (theaters.length < 100) throw new Error(`読み取れた劇場が少なすぎます（${theaters.length}件）`);
+  await fs.writeFile(OUT, JSON.stringify({ source: `${SITE}/ja/landing/largest-screens`, fetchedAt: new Date().toISOString(), theaters }, null, 1) + '\n');
+  console.log(`読み取り ${theaters.length}/${slugs.length} 劇場`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

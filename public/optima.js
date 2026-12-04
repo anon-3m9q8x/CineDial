@@ -210,8 +210,7 @@ function candidate(x, rank, film) {
       <div>${esc(r.edition)}　${chips(s.formats)}</div>
       <div class="muted small">${sizeText(s)}・${SOUND[s.soundTier] || '音響不明'}・${s.seats ? `${s.seats}席` : '席数不明'}</div>
       <div class="small">${rv ? `レビュー ${stars(rv.avgOverall)} <span class="muted">（${rv.count}件）</span>` : '<span class="muted">レビューはまだありません</span>'}</div>
-      <div class="op-links small"><a href="${esc(x.theater.scheduleUrl)}" target="_blank" rel="noopener">公式で上映時刻を見る ${I.ext}</a>
-        <a href="#/screen/${enc(s.id)}${film ? `?film=${enc(film.id)}` : ''}#review">レビューを書く</a></div>
+      <div class="op-links small"><a href="#/screen/${enc(s.id)}${film ? `?film=${enc(film.id)}` : ''}#review">レビューを書く</a></div>
     </div>
     <div class="ticket-r">${scoreBlock(r)}</div>
   </article>`;
@@ -274,40 +273,91 @@ export async function viewFilmEnv(app, id) {
 }
 
 // ---------- 劇場 ----------
-const thState = { region: '', pref: '', q: '' };
+// チェーンごとの差し色（全チェーンを同じ扱いで見せるため、TOHO だけを強調しない）
+const CHAIN_HUE = { toho: 4, aeon: 330, movix: 210, united: 28, tjoy: 190, '109': 265, sunshine: 45, corona: 150, korona: 150, forum: 120, star: 55, ttcg: 175, kinezo: 300, custom: 95 };
+const chainHue = (key, name) => CHAIN_HUE[key] ?? (hashStr(name || key || '') % 360);
+const chainTag = (t) => `<span class="op-chain" style="--ch:${chainHue(t.chainKey, t.chain)}">${esc(t.chain || 'その他')}</span>`;
+const typeBadges = (types = []) => (types || []).map((x) => `<span class="op-type${/IMAX|ドルビーシネマ/.test(x) ? ' hi' : ''}">${esc(x)}</span>`).join('');
+const fmtLabel = (formatLabels, f) => formatLabels?.[f] || FORMAT_LABEL[f] || f;
+const SRC_NOTE = { official: '公式記載', pmil: 'シネママップ掲載', custom: '手動登録' };
+const srcNote = (src) => SRC_NOTE[src] || '';
+const sizeOf = (t) => (t.maxSize?.widthM && t.maxSize?.heightM ? `${t.maxSize.widthM}×${t.maxSize.heightM}m` : '');
+
+function theaterCredit(t, meta = {}) {
+  if (t.source === 'pmil') return `出典：${t.sourceUrl ? `<a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener">シネママップ</a>` : '<a href="https://cinema.pmil.me/" target="_blank" rel="noopener">シネママップ</a>'}${meta.pmilFetchedAt ? `（取得 ${dt(Date.parse(meta.pmilFetchedAt))}）` : ''}。寸法・設備は掲載値で、実際の映写範囲や最新の設備とは異なる場合があります。`;
+  if (t.source === 'custom') return '運営が手動で登録した劇場です。寸法・設備は登録時点の情報で、実際とは異なる場合があります。';
+  return `出典：TOHOシネマズ公式「施設紹介」${meta.screensFetchedAt ? `（取得 ${dt(Date.parse(meta.screensFetchedAt))}）` : ''}。${meta.pmilFetchedAt ? `公式に寸法の記載がないスクリーンは<a href="https://cinema.pmil.me/ja/landing/largest-screens" target="_blank" rel="noopener">シネママップ</a>の掲載値で補っています（取得 ${dt(Date.parse(meta.pmilFetchedAt))}）。` : ''}寸法は掲載値で、実際の映写範囲とは異なる場合があります。`;
+}
+
+function theaterCard(t, formatLabels) {
+  const size = sizeOf(t);
+  const fm = (t.formats || []).map((f) => fmtLabel(formatLabels, f));
+  const types = t.screenTypes?.length ? t.screenTypes : fm;
+  return `<li><a class="panel op-card op-thcard" href="#/theater/${enc(t.id)}" style="--ch:${chainHue(t.chainKey, t.chain)}">
+    <span class="op-card-top">${chainTag(t)}<span class="muted small">${esc(t.prefecture || '都道府県不明')}</span></span>
+    <b class="op-card-name">${esc(t.name)}</b>
+    <span class="muted small">${t.screenCount ? `${t.screenCount}スクリーン` : 'スクリーン数不明'}${t.seats ? `・${Number(t.seats).toLocaleString('ja-JP')}席` : ''}${t.reviewCount ? `・レビュー ${t.reviewCount}件` : ''}</span>
+    <span class="op-card-size small">${size ? `<span class="muted">最大</span> <b class="num">${size}</b>${t.maxArea ? ` <span class="muted num">（${num(t.maxArea, 0)}m²）</span>` : ''}` : t.maxArea ? `<span class="muted">最大</span> <b class="num">${num(t.maxArea, 0)}m²</b>` : '<span class="muted">寸法の掲載なし</span>'}</span>
+    ${types.length ? `<span class="op-types">${typeBadges(types)}</span>` : ''}</a></li>`;
+}
+
+const thState = { region: '', pref: '', q: '', chain: '', shown: 60 };
+const TH_PAGE = 60;
 export async function viewTheaters(app) {
-  const qs = new URLSearchParams({ ...(thState.region ? { region: thState.region } : {}), ...(thState.pref ? { pref: thState.pref } : {}), ...(thState.q ? { q: thState.q } : {}) });
+  const qs = new URLSearchParams({ ...(thState.region ? { region: thState.region } : {}), ...(thState.pref ? { pref: thState.pref } : {}), ...(thState.q ? { q: thState.q } : {}), ...(thState.chain ? { chain: thState.chain } : {}) });
+  if (!app.querySelector('.op-cards')) app.innerHTML = '<div class="op-skel" aria-busy="true"></div>';
   const r = await api(`/api/optima/theaters?${qs}`);
   if (!r.ok) { app.innerHTML = '<p class="note warn">劇場の情報を取得できませんでした。</p>'; return; }
-  const d = r.data;
-  app.innerHTML = `<div class="op-sec-head"><h1>全国の劇場・スクリーン <span class="muted num">${d.theaters.length}館</span></h1></div>
-    <div class="op-filter">${regionSelect(d, thState)}
-      <form id="thq" class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input name="q" type="search" placeholder="劇場名・住所で探す" value="${esc(thState.q)}" aria-label="劇場名・住所で探す"></form></div>
-    ${d.theaters.length ? `<ul class="op-cards">${d.theaters.map((t) => `<li><a class="panel op-card" href="#/theater/${enc(t.id)}">
-      <b>${esc(t.name)}</b><span class="muted small">${esc(t.prefecture || '都道府県不明')}・${t.screenCount}スクリーン・${t.seats.toLocaleString('ja-JP')}席</span>
-      <span class="small">最大 ${t.maxArea ? `${num(t.maxArea, 0)}m²` : '寸法非公表'}${t.reviewCount ? `・レビュー ${t.reviewCount}件` : ''}</span>
-      <span class="op-chips">${chips(t.formats)}</span></a></li>`).join('')}</ul>` : '<p class="empty">該当する劇場はありません。</p>'}
-    <p class="cd-src">TOHOシネマズ公式「施設紹介」から取得（${dt(Date.parse(d.meta.screensFetchedAt))}）。他チェーンの劇場は、公式サイトが自動取得を受け付けていない、または許諾を確認できていないため未掲載です。</p>`;
-  app.querySelector('#op-region').onchange = (e) => { const v = e.target.value; thState.region = v.startsWith('r:') ? v.slice(2) : ''; thState.pref = v.startsWith('p:') ? v.slice(2) : ''; viewTheaters(app); };
-  app.querySelector('#thq').onsubmit = (e) => { e.preventDefault(); thState.q = e.target.q.value.trim(); viewTheaters(app); };
+  const d = r.data; const theaters = d.theaters || []; const meta = d.meta || {};
+  const chainsList = (d.chains || []).filter((c) => c && c.key);
+  const totalAll = chainsList.reduce((a, c) => a + (c.count || 0), 0) || theaters.length;
+  const regions = d.regions ? d : meta.regions ? meta : { regions: [] };
+  const draw = () => {
+    const list = theaters.slice(0, thState.shown);
+    app.innerHTML = `<div class="op-sec-head"><h1>全国の劇場・スクリーン <span class="muted num">${theaters.length}館</span></h1></div>
+      <div class="op-chainbar" role="group" aria-label="チェーンで絞り込む">
+        <button type="button" class="op-chainchip" data-chain="" aria-pressed="${!thState.chain}">すべて <span class="num">${totalAll}</span></button>
+        ${chainsList.map((c) => `<button type="button" class="op-chainchip" data-chain="${esc(c.key)}" style="--ch:${chainHue(c.key, c.name)}" aria-pressed="${thState.chain === c.key}">${esc(c.name)} <span class="num">${c.count ?? ''}</span></button>`).join('')}
+      </div>
+      <div class="op-filter">${regionSelect(regions, thState)}
+        <form id="thq" class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input name="q" type="search" placeholder="劇場名・住所で探す" value="${esc(thState.q)}" aria-label="劇場名・住所で探す"></form></div>
+      ${theaters.length ? `<ul class="op-cards">${list.map((t) => theaterCard(t, d.formatLabels)).join('')}</ul>
+        ${theaters.length > list.length ? `<div class="op-more"><button type="button" class="btn sub" id="th-more">もっと見る <span class="muted num">（残り ${theaters.length - list.length}館）</span></button></div>` : ''}` : '<p class="empty">該当する劇場はありません。</p>'}
+      <p class="cd-src">TOHOシネマズの劇場は公式「施設紹介」${meta.screensFetchedAt ? `（取得 ${dt(Date.parse(meta.screensFetchedAt))}）` : ''}、その他のチェーンは<a href="https://cinema.pmil.me/" target="_blank" rel="noopener">シネママップ</a>の掲載情報${meta.pmilFetchedAt ? `（取得 ${dt(Date.parse(meta.pmilFetchedAt))}）` : ''}と運営による手動登録をもとにしています。設備や寸法は変わることがあるため、最新の情報は各劇場の公式サイトでご確認ください。</p>`;
+    app.querySelectorAll('[data-chain]').forEach((b) => (b.onclick = () => { thState.chain = b.dataset.chain; thState.shown = TH_PAGE; viewTheaters(app); }));
+    app.querySelector('#op-region').onchange = (e) => { const v = e.target.value; thState.region = v.startsWith('r:') ? v.slice(2) : ''; thState.pref = v.startsWith('p:') ? v.slice(2) : ''; thState.shown = TH_PAGE; viewTheaters(app); };
+    app.querySelector('#thq').onsubmit = (e) => { e.preventDefault(); thState.q = e.target.q.value.trim(); thState.shown = TH_PAGE; viewTheaters(app); };
+    const more = app.querySelector('#th-more');
+    if (more) more.onclick = () => { const y = window.scrollY; thState.shown += TH_PAGE; draw(); window.scrollTo(0, y); };
+  };
+  draw();
 }
 
 export async function viewTheater(app, id) {
   const r = await api(`/api/optima/theaters/${enc(id)}`);
   if (!r.ok) { app.innerHTML = '<p class="note warn">劇場が見つかりません。</p><a class="btn sub" href="#/theaters">劇場一覧へ</a>'; return; }
-  const t = r.data.theater;
+  const t = r.data.theater; const meta = r.data.meta || {}; const fl = r.data.formatLabels || meta.formatLabels;
+  const screens = t.screens || []; const reviews = r.data.reviews || [];
+  const featureCell = (s) => {
+    const labels = s.featureLabels?.length ? s.featureLabels : (s.formats || []).map((f) => fmtLabel(fl, f));
+    return labels.length ? `<span class="op-types">${typeBadges(labels)}</span>` : '<span class="muted small">通常</span>';
+  };
   app.innerHTML = `<a class="back" href="#/theaters">‹ 劇場一覧</a>
-    <div class="op-sec-head"><h1>${esc(t.name)}</h1></div>
-    <p class="muted">${esc(t.address || t.prefecture || '')}</p>
-    <div class="op-actions"><a class="btn sub" href="${esc(t.scheduleUrl)}" target="_blank" rel="noopener">公式の上映スケジュール ${I.ext}</a><a class="btn sub" href="${esc(t.url)}" target="_blank" rel="noopener">公式の施設紹介 ${I.ext}</a></div>
-    <div class="op-tbl-wrap panel"><table class="op-tbl"><thead><tr><th>スクリーン</th><th class="r">座席</th><th class="r">幅×高さ</th><th class="r">面積</th><th>上映形式</th><th>音響</th><th>レビュー</th></tr></thead><tbody>
-      ${t.screens.map((s) => `<tr><td><a href="#/screen/${enc(s.id)}"><b>${esc(s.label)}</b></a></td><td class="r num">${s.seats ?? '—'}${s.wheelchair ? `<span class="muted small">+${s.wheelchair}</span>` : ''}</td>
-        <td class="r num">${s.widthM ? `${s.widthM}×${s.heightM}m` : '非公表'}</td><td class="r num">${s.widthM ? `${num(s.widthM * s.heightM, 0)}m²` : '—'}</td>
-        <td>${chips(s.formats) || '<span class="muted small">通常</span>'}</td><td class="small">${esc(s.sound || SOUND[s.soundTier] || '—')}</td>
+    <div class="op-th-head" style="--ch:${chainHue(t.chainKey, t.chain)}">
+      <div class="op-card-top">${chainTag(t)}<span class="muted small">${esc(t.prefecture || '')}</span></div>
+      <h1>${esc(t.name)}</h1>
+      <p class="muted">${esc(t.address || t.prefecture || '')}</p>
+      ${t.screenTypes?.length ? `<div class="op-types">${typeBadges(t.screenTypes)}</div>` : ''}
+      ${t.url ? `<div class="op-actions"><a class="btn sub" href="${esc(t.url)}" target="_blank" rel="noopener">${t.source === 'official' || t.chainKey === 'toho' ? '公式の施設紹介' : '劇場の公式サイト'} ${I.ext}</a></div>` : ''}
+    </div>
+    ${screens.length ? `<div class="op-tbl-wrap panel"><table class="op-tbl"><thead><tr><th>スクリーン</th><th class="r">座席</th><th class="r">幅×高さ</th><th class="r">面積</th><th>設備・上映形式</th><th>音響</th><th>レビュー</th></tr></thead><tbody>
+      ${screens.map((s) => `<tr><td><a href="#/screen/${enc(s.id)}"><b>${esc(s.label)}</b></a></td><td class="r num">${s.seats ?? '—'}${s.wheelchair ? `<span class="muted small">+${s.wheelchair}</span>` : ''}</td>
+        <td class="r num">${s.widthM && s.heightM ? `${s.widthM}×${s.heightM}m${s.sizeSource ? `<span class="op-src">${srcNote(s.sizeSource)}</span>` : ''}` : '掲載なし'}</td><td class="r num">${s.widthM && s.heightM ? `${num(s.widthM * s.heightM, 0)}m²` : '—'}</td>
+        <td>${featureCell(s)}</td><td class="small">${esc(s.sound || SOUND[s.soundTier] || '—')}</td>
         <td>${s.reviews ? `${stars(s.reviews.avgOverall)} <span class="muted small">${s.reviews.count}件</span>` : '<span class="muted small">—</span>'}</td></tr>`).join('')}
-    </tbody></table></div>
-    <section class="panel op-pad"><h2>この劇場のレビュー</h2>${r.data.reviews.length ? `<ul class="op-reviews">${r.data.reviews.map((x) => reviewItem(x, { showFilm: true, showScreen: true })).join('')}</ul>` : '<p class="muted">まだレビューはありません。</p>'}</section>
-    <p class="cd-src">出典：TOHOシネマズ公式「施設紹介」（取得 ${dt(Date.parse(r.data.meta.screensFetchedAt))}）。${r.data.meta.pmilFetchedAt ? `公式に寸法の記載がないスクリーンは<a href="https://cinema.pmil.me/ja/landing/largest-screens" target="_blank" rel="noopener">シネママップ</a>の掲載値で補っています（取得 ${dt(Date.parse(r.data.meta.pmilFetchedAt))}）。` : ''}寸法は公式記載の値で、実際の映写範囲とは異なる場合があります。</p>`;
+    </tbody></table></div>` : '<p class="empty">スクリーンの情報はまだありません。</p>'}
+    <section class="panel op-pad"><h2>この劇場のレビュー</h2>${reviews.length ? `<ul class="op-reviews">${reviews.map((x) => reviewItem(x, { showFilm: true, showScreen: true })).join('')}</ul>` : '<p class="muted">まだレビューはありません。</p>'}</section>
+    <p class="cd-src">${theaterCredit(t, meta)}</p>`;
 }
 
 // ---------- スクリーン（シミュレーターとレビュー投稿） ----------
@@ -315,16 +365,20 @@ export async function viewScreen(app, id, params) {
   const filmId = params.get('film') || '';
   const [r, films] = await Promise.all([api(`/api/optima/screens/${enc(id)}${filmId ? `?film=${enc(filmId)}` : ''}`), loadFilms()]);
   if (!r.ok) { app.innerHTML = '<p class="note warn">スクリーンが見つかりません。</p><a class="btn sub" href="#/theaters">劇場一覧へ</a>'; return; }
-  const { screen: s, theater: t, evaluation, film, reviews, reviewStats } = r.data;
+  const { screen: s, evaluation, film, reviews, reviewStats } = r.data;
+  let t = r.data.theater || {};
+  if (!t.source && t.id) { const th = await api(`/api/optima/theaters/${enc(t.id)}`); if (th.ok && th.data.theater) { const { screens: _s, ...rest } = th.data.theater; t = { ...rest, ...t, source: rest.source, chain: rest.chain, chainKey: rest.chainKey, sourceUrl: rest.sourceUrl }; } }
+  const noSize = t.source === 'official' || t.chainKey === 'toho' ? '非公表' : '掲載なし';
   const filmObj = films?.films.find((x) => x.id === filmId);
-  const ratios = s.formats.some((f) => f.startsWith('IMAX')) ? [1.43, 1.9, 2.39] : [1.85, 2.39];
+  const ratios = (s.formats || []).some((f) => f.startsWith('IMAX')) ? [1.43, 1.9, 2.39] : [1.85, 2.39];
   let ratio = ratios.includes(1.9) ? 1.9 : 2.39; let dist = s.widthM ? Math.round(s.widthM * 1.2) : 15;
   app.innerHTML = `<a class="back" href="#/theater/${enc(t.id)}">‹ ${esc(t.name)}</a>
     <div class="op-sec-head"><h1>${esc(t.name)} ${esc(s.label)}</h1></div>
-    <div class="op-chips">${chips(s.formats)}</div>
+    <div class="op-card-top">${chainTag(t)}<span class="muted small">${esc(t.prefecture || '')}</span></div>
+    <div class="op-chips">${s.featureLabels?.length ? typeBadges(s.featureLabels) : chips(s.formats || [])}</div>
     <div class="op-specs">
       <div class="panel op-pad"><span class="eyebrow">座席</span><b class="num big">${s.seats ?? '—'}</b><span class="muted small">${s.wheelchair ? `車椅子 ${s.wheelchair}` : ''}</span></div>
-      <div class="panel op-pad"><span class="eyebrow">スクリーン</span><b class="num big">${s.widthM ? `${s.widthM}×${s.heightM}m` : '非公表'}</b><span class="muted small">${s.widthM ? `${num(s.widthM * s.heightM, 0)}m²（${s.sizeSource === 'pmil' ? 'シネママップ掲載' : '公式記載'}）` : '公式に寸法の記載なし'}</span></div>
+      <div class="panel op-pad"><span class="eyebrow">スクリーン</span><b class="num big">${s.widthM ? `${s.widthM}×${s.heightM}m` : noSize}</b><span class="muted small">${s.widthM ? `${num(s.widthM * s.heightM, 0)}m²${srcNote(s.sizeSource) ? `（${srcNote(s.sizeSource)}）` : ''}` : '寸法の掲載なし'}</span></div>
       <div class="panel op-pad"><span class="eyebrow">音響</span><b>${esc(SOUND[s.soundTier] || '不明')}</b><span class="muted small">${esc(s.sound || '')}</span></div>
       <div class="panel op-pad"><span class="eyebrow">レビュー</span>${reviewStats ? `<span>${stars(reviewStats.avgOverall)}</span><span class="muted small">${reviewStats.count}件・映像 ${num(reviewStats.avgPicture)}／音響 ${num(reviewStats.avgSound)}／座席 ${num(reviewStats.avgSeat)}</span>` : '<span class="muted">まだありません</span>'}</div>
     </div>
@@ -336,7 +390,7 @@ export async function viewScreen(app, id, params) {
         ${s.widthM ? `<label class="op-field op-range-field" for="op-dist">スクリーンからの距離 <b class="num" id="op-distv"></b><input id="op-dist" type="range" min="4" max="${Math.max(30, Math.round(s.widthM * 2.5))}" step="0.5" value="${dist}"></label>` : ''}
       </div>
       <dl class="op-kv" id="op-kv"></dl>
-      <p class="small muted">平面スクリーンに映像を収める簡易モデルです。${s.widthM ? `寸法は${s.sizeSource === 'pmil' ? 'シネママップ掲載' : '公式記載'}の最大寸法で、実際の映写範囲や座席位置は考慮していません。` : 'このスクリーンは寸法が非公表のため、図の大きさは目安で視野角は計算しません。'}</p>
+      <p class="small muted">平面スクリーンに映像を収める簡易モデルです。${s.widthM ? `寸法は${srcNote(s.sizeSource) || '掲載'}の最大寸法で、実際の映写範囲や座席位置は考慮していません。` : 'このスクリーンは寸法の掲載がないため、図の大きさは目安で視野角は計算しません。'}</p>
     </section>
     <section class="panel op-pad" aria-labelledby="ev-t">
       <h2 id="ev-t">作品で評価する</h2>
@@ -351,7 +405,7 @@ export async function viewScreen(app, id, params) {
       <h2 id="rl-t">このスクリーンのレビュー <span class="muted num">${reviews.length}</span></h2>
       ${reviews.length ? `<ul class="op-reviews">${reviews.map((x) => reviewItem(x, { showFilm: true })).join('')}</ul>` : '<p class="muted">まだレビューはありません。</p>'}
     </section>
-    <p class="cd-src">出典：<a href="${esc(t.url)}" target="_blank" rel="noopener">TOHOシネマズ公式「施設紹介」</a>（取得 ${dt(Date.parse(r.data.meta.screensFetchedAt))}）。</p>`;
+    <p class="cd-src">${t.source === 'pmil' || t.source === 'custom' ? theaterCredit(t, r.data.meta || {}) : `出典：${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">TOHOシネマズ公式「施設紹介」</a>` : 'TOHOシネマズ公式「施設紹介」'}${r.data.meta?.screensFetchedAt ? `（取得 ${dt(Date.parse(r.data.meta.screensFetchedAt))}）` : ''}。`}${t.url && t.source !== 'official' && t.chainKey !== 'toho' ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">劇場の公式サイト ${I.ext}</a>` : ''}</p>`;
   const drawHall = () => {
     app.querySelector('#op-hall').innerHTML = hallSvg({ widthM: s.widthM, heightM: s.heightM, ratio, film: filmObj, label: `${t.name} ${s.label}` });
     app.querySelectorAll('[data-ratio]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.ratio) === ratio)));

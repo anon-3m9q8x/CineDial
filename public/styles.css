@@ -564,3 +564,42 @@ body { font-size: 15px; line-height: 1.6; }
 :root[data-theme="light"] .film-art { box-shadow: 0 1px 2px rgba(20,34,53,.12), 0 6px 18px rgba(20,34,53,.10); }
 :root[data-theme="light"] .op-img.film-art { border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .film-art > svg { transition: none; } }
+
+/* ---------- 全チェーンの劇場一覧 ---------- */
+.op-chainbar { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.op-chainchip { --ch: 210; flex: 0 0 auto; display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 0 14px; min-height: 38px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.op-chainchip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--ch) 70% 58%); }
+.op-chainchip[data-chain=""]::before { background: conic-gradient(hsl(4 70% 58%), hsl(210 70% 58%), hsl(330 70% 58%), hsl(45 70% 58%), hsl(4 70% 58%)); }
+.op-chainchip .num { color: var(--ink-3); font-size: 12px; }
+.op-chainchip[aria-pressed="true"] { border-color: hsl(var(--ch) 70% 58%); background: color-mix(in srgb, hsl(var(--ch) 70% 58%) 16%, var(--card)); font-weight: 700; }
+.op-chainchip[data-chain=""][aria-pressed="true"] { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--card)); }
+.op-thcard { position: relative; overflow: hidden; border-left: 3px solid hsl(var(--ch) 70% 58%); align-content: start; }
+.op-thcard::after { content: ""; position: absolute; inset: 0 0 auto auto; width: 120px; height: 120px; background: radial-gradient(circle at 100% 0, color-mix(in srgb, hsl(var(--ch) 75% 60%) 22%, transparent), transparent 70%); pointer-events: none; }
+.op-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.op-card-name { font-size: 16px; line-height: 1.4; }
+.op-card-size b { font-size: 15px; }
+.op-chain { --ch: 210; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 4px; color: hsl(var(--ch) 75% 72%); background: color-mix(in srgb, hsl(var(--ch) 70% 50%) 18%, transparent); border: 1px solid color-mix(in srgb, hsl(var(--ch) 70% 55%) 45%, transparent); }
+:root[data-theme="light"] .op-chain { color: hsl(var(--ch) 65% 32%); }
+.op-types { display: flex; flex-wrap: wrap; gap: 4px; }
+.op-type { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.op-type.hi { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.op-more { display: flex; justify-content: center; margin: 18px 0 0; }
+.op-th-head { position: relative; padding: 18px 0 6px; }
+.op-th-head h1 { font-size: clamp(22px, 3vw, 28px); margin: 8px 0 4px; }
+.op-th-head::before { content: ""; position: absolute; inset: -10px -16px auto auto; width: 220px; height: 160px; background: radial-gradient(circle at 100% 0, color-mix(in srgb, hsl(var(--ch) 75% 60%) 20%, transparent), transparent 70%); pointer-events: none; z-index: -1; }
+.op-src { display: block; font-size: 10px; color: var(--ink-3); font-weight: 400; }
+
+/* ---------- 運営：劇場の登録 ---------- */
+.ta-grid { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.ta-grid .ta-wide { grid-column: 1 / -1; }
+.ta .field select { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; width: 100%; background: var(--card); color: var(--ink); font: inherit; }
+.ta-screen { border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; margin: 12px 0; min-width: 0; }
+.ta-screen legend { font-size: 13px; font-weight: 700; padding: 0 6px; color: var(--ink-2); }
+.ta-fmts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.ta-fmt { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; min-height: 36px; cursor: pointer; }
+.ta-fmt:has(input:checked) { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--card)); }
+.ta-h3 { font-size: 15px; margin: 22px 0 8px; }
+.ta-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ta-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.ta-list li div { display: grid; gap: 2px; min-width: 0; }
+@media (max-width: 420px) { .ta-grid { grid-template-columns: 1fr; } .op-cards { grid-template-columns: 1fr; } }

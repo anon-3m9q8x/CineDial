@@ -13,7 +13,7 @@ export const PREMIUM_IMAGE = ['IMAX_LASER', 'IMAX_DIGITAL', 'IMAX', 'DOLBY_CINEM
 export const EXPERIENCE = ['MX4D', '4DX', 'SCREENX'];
 export const FORMAT_LABEL = {
   IMAX_LASER: 'IMAXレーザー', IMAX_DIGITAL: 'IMAXデジタル', IMAX: 'IMAX', DOLBY_CINEMA: 'ドルビーシネマ', MX4D: 'MX4D', '4DX': '4DX',
-  SCREENX: 'SCREEN X', PREMIUM_THEATER: 'プレミアムシアター', TCX: 'TCX（大型スクリーン）', DOLBY_ATMOS: 'ドルビーアトモス', DTS_X: 'DTS:X', GOON: '轟音シアター',
+  SCREENX: 'SCREEN X', PREMIUM_THEATER: 'プレミアムシアター', TCX: 'TCX（大型スクリーン）', DOLBY_ATMOS: 'ドルビーアトモス', DTS_X: 'DTS:X', GOON: '轟音シアター', ULTIRA: 'ULTIRA',
 };
 
 /** スクリーンの形式が作品の公式形式と一致するか（IMAX系はまとめて扱う） */

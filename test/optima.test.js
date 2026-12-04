@@ -110,7 +110,7 @@ test('カタログ：作品ごとのおすすめ環境と地域の絞り込み',
     { id: 'toho-032', name: 'TOHOシネマズ なんば', prefecture: '大阪府', screens: [{ label: '(本館)SCREEN 1', seats: 321, widthM: 14, heightM: 5.9, formats: [], soundTier: '7.1' }] },
   ] }));
   await fs.writeFile(formatsFile, JSON.stringify({ fetchedAt: '2026-12-04T00:00:00Z', services: [{ id: 'imax', label: 'IMAX', ok: true, formats: ['IMAX_LASER', 'IMAX_DIGITAL', 'IMAX'], films: ['029201'] }] }));
-  const cat = createCatalog({ screensFile, formatsFile });
+  const cat = createCatalog({ screensFile, formatsFile, pmilFile: path.join(dir, 'none.json') });
   const r = await cat.recommend({ mcode: '029201' });
   assert.deepEqual(r.filmFormats, ['IMAX']);
   assert.equal(r.screens[0].screen.id, 'toho-076-screen-10');
@@ -168,4 +168,18 @@ test('シネママップの寸法は公式に記載がないスクリーンだ�
   assert.equal(matchPmilScreen({ label: 'SCREEN 11', seats: 120 }, pm), null, '座席数が違えば別スクリーン');
   assert.equal(matchPmilScreen({ label: '(別館)SCREEN 2', seats: 452 }, pm), null, '本館と別館は区別する');
   assert.equal(matchPmilScreen({ label: 'PREMIER', seats: 97 }, pm), null);
+});
+
+test('シネママップの劇場データを変換し、TOHO以外の劇場と手動登録の劇場を一覧に含める', async () => {
+  const { fromPmil } = await import('../src/optima/pmil.js');
+  const t = fromPmil({ id: 'aeon-x', chainType: 'aeon', name: 'イオンシネマ テスト', prefectureCode: '23', address: '愛知県どこか', features: ['ultira', 'dolby_atmos'],
+    screens: [{ name: '1スクリーン', number: 1, seats: 300, widthM: 18, heightM: 8, features: ['ultira_dolby_atmos'] }, { name: '2スクリーン', number: 2, seats: 100, widthM: null, heightM: null, features: [] }] });
+  assert.equal(t.chain, 'イオンシネマ'); assert.equal(t.prefecture, '愛知県');
+  assert.deepEqual(t.screens[0].formats, ['ULTIRA']); assert.equal(t.screens[0].soundTier, 'immersive'); assert.equal(t.screens[0].sizeSource, 'pmil');
+  assert.ok(t.screenTypes.includes('ULTIRA'));
+  const { validateTheater } = await import('../src/optima/customTheaters.js');
+  assert.match(validateTheater({ name: '', prefecture: '東京都', screens: [{}] }).error, /劇場名/);
+  assert.match(validateTheater({ name: 'A', prefecture: '東京都', screens: [{ widthM: 10 }] }).error, /幅と高さ/);
+  const ok = validateTheater({ name: '名画座', chain: '独立系', prefecture: '東京都', url: 'https://example.com', screens: [{ label: '1', seats: 80, widthM: 6, heightM: 3, formats: ['DOLBY_ATMOS', 'NOPE'] }] });
+  assert.deepEqual(ok.theater.screens[0].formats, ['DOLBY_ATMOS']);
 });

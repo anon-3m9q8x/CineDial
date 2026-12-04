@@ -9,13 +9,19 @@ import { createOfficialFeeds } from './officialFeeds.js';
 import { hmac, safeEqual, jstDateStr } from './util.js';
 import { createCatalog, REGIONS } from './optima/catalog.js';
 import { createReviewStore, validateReview } from './optima/reviews.js';
+import { createCustomTheaterStore } from './optima/customTheaters.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
-export function createApp({ now, config = {}, demoOptions = {}, reconcileIntervalMs = 2000, feedFetch, demo = process.env.DEMO_THEATERS === '1', catalogOptions = {}, reviewOptions = {} } = {}) {
+export function createApp({ now, config = {}, demoOptions = {}, reconcileIntervalMs = 2000, feedFetch, demo = process.env.DEMO_THEATERS === '1', catalogOptions = {}, reviewOptions = {}, customTheaterOptions = {} } = {}) {
   const feeds = createOfficialFeeds(feedFetch ? { fetchImpl: feedFetch } : {});
-  const catalog = createCatalog(catalogOptions);
+  // 運営が手動で登録する劇場（初期化は非同期なので、catalog には遅延読み込みの窓口を渡す）
+  const customReady = createCustomTheaterStore(customTheaterOptions);
+  let customStore = null;
+  customReady.then((x) => { customStore = x; }, (e) => console.error('劇場の登録先の初期化に失敗しました', e));
+  const customProxy = { get version() { return customStore?.version ?? 0; }, all: async () => { try { return await (await customReady).all(); } catch { return []; } } };
+  const catalog = createCatalog({ customStore: customProxy, ...catalogOptions });
   const reviewsReady = createReviewStore(reviewOptions);
   reviewsReady.catch((e) => console.error('レビュー保存先の初期化に失敗しました', e));
   // デモ劇場（架空の作品・上映回）は DEMO_THEATERS=1 のときだけ有効
@@ -129,17 +135,19 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
       });
     }
     if (M === 'GET' && p === '/api/optima/theaters') {
-      const list = await catalog.theatersList({ ...filterParams(url), q: (url.searchParams.get('q') || '').slice(0, 40) });
+      const list = await catalog.theatersList({ ...filterParams(url), q: (url.searchParams.get('q') || '').slice(0, 40), chain: (url.searchParams.get('chain') || '').slice(0, 30) || undefined });
       const stats = await reviews.stats();
       return send(res, 200, {
         theaters: list.map((t) => ({
-          id: t.id, name: t.name, prefecture: t.prefecture, region: t.region, address: t.address, url: t.url, screenCount: t.screens.length,
+          id: t.id, name: t.name, chain: t.chain, chainKey: t.chainKey, source: t.source, screenTypes: t.screenTypes || [],
+          prefecture: t.prefecture, region: t.region, address: t.address, url: t.url, screenCount: t.screens.length,
+          maxSize: (() => { const b = t.screens.filter((s) => s.widthM && s.heightM).sort((x, y) => y.widthM * y.heightM - x.widthM * x.heightM)[0]; return b ? { widthM: b.widthM, heightM: b.heightM } : null; })(),
           seats: t.screens.reduce((n, s) => n + (s.seats || 0), 0),
           maxArea: Math.max(0, ...t.screens.map((s) => (s.widthM && s.heightM ? s.widthM * s.heightM : 0))),
           formats: [...new Set(t.screens.flatMap((s) => s.formats))],
           reviewCount: t.screens.reduce((n, s) => n + (stats.get(s.id)?.count || 0), 0),
         })),
-        regions: REGIONS, meta: await catalog.meta(),
+        regions: REGIONS, chains: await catalog.chains(), formatLabels: catalog.formatLabel, meta: await catalog.meta(),
       });
     }
     if (M === 'GET' && (m = /^\/api\/optima\/theaters\/([\w-]+)$/.exec(p))) {
@@ -163,7 +171,7 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
       }
       const stats = await reviews.stats();
       return send(res, 200, {
-        screen: hit.screen, theater: { id: hit.theater.id, name: hit.theater.name, prefecture: hit.theater.prefecture, url: hit.theater.url, scheduleUrl: hit.theater.scheduleUrl, address: hit.theater.address },
+        screen: hit.screen, theater: { id: hit.theater.id, name: hit.theater.name, chain: hit.theater.chain, chainKey: hit.theater.chainKey, source: hit.theater.source, sourceUrl: hit.theater.sourceUrl, prefecture: hit.theater.prefecture, url: hit.theater.url, address: hit.theater.address },
         film, evaluation, reviewStats: stats.get(hit.screen.id) || null, reviews: await reviews.list({ screenId: hit.screen.id, limit: 50 }), meta: await catalog.meta(),
       });
     }
@@ -278,6 +286,15 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
           const b = await json(req);
           const r = await (await reviewsReady).setHidden(m[1], !!b.hidden);
           return r ? send(res, 200, { review: r }) : send(res, 404, { error: 'not_found' });
+        }
+        if (M === 'GET' && p === '/api/admin/theaters') return send(res, 200, { theaters: await (await customReady).all() });
+        if ((M === 'POST' || M === 'DELETE') && p.startsWith('/api/admin/theaters') && !sameOrigin(req)) return send(res, 403, { error: 'bad_origin' });
+        if (M === 'POST' && p === '/api/admin/theaters') {
+          const r = await (await customReady).add(await json(req));
+          return r.error ? send(res, 400, { error: 'invalid', message: r.error }) : send(res, 200, { theater: r.theater });
+        }
+        if (M === 'DELETE' && (m = /^\/api\/admin\/theaters\/(custom-[\w]+)$/.exec(p))) {
+          return (await (await customReady).remove(m[1])) ? send(res, 200, { ok: true }) : send(res, 404, { error: 'not_found' });
         }
         const b = await json(req);
         const off = officials[b.theaterId];
