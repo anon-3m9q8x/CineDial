@@ -44,6 +44,16 @@ Cinema Optima（Screen Glow）の評価エンジンと画面を統合しまし�
 - 運営画面（`#/admin`）で非表示にできます（`ADMIN_TOKEN` を必ず設定）。
 - 保存先：環境変数 `DATABASE_URL` があれば PostgreSQL（`pg`、テーブルは自動作成）、なければ `var/reviews.json`（`REVIEWS_FILE` で変更可）。**Render の無料プランはディスクが再起動で消えるため、レビューを残すには `DATABASE_URL` の設定が必要です。** `REVIEW_SALT` を設定すると、再起動後も連投制限が引き継がれます。
 
+## 公開（Render）
+
+1. Render のサービス（cinedial）の **Environment** に次を設定する
+   - `ADMIN_TOKEN`：運営画面のログイン用トークン（Render の「Generate」で作成可）。**未設定だと Render 上では運営画面が開けません**
+   - `REVIEW_SALT`：レビューの連投制限用の値（「Generate」で作成可）
+   - `DATABASE_URL`：レビューを残す PostgreSQL の接続文字列（Neon・Supabase 等の無料DBでも可。未設定だとレビューは再起動で消える）
+2. Build Command が `npm install`（または `npm ci`）を含むことを確認する（`DATABASE_URL` を使うときに `pg` が必要）
+3. `main` にマージすると自動でデプロイされる
+4. 運営画面（`/#/admin`）は `ADMIN_TOKEN` でログイン
+
 ## 起動
 
 架空の作品・上映回を使うデモ劇場（座席予約〜決済の動作確認用）は、環境変数 `DEMO_THEATERS=1` のときだけ表示されます（既定は非表示）。

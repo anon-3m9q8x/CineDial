@@ -643,7 +643,17 @@ async function viewMypage() {
 // ---------- 運営画面 ----------
 async function viewAdmin() {
   const r = await api('/api/admin');
-  if (!r.ok) { app.innerHTML = '<p class="note bad">運営画面を表示する権限がありません。</p>'; return; }
+  if (!r.ok) {
+    app.innerHTML = `<div class="admin"><h1 class="page-title">運営画面</h1><form id="adminLogin" class="card panel" style="max-width:420px;display:grid;gap:10px">
+      <label class="field">運営トークン<input name="token" type="password" autocomplete="current-password" required></label>
+      <button class="btn">ログイン</button><p class="muted small" id="adminErr" role="alert"></p></form></div>`;
+    app.querySelector('#adminLogin').onsubmit = async (e) => {
+      e.preventDefault();
+      const x = await api('/api/admin/login', { method: 'POST', body: { token: new FormData(e.target).get('token') } });
+      if (x.ok) viewAdmin(); else app.querySelector('#adminErr').textContent = x.status === 429 ? '試行回数が多すぎます。15分後にお試しください。' : 'トークンが違います。';
+    };
+    return;
+  }
   const a = r.data;
   const demo = a.theaters.filter((t) => t.flags);
   app.innerHTML = `<div class="admin"><h1 class="page-title">運営画面</h1>

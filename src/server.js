@@ -61,7 +61,11 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
     return Object.fromEntries((req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
   }
   const memberOf = (req) => { const id = cookies(req).koma_member; return id && booking.members.has(id) ? id : null; };
-  const isAdmin = (req) => !adminToken || req.headers['x-admin-token'] === adminToken || cookies(req).koma_admin === adminToken;
+  // 本番（Render）で ADMIN_TOKEN が未設定なら運営画面は誰にも開かない。ローカルの開発・テストでは未設定なら開ける。
+  const adminOpen = !adminToken && !process.env.RENDER && process.env.NODE_ENV !== 'production';
+  const tokenOk = (t) => !!adminToken && typeof t === 'string' && safeEqual(t, adminToken);
+  const isAdmin = (req) => adminOpen || tokenOk(req.headers['x-admin-token']) || tokenOk(cookies(req).koma_admin);
+  const loginTries = new Map(); // ip -> { n, reset }
 
 
   // ---------- 鑑賞環境：作品 × 全国スクリーン ----------
@@ -254,6 +258,18 @@ export function createApp({ now, config = {}, demoOptions = {}, reconcileInterva
         return r ? send(res, 200, { member: r }) : send(res, 400, { error: 'bad_request' });
       }
       // 運営
+      if (M === 'POST' && p === '/api/admin/login') {
+        const ip = clientIp(req); const t = Date.now(); const st = loginTries.get(ip) || { n: 0, reset: t + 15 * 60e3 };
+        if (t > st.reset) { st.n = 0; st.reset = t + 15 * 60e3; }
+        if (st.n >= 10) return send(res, 429, { error: 'rate_limited' });
+        st.n++; loginTries.set(ip, st);
+        if (!sameOrigin(req)) return send(res, 403, { error: 'bad_origin' });
+        const b = await json(req);
+        if (!tokenOk(String(b.token || ''))) return send(res, 401, { error: 'bad_token' });
+        const secure = (req.headers['x-forwarded-proto'] || '').includes('https') ? '; Secure' : '';
+        return send(res, 200, { ok: true }, { 'set-cookie': `koma_admin=${encodeURIComponent(adminToken)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=43200${secure}` });
+      }
+      if (M === 'POST' && p === '/api/admin/logout') return send(res, 200, { ok: true }, { 'set-cookie': 'koma_admin=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0' });
       if (p.startsWith('/api/admin')) {
         if (!isAdmin(req)) return send(res, 401, { error: 'admin_only' });
         if (M === 'GET' && p === '/api/admin') return send(res, 200, booking.adminView());
