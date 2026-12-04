@@ -326,7 +326,7 @@ export function createBooking({ officials, demo = true, psp = createMockPsp(), n
         const f = filmById(fid);
         if (f && f.releaseDate <= today && !m.notified.has(fid)) {
           m.notified.add(fid);
-          mail(m.email, `【Cinedial】「${f.title}」の上映が始まりました`, '上映スケジュールから上映回をお選びください。');
+          mail(m.email, `【Cinedial】「${f.title}」の上映が始まりました`, '上映時刻は各映画館の公式サイトでご確認ください。');
         }
       }
     }
