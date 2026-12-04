@@ -1,0 +1,74 @@
+{
+  "source": "https://www.tohotheater.jp/service/",
+  "fetchedAt": "2026-12-04T12:13:58.107Z",
+  "services": [
+    {
+      "id": "imax",
+      "label": "IMAX",
+      "url": "https://www.tohotheater.jp/service/imax/",
+      "formats": [
+        "IMAX_LASER",
+        "IMAX_DIGITAL",
+        "IMAX"
+      ],
+      "films": [
+        "029201",
+        "029323",
+        "029955"
+      ],
+      "ok": true
+    },
+    {
+      "id": "dolby-cinema",
+      "label": "ドルビーシネマ",
+      "url": "https://www.tohotheater.jp/service/dolby-cinema/",
+      "formats": [
+        "DOLBY_CINEMA"
+      ],
+      "films": [
+        "029201",
+        "029326",
+        "029323",
+        "029629"
+      ],
+      "ok": true
+    },
+    {
+      "id": "mx4d",
+      "label": "MX4D",
+      "url": "https://www.tohotheater.jp/service/mx4d/",
+      "formats": [
+        "MX4D"
+      ],
+      "films": [
+        "029201",
+        "029323",
+        "029629"
+      ],
+      "ok": true
+    },
+    {
+      "id": "screen_x",
+      "label": "SCREEN X",
+      "url": "https://www.tohotheater.jp/service/screen_x/",
+      "formats": [
+        "SCREENX"
+      ],
+      "films": [
+        "019160"
+      ],
+      "ok": true
+    },
+    {
+      "id": "tcx_dolbyatmos",
+      "label": "TCX・ドルビーアトモス",
+      "url": "https://www.tohotheater.jp/service/tcx_dolbyatmos/",
+      "formats": [
+        "TCX",
+        "DOLBY_ATMOS"
+      ],
+      "films": [],
+      "ok": true
+    }
+  ]
+}

@@ -182,7 +182,7 @@ export async function viewFilmEnv(app, id) {
         ${f.cast ? `<p class="small muted">出演 ${esc(f.cast)}</p>` : ''}
         <div class="op-chips">${d.formats === null ? '<span class="muted small">上映形式を取得できませんでした</span>' : d.formats.length ? chips(d.formats) : '<span class="op-chip">通常上映</span>'}</div>
         <p class="small muted">上映形式は TOHOシネマズ公式のサービス案内（上映作品紹介）に載っているものです。</p>
-        ${(f.theaters || []).map((t) => `<a class="op-ext" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}公式の作品ページ ${I.ext}</a>`).join('')}
+        ${[...new Map((f.theaters || []).map((t) => [t.url, t])).values()].map((t) => `<a class="op-ext" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}公式の作品ページ ${I.ext}</a>`).join('')}
       </div>
     </article>
     ${top ? `<section class="panel op-pad" aria-labelledby="top-t">
