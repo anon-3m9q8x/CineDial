@@ -1,0 +1,44 @@
+name: TOHOシネマズの劇場設備と上映形式を更新
+
+on:
+  schedule:
+    # 作品の上映形式：毎日 日本時間 0:23
+    - cron: '23 15 * * *'
+    # 全国の劇場設備：毎週月曜 日本時間 4:41
+    - cron: '41 19 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'all（劇場設備＋上映形式）または formats（上映形式のみ）'
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: toho-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 公式サイトから読み取る
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "${{ github.event.schedule }}" = "23 15 * * *" ]; then MODE=formats; fi
+          if [ "$MODE" = "formats" ]; then node scripts/scrape-toho-screens.mjs formats; else node scripts/scrape-toho-screens.mjs; fi
+      - name: 変更があれば保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/toho-screens.json data/toho-formats.json
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "TOHOシネマズの劇場設備・上映形式を更新"
+          git pull --rebase origin main
+          git push origin HEAD:main

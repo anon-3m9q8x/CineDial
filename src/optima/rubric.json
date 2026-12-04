@@ -1,0 +1,16 @@
+{
+  "version": "cinedial-env-v1",
+  "note": "独自の比較指標で、公式の品質認証ではありません。公式サイトで確認できる設備情報だけで採点し、分からない項目は0点にせず範囲で示します。変更時は新しいバージョンを追加します。",
+  "weights": { "format": 40, "size": 30, "sound": 20, "picture": 10 },
+  "size": { "saturationM2": 150 },
+  "format": {
+    "premiumImageMatch": 100,
+    "experienceMatch": 80,
+    "standardWhenNoPremium": 100,
+    "standardWhenPremiumExists": 50,
+    "premiumScreenWithoutListing": 40
+  },
+  "sound": { "immersive": 100, "imax_12ch": 100, "imax": 70, "goon": 70, "7.1": 60, "5.1": 40 },
+  "picture": { "IMAX_LASER": 100, "DOLBY_CINEMA": 100, "IMAX_DIGITAL": 70 },
+  "status": { "provisionalMinCoverage": 0.8 }
+}
