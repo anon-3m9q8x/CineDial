@@ -1,5 +1,5 @@
 // Cinedial フロントエンド（ハッシュルーティングの小さなSPA）
-import { initTheme, renderReviewAdmin, viewFilmEnv, viewOptimaHome, viewReviews, viewScreen, viewTheater, viewTheaters } from './optima.js';
+import { filmArt, initTheme, renderReviewAdmin, viewFilmEnv, viewOptimaHome, viewReviews, viewScreen, viewTheater, viewTheaters } from './optima.js';
 const app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const yen = (n) => `¥${Number(n).toLocaleString('ja-JP')}`;
@@ -71,12 +71,8 @@ async function loadNowShowing() {
   return nowShowingCache.data;
 }
 
-function filmImg(f, cls = 'poster') {
-  if (!f.image) return `<span class="${cls}"></span>`;
-  // 縦長ポスターは切らずに全体を見せ、背景にぼかした同じ画像を敷く
-  if (f.imageShape === 'portrait') return `<span class="${cls} portrait" style="--bg-img:url('${esc(f.image)}')"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.removeAttribute('style');this.remove()"></span>`;
-  return `<span class="${cls}"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
-}
+// 公式サイトの作品画像（配給会社の著作物）は使わず、作品名から生成したオリジナルの図版を表示する
+const filmImg = (f, cls = 'poster') => filmArt(f, cls);
 
 const nsState = { q: '', mode: 'now' };
 const jpDate = (d) => `${Number(d.slice(5, 7))}月${Number(d.slice(8))}日（${WD[dow(d)]}）`;

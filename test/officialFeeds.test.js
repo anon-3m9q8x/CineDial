@@ -38,7 +38,7 @@ test('作品は映画館をまたいで1つに統合し、上映館の一覧を�
   ]);
   assert.equal(films.length, 2);
   assert.deepEqual(films[0].theaters.map((t) => t.theaterId), ['toho', 'gdcs-ikebukuro']);
-  assert.equal(films[0].image, 'x.jpg');
+  assert.equal(films[0].image, null, '外部の作品画像は使わない');
 });
 
 const jst = (d) => Date.parse(`${d}T12:00:00+09:00`);
@@ -93,8 +93,8 @@ test('グランドシネマサンシャインは GitHub Actions が保存した�
   const r = await feeds.nowShowing();
   const kimi = r.films.find((f) => f.title === '君の話');
   assert.deepEqual(kimi.theaters.map((x) => x.theaterId), ['toho', 'gdcs-ikebukuro']);
-  assert.equal(kimi.imageShape, 'wide', 'TOHOの横長画像を優先');
-  assert.equal(r.films.find((f) => f.title === '池袋だけ').imageShape, 'portrait');
+  assert.ok(!/tohotheater\.jp/.test(kimi.image || ''), 'TOHOシネマズ公式サイトの画像は使わない');
+  assert.equal(r.films.find((f) => f.title === '池袋だけ').image, null, 'グランドシネマサンシャインの画像も使わない');
   assert.equal(r.upcoming[0].title, 'VIVANT');
   assert.equal(r.sources.find((s) => s.theaterId === 'gdcs-ikebukuro').status, 'ok');
   // 36時間以上更新がなければ注意を出す

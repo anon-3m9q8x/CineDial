@@ -31,7 +31,7 @@ const I = {
 const chips = (formats = [], cls = '') => formats.filter((f) => FORMAT_LABEL[f]).map((f) => `<span class="op-chip ${cls} ${f.startsWith('IMAX') || f === 'DOLBY_CINEMA' ? 'hi' : ''}">${esc(FORMAT_LABEL[f])}</span>`).join('');
 const statusBadge = (s) => `<span class="op-badge ${STATUS[s][0]}">${STATUS[s][1]}</span>`;
 const stars = (v) => (v ? `<span class="op-stars" aria-label="5点中${num(v)}点"><span style="--v:${(v / 5) * 100}%"></span></span><b class="num">${num(v)}</b>` : '<span class="muted">—</span>');
-const filmImg = (f, cls = 'op-img') => (f?.image ? `<span class="${cls}"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>` : `<span class="${cls} empty"></span>`);
+const filmImg = (f, cls = 'op-img') => filmArt(f, cls);
 const sizeText = (s) => (s.widthM && s.heightM ? `${s.widthM}×${s.heightM}m（${num(s.widthM * s.heightM, 0)}m²）` : '寸法非公表');
 
 function scoreBlock(r, size = 'md') {
@@ -42,8 +42,68 @@ function scoreBlock(r, size = 'md') {
   </div>`;
 }
 
+// ---------- 作品カード（公式画像は使わず、作品名から決まる配色で描くオリジナルの図版） ----------
+const hashStr = (s) => { let h = 2166136261; for (const c of String(s ?? '')) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// [奥の色, 中間色, 光の色, 文字色]：ベルベット・真鍮・夜明けなど映画館の質感から取った配色
+const PALETTES = [
+  ['#2A0E14', '#7A1F2B', '#F3B562', '#FFF4E2'], ['#0E2226', '#1F5A5C', '#E9C46A', '#F6F1E3'], ['#1B1030', '#5B2A6E', '#FF9E7A', '#FFEFE6'],
+  ['#12210F', '#3E5A2B', '#D9C27E', '#F4F1E4'], ['#0D1424', '#24406B', '#FF7A59', '#FDF1E9'], ['#2B1A0E', '#8C4A1E', '#FFD38A', '#FFF6E8'],
+  ['#1A0F1F', '#6B2346', '#F7C6A3', '#FFF1EC'], ['#0F1A1C', '#2D4F4A', '#F28F6B', '#F3EFE8'], ['#221616', '#5E3A2E', '#9FD3C7', '#F5EFEA'],
+  ['#10131F', '#3B3F7A', '#F5D06F', '#F7F3E8'],
+];
+export function filmPalette(title) { return PALETTES[hashStr(title) % PALETTES.length]; }
+const BADGE = { IMAX: 'IMAX', DOLBY_CINEMA: 'DOLBY CINEMA', MX4D: 'MX4D', '4DX': '4DX', SCREENX: 'SCREEN X' };
+function premiumBadges(f) {
+  const fm = new Set([...(f?.formats || []), ...(f?.theaters || []).flatMap((t) => t.formats || [])].map((x) => (x.startsWith('IMAX') ? 'IMAX' : x)));
+  return Object.keys(BADGE).filter((k) => fm.has(k)).slice(0, 3).map((k) => `<b class="fa-badge${k === 'IMAX' || k === 'DOLBY_CINEMA' ? ' hi' : ''}">${BADGE[k]}</b>`).join('');
+}
+let artSeq = 0;
+export function filmArt(f, cls = 'op-img') {
+  const title = f?.title || '';
+  const h = hashStr(title); const r = rng(h); const [deep, mid, light, ink] = filmPalette(title);
+  const id = `fa${(artSeq++).toString(36)}`;
+  const left = h & 1; const px = left ? 30 + r() * 60 : 230 + r() * 60; // 映写窓の位置
+  const tilt = (r() - 0.5) * 60;
+  const dust = Array.from({ length: 18 }, () => { const t = r(); const x = px + (160 + tilt - px) * t + (r() - 0.5) * 120 * t; const y = 6 + t * 150; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.4 + r() * 1.3).toFixed(2)}" opacity="${(0.25 + r() * 0.6).toFixed(2)}"/>`; }).join('');
+  const seats = [0, 1].map((row) => { const y = 168 + row * 18; const w = 26 + row * 4; const n = Math.ceil(340 / (w + 4)) + 1; const off = row ? -w / 2 : 0;
+    return Array.from({ length: n }, (_, i) => `<rect x="${(off + i * (w + 4) - 8).toFixed(1)}" y="${y}" width="${w}" height="30" rx="${w * 0.35}"/>`).join(''); }).join('');
+  const sprockets = Array.from({ length: 12 }, (_, i) => `<rect x="${left ? 306 : 4}" y="${6 + i * 16.5}" width="9" height="7" rx="1.6"/>`).join('');
+  const vertical = [...title].length <= 6 && !/[A-Za-z]{4}/.test(title);
+  return `<span class="${cls} film-art${vertical ? ' v' : ''}" style="--fa-deep:${deep};--fa-mid:${mid};--fa-light:${light};--fa-ink:${ink}" role="img" aria-label="${esc(title)}">
+    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="${left ? 1 : 0}" y2="1"><stop offset="0" stop-color="${mid}"/><stop offset=".75" stop-color="${deep}"/></linearGradient>
+      <linearGradient id="${id}b" x1="${left ? 0 : 1}" y1="0" x2="${left ? 1 : 0}" y2="1"><stop offset="0" stop-color="${light}" stop-opacity=".75"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></linearGradient>
+      <radialGradient id="${id}v" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${h % 97}" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+      <filter id="${id}s"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <rect width="320" height="200" fill="url(#${id}g)"/>
+    <circle cx="${(left ? 250 : 70) + (r() - 0.5) * 40}" cy="${40 + r() * 40}" r="${50 + r() * 40}" fill="${light}" opacity=".12" filter="url(#${id}s)"/>
+    <polygon points="${px - 4},0 ${px + 4},0 ${190 + tilt},210 ${110 + tilt},210" fill="url(#${id}b)" opacity=".55" filter="url(#${id}s)"/>
+    <polygon points="${px - 1.5},0 ${px + 1.5},0 ${168 + tilt},210 ${142 + tilt},210" fill="url(#${id}b)" opacity=".5"/>
+    <circle cx="${px}" cy="0" r="10" fill="${light}" opacity=".9" filter="url(#${id}s)"/>
+    <g fill="${ink}">${dust}</g>
+    <g fill="${deep}" opacity=".92">${seats}</g>
+    <g fill="${deep}" opacity=".35">${sprockets}</g>
+    <rect width="320" height="200" fill="url(#${id}v)"/>
+    <rect width="320" height="200" filter="url(#${id}n)" opacity=".16" style="mix-blend-mode:overlay"/>
+  </svg>
+  <span class="fa-badges">${premiumBadges(f)}</span>
+  <span class="fa-title" aria-hidden="true">${esc(title)}</span></span>`;
+}
+
+/** スクリーンに映る光（作品の配色で描くグラデーションと光の筋。ポスター画像は使わない） */
+function screenLight({ ix, iy, iw, ih, id, title }) {
+  const [deep, mid, light] = filmPalette(title); const r = rng(hashStr(title));
+  const streaks = Array.from({ length: 5 }, () => { const x = ix + r() * iw; const w = iw * (0.04 + r() * 0.1); return `<rect x="${x.toFixed(1)}" y="${iy}" width="${w.toFixed(1)}" height="${ih}" fill="${light}" opacity="${(0.05 + r() * 0.12).toFixed(2)}" transform="skewX(${((r() - 0.5) * 30).toFixed(1)})"/>`; }).join('');
+  return `<defs><linearGradient id="${id}sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mid}"/><stop offset=".55" stop-color="${deep}"/><stop offset="1" stop-color="${mid}"/></linearGradient>
+    <radialGradient id="${id}sh" cx="${(0.3 + r() * 0.4).toFixed(2)}" cy=".35" r=".6"><stop offset="0" stop-color="${light}" stop-opacity=".75"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient>
+    <clipPath id="${id}cp"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}"/></clipPath></defs>
+    <g clip-path="url(#${id}cp)"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="url(#${id}sc)"/><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="url(#${id}sh)"/>${streaks}</g>`;
+}
+
 /** 客席から見たスクリーン（比率を切り替えると映像と黒帯が変わる） */
-function hallSvg({ widthM, heightM, ratio, image, label }) {
+function hallSvg({ widthM, heightM, ratio, film, label }) {
   const W = widthM || 20; const H = heightM || 9;
   const s = Math.min(300 / W, 190 / H); const sw = W * s; const sh = H * s; const sx = 500 - sw / 2; const sy = 24;
   const iw = Math.min(W, H * ratio) * s; const ih = iw / ratio; const ix = sx + (sw - iw) / 2; const iy = sy + (sh - ih) / 2;
@@ -64,7 +124,7 @@ function hallSvg({ widthM, heightM, ratio, image, label }) {
     <polygon points="${ix},${iy} ${ix + iw},${iy} ${ix + iw},${iy + ih} 540,400 460,400 ${ix},${iy + ih}" fill="url(#${id}b)"/>
     <ellipse cx="500" cy="${sy + sh + 26}" rx="360" ry="60" fill="url(#${id}s)"/>
     <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#020509" stroke="rgba(255,255,255,.16)"/>
-    ${image ? `<image href="${esc(image)}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` : `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#1F4E8C"/>`}
+    ${screenLight({ ix, iy, iw, ih, id, title: film?.title || label })}
     ${band > 14 ? `<text x="500" y="${sy + band / 2 + 4}" text-anchor="middle" fill="rgba(241,245,250,.45)" font-size="11">黒帯</text><text x="500" y="${sy + sh - band / 2 + 4}" text-anchor="middle" fill="rgba(241,245,250,.45)" font-size="11">黒帯</text>` : ''}
     ${rows}
   </svg>`;
@@ -113,7 +173,7 @@ export async function viewOptimaHome(app) {
           <p>全国 ${data.meta.theaterCount} 劇場・${data.meta.screenCount} スクリーンのうち、<b>${esc(featured.best.theaterName)} ${esc(featured.best.screenLabel)}</b>（${esc(featured.best.edition)}）が最も適合します。</p>
           <div class="op-actions"><a class="btn" href="#/film/${enc(featured.id)}">おすすめの上映環境を見る</a><a class="btn sub" href="#/reviews">みんなのレビュー</a></div>
         </div>
-        <div class="op-hero-hall">${hallSvg({ widthM: 25, heightM: 12, ratio: featured.formats?.some((x) => x.startsWith('IMAX')) ? 1.9 : 2.39, image: featured.image, label: featured.best.screenLabel })}</div>
+        <div class="op-hero-hall">${hallSvg({ widthM: 25, heightM: 12, ratio: featured.formats?.some((x) => x.startsWith('IMAX')) ? 1.9 : 2.39, film: featured, label: featured.best.screenLabel })}</div>
       </section>` : ''}
       <section aria-labelledby="ns-t">
         <div class="op-sec-head"><h2 id="ns-t">上映中の作品 <span class="muted num">${list.length}</span></h2>
@@ -175,7 +235,7 @@ export async function viewFilmEnv(app, id) {
   const top = d.screens[0];
   app.innerHTML = `<a class="back" href="#/">‹ 上映中の作品</a>
     <article class="op-film">
-      ${filmImg(f, 'op-img op-film-img')}
+      ${filmImg(d.formats ? { ...f, formats: d.formats, theaters: [] } : f, 'op-img op-film-img')}
       <div class="op-film-info">
         <h1>${esc(f.title)}</h1>
         <p class="muted">${f.upcoming ? `${f.releaseDate ? `${esc(f.releaseDate)} 公開予定` : '公開予定'}` : '上映中'}${f.director ? `・監督 ${esc(f.director)}` : ''}</p>
@@ -188,7 +248,7 @@ export async function viewFilmEnv(app, id) {
     ${top ? `<section class="panel op-pad" aria-labelledby="top-t">
       <h2 id="top-t">いちばんのおすすめ：${esc(top.theater.name)} ${esc(top.screen.label)}</h2>
       <div class="op-top">
-        <div>${hallSvg({ widthM: top.screen.widthM, heightM: top.screen.heightM, ratio: top.result.matchedFormat?.startsWith('IMAX') ? 1.9 : 2.39, image: f.image, label: `${top.theater.name} ${top.screen.label}` })}
+        <div>${hallSvg({ widthM: top.screen.widthM, heightM: top.screen.heightM, ratio: top.result.matchedFormat?.startsWith('IMAX') ? 1.9 : 2.39, film: f, label: `${top.theater.name} ${top.screen.label}` })}
           <p class="small muted">${top.screen.widthM ? '' : 'スクリーン寸法が非公表のため、図の大きさは目安です。'}作品の画面比率は公表されていないため、IMAX は 1.90:1、それ以外は 2.39:1 で描いています。</p></div>
         <div>${scoreBlock(top.result, 'lg')}<p>${esc(top.result.edition)}　${chips(top.screen.formats)}</p>${breakdown(top.result)}</div>
       </div>
@@ -247,7 +307,7 @@ export async function viewTheater(app, id) {
         <td>${s.reviews ? `${stars(s.reviews.avgOverall)} <span class="muted small">${s.reviews.count}件</span>` : '<span class="muted small">—</span>'}</td></tr>`).join('')}
     </tbody></table></div>
     <section class="panel op-pad"><h2>この劇場のレビュー</h2>${r.data.reviews.length ? `<ul class="op-reviews">${r.data.reviews.map((x) => reviewItem(x, { showFilm: true, showScreen: true })).join('')}</ul>` : '<p class="muted">まだレビューはありません。</p>'}</section>
-    <p class="cd-src">出典：TOHOシネマズ公式「施設紹介」（取得 ${dt(Date.parse(r.data.meta.screensFetchedAt))}）。寸法は公式記載の値で、実際の映写範囲とは異なる場合があります。</p>`;
+    <p class="cd-src">出典：TOHOシネマズ公式「施設紹介」（取得 ${dt(Date.parse(r.data.meta.screensFetchedAt))}）。${r.data.meta.pmilFetchedAt ? `公式に寸法の記載がないスクリーンは<a href="https://cinema.pmil.me/ja/landing/largest-screens" target="_blank" rel="noopener">シネママップ</a>の掲載値で補っています（取得 ${dt(Date.parse(r.data.meta.pmilFetchedAt))}）。` : ''}寸法は公式記載の値で、実際の映写範囲とは異なる場合があります。</p>`;
 }
 
 // ---------- スクリーン（シミュレーターとレビュー投稿） ----------
@@ -264,7 +324,7 @@ export async function viewScreen(app, id, params) {
     <div class="op-chips">${chips(s.formats)}</div>
     <div class="op-specs">
       <div class="panel op-pad"><span class="eyebrow">座席</span><b class="num big">${s.seats ?? '—'}</b><span class="muted small">${s.wheelchair ? `車椅子 ${s.wheelchair}` : ''}</span></div>
-      <div class="panel op-pad"><span class="eyebrow">スクリーン</span><b class="num big">${s.widthM ? `${s.widthM}×${s.heightM}m` : '非公表'}</b><span class="muted small">${s.widthM ? `${num(s.widthM * s.heightM, 0)}m²（公式記載）` : '公式に寸法の記載なし'}</span></div>
+      <div class="panel op-pad"><span class="eyebrow">スクリーン</span><b class="num big">${s.widthM ? `${s.widthM}×${s.heightM}m` : '非公表'}</b><span class="muted small">${s.widthM ? `${num(s.widthM * s.heightM, 0)}m²（${s.sizeSource === 'pmil' ? 'シネママップ掲載' : '公式記載'}）` : '公式に寸法の記載なし'}</span></div>
       <div class="panel op-pad"><span class="eyebrow">音響</span><b>${esc(SOUND[s.soundTier] || '不明')}</b><span class="muted small">${esc(s.sound || '')}</span></div>
       <div class="panel op-pad"><span class="eyebrow">レビュー</span>${reviewStats ? `<span>${stars(reviewStats.avgOverall)}</span><span class="muted small">${reviewStats.count}件・映像 ${num(reviewStats.avgPicture)}／音響 ${num(reviewStats.avgSound)}／座席 ${num(reviewStats.avgSeat)}</span>` : '<span class="muted">まだありません</span>'}</div>
     </div>
@@ -276,7 +336,7 @@ export async function viewScreen(app, id, params) {
         ${s.widthM ? `<label class="op-field op-range-field" for="op-dist">スクリーンからの距離 <b class="num" id="op-distv"></b><input id="op-dist" type="range" min="4" max="${Math.max(30, Math.round(s.widthM * 2.5))}" step="0.5" value="${dist}"></label>` : ''}
       </div>
       <dl class="op-kv" id="op-kv"></dl>
-      <p class="small muted">平面スクリーンに映像を収める簡易モデルです。${s.widthM ? '寸法は公式記載の最大寸法で、実際の映写範囲や座席位置は考慮していません。' : 'このスクリーンは寸法が非公表のため、図の大きさは目安で視野角は計算しません。'}</p>
+      <p class="small muted">平面スクリーンに映像を収める簡易モデルです。${s.widthM ? `寸法は${s.sizeSource === 'pmil' ? 'シネママップ掲載' : '公式記載'}の最大寸法で、実際の映写範囲や座席位置は考慮していません。` : 'このスクリーンは寸法が非公表のため、図の大きさは目安で視野角は計算しません。'}</p>
     </section>
     <section class="panel op-pad" aria-labelledby="ev-t">
       <h2 id="ev-t">作品で評価する</h2>
@@ -293,7 +353,7 @@ export async function viewScreen(app, id, params) {
     </section>
     <p class="cd-src">出典：<a href="${esc(t.url)}" target="_blank" rel="noopener">TOHOシネマズ公式「施設紹介」</a>（取得 ${dt(Date.parse(r.data.meta.screensFetchedAt))}）。</p>`;
   const drawHall = () => {
-    app.querySelector('#op-hall').innerHTML = hallSvg({ widthM: s.widthM, heightM: s.heightM, ratio, image: filmObj?.image, label: `${t.name} ${s.label}` });
+    app.querySelector('#op-hall').innerHTML = hallSvg({ widthM: s.widthM, heightM: s.heightM, ratio, film: filmObj, label: `${t.name} ${s.label}` });
     app.querySelectorAll('[data-ratio]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.ratio) === ratio)));
     const kv = [];
     if (s.widthM) {

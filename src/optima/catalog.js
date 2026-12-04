@@ -5,6 +5,20 @@ import { evaluateScreen, FORMAT_LABEL } from './scoring.js';
 
 const SCREENS_FILE = new URL('../../data/toho-screens.json', import.meta.url);
 const FORMATS_FILE = new URL('../../data/toho-formats.json', import.meta.url);
+const PMIL_FILE = new URL('../../data/pmil-screens.json', import.meta.url);
+
+// シネママップ（cinema.pmil.me）のスクリーンと対応づける：番号・本館/別館・座席数で照合
+const annexOf = (s) => (/別館/.test(s) ? 'annex' : /本館/.test(s) ? 'main' : /chanter|シャンテ/i.test(s) ? 'chanter' : '');
+export function matchPmilScreen(screen, pmilScreens = []) {
+  const n = Number(screen.label.match(/\d+/)?.[0]);
+  if (!n) return null;
+  let c = pmilScreens.filter((x) => x.number === n && annexOf(x.name) === annexOf(screen.label));
+  if (c.length > 1) c = c.filter((x) => x.seats === screen.seats);
+  const x = c.length === 1 ? c[0] : null;
+  // 座席数が両方わかっていて食い違う場合は別スクリーンとみなす
+  if (x && screen.seats && x.seats && x.seats !== screen.seats) return null;
+  return x;
+}
 
 export const REGIONS = [
   ['北海道・東北', ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県']],
@@ -18,21 +32,27 @@ export const regionOf = (pref) => REGIONS.find(([, ps]) => ps.includes(pref))?.[
 
 const slug = (s) => s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'screen';
 
-export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMATS_FILE } = {}) {
+export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMATS_FILE, pmilFile = PMIL_FILE } = {}) {
   let cache = null;
 
   async function load() {
-    const [a, b] = await Promise.all([fs.stat(screensFile).catch(() => null), fs.stat(formatsFile).catch(() => null)]);
-    const key = `${a?.mtimeMs}:${b?.mtimeMs}`;
+    const [a, b, pm] = await Promise.all([fs.stat(screensFile).catch(() => null), fs.stat(formatsFile).catch(() => null), fs.stat(pmilFile).catch(() => null)]);
+    const key = `${a?.mtimeMs}:${b?.mtimeMs}:${pm?.mtimeMs}`;
     if (cache && cache.key === key) return cache;
     const sd = a ? JSON.parse(await fs.readFile(screensFile, 'utf8')) : { theaters: [], fetchedAt: null };
     const fd = b ? JSON.parse(await fs.readFile(formatsFile, 'utf8')) : { services: [], fetchedAt: null };
+    const pd = pm ? JSON.parse(await fs.readFile(pmilFile, 'utf8')) : { theaters: {}, fetchedAt: null };
     const theaters = sd.theaters.map((t) => {
       const used = new Map();
       const screens = t.screens.map((s) => {
         let id = `${t.id}-${slug(s.label)}`;
         const n = (used.get(id) || 0) + 1; used.set(id, n); if (n > 1) id += `-${n}`;
-        return { ...s, id, theaterId: t.id };
+        // 寸法は公式記載を優先し、記載がないものだけシネママップの値で補う
+        const pt = pd.theaters?.[t.id];
+        if (s.widthM && s.heightM) return { ...s, id, theaterId: t.id, sizeSource: 'official' };
+        const x = pt && matchPmilScreen(s, pt.screens);
+        if (x?.widthM && x?.heightM) return { ...s, widthM: x.widthM, heightM: x.heightM, id, theaterId: t.id, sizeSource: 'pmil', sizeSourceUrl: pt.url };
+        return { ...s, id, theaterId: t.id, sizeSource: null };
       });
       return { ...t, region: regionOf(t.prefecture), screens };
     });
@@ -44,7 +64,7 @@ export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMAT
       // IMAX はスクリーン側でレーザー／デジタルを区別するため、作品側は IMAX にまとめる
       s.formats.forEach((f) => filmFormats.get(code).add(f.startsWith('IMAX') ? 'IMAX' : f));
     }
-    cache = { key, theaters, screenById, filmFormats, formatsOk: okServices.length > 0, screensFetchedAt: sd.fetchedAt, formatsFetchedAt: fd.fetchedAt, services: fd.services, source: sd.source };
+    cache = { key, theaters, screenById, filmFormats, formatsOk: okServices.length > 0, screensFetchedAt: sd.fetchedAt, pmilFetchedAt: pd.fetchedAt, pmilSource: pd.source || null, formatsFetchedAt: fd.fetchedAt, services: fd.services, source: sd.source };
     return cache;
   }
 
@@ -87,7 +107,7 @@ export function createCatalog({ screensFile = SCREENS_FILE, formatsFile = FORMAT
   }
 
   function meta(c) {
-    return { screensFetchedAt: c.screensFetchedAt, formatsFetchedAt: c.formatsFetchedAt, source: c.source, services: c.services.map(({ id, label, url, ok, films }) => ({ id, label, url, ok, count: films.length })), theaterCount: c.theaters.length, screenCount: c.screenById.size };
+    return { screensFetchedAt: c.screensFetchedAt, pmilFetchedAt: c.pmilFetchedAt, pmilSource: c.pmilSource, formatsFetchedAt: c.formatsFetchedAt, source: c.source, services: c.services.map(({ id, label, url, ok, films }) => ({ id, label, url, ok, count: films.length })), theaterCount: c.theaters.length, screenCount: c.screenById.size };
   }
 
   return {

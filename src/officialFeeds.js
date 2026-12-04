@@ -22,7 +22,8 @@ function tohoFilm(m) {
     director: m.kantokuNm || '',
     cast: m.syutuenSyaNm || '',
     copyright: m.copyrightNm || '',
-    image: m.sakuhinGazouNm && /^[\w.-]+$/.test(m.sakuhinGazouNm) && /^\d+$/.test(m.mcode) ? `https://www.tohotheater.jp/images_net/movie/${m.mcode}/${m.sakuhinGazouNm}` : null,
+    // 作品画像の著作権は配給会社にあるため、公式サイトの画像は使わない（画面ではオリジナルの図版を描く）
+    image: null,
     url: `https://hlo.tohotheater.jp/net/movie/TNPI3060J01.do?sakuhin_cd=${encodeURIComponent(m.mcode)}`,
   };
 }
@@ -75,7 +76,7 @@ const SOURCES = [
     async load({ today, files }) {
       const d = JSON.parse(await fs.readFile(files.gdcs || GDCS_FILE, 'utf8'));
       if (!Array.isArray(d.now)) throw new Error('unexpected format');
-      const map = (m) => ({ id: String(m.id), title: m.title, subTitle: m.subTitle || '', director: '', cast: '', copyright: '', image: m.image || null, imageShape: 'portrait', formats: m.formats || [], url: m.url });
+      const map = (m) => ({ id: String(m.id), title: m.title, subTitle: m.subTitle || '', director: '', cast: '', copyright: '', image: null, imageShape: null, /* ポスター画像（配給会社の著作物）は使わない */ formats: m.formats || [], url: m.url });
       return {
         films: d.now.map(map),
         upcoming: (d.upcoming || []).map((m) => ({ ...map(m), releaseDate: m.releaseDate || null, releaseLabel: m.releaseLabel || null })),
@@ -179,9 +180,9 @@ export function mergeFilms(sources, field = 'films') {
   for (const src of sources) {
     for (const f of src[field] || []) {
       const key = normTitle(f.title);
-      if (!map.has(key)) map.set(key, { id: `${src.theaterId}-${f.id}`, title: f.title, image: f.image, imageShape: f.image ? (f.imageShape || 'wide') : null, director: f.director, cast: f.cast, copyright: f.copyright, releaseDate: f.releaseDate || null, theaters: [] });
+      if (!map.has(key)) map.set(key, { id: `${src.theaterId}-${f.id}`, title: f.title, image: null, imageShape: null, director: f.director, cast: f.cast, copyright: f.copyright, releaseDate: f.releaseDate || null, theaters: [] });
       const m = map.get(key);
-      if (!m.image && f.image) { m.image = f.image; m.imageShape = f.imageShape || 'wide'; } m.director ||= f.director; m.cast ||= f.cast; m.copyright ||= f.copyright;
+      m.director ||= f.director; m.cast ||= f.cast; m.copyright ||= f.copyright;
       if (f.releaseDate && (!m.releaseDate || f.releaseDate < m.releaseDate)) m.releaseDate = f.releaseDate;
       m.theaters.push({ theaterId: src.theaterId, name: src.name, url: f.url, releaseDate: f.releaseDate || null, subTitle: f.subTitle || '', formats: f.formats || [] });
     }

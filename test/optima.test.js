@@ -160,3 +160,12 @@ test('API：作品ごとのおすすめ環境とレビュー投稿（Origin 確�
     assert.equal(list.films[0].best.screenLabel, 'SCREEN 10');
   } finally { app.close(); }
 });
+
+test('シネママップの寸法は公式に記載がないスクリーンだけ補う', async () => {
+  const { matchPmilScreen } = await import('../src/optima/catalog.js');
+  const pm = [{ name: '（本館）Screen 2', number: 2, seats: 452, widthM: null, heightM: null }, { name: 'Screen 11', number: 11, seats: 437, widthM: 17.9, heightM: 7.5 }];
+  assert.equal(matchPmilScreen({ label: 'SCREEN 11', seats: 437 }, pm).widthM, 17.9);
+  assert.equal(matchPmilScreen({ label: 'SCREEN 11', seats: 120 }, pm), null, '座席数が違えば別スクリーン');
+  assert.equal(matchPmilScreen({ label: '(別館)SCREEN 2', seats: 452 }, pm), null, '本館と別館は区別する');
+  assert.equal(matchPmilScreen({ label: 'PREMIER', seats: 97 }, pm), null);
+});

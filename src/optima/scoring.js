@@ -62,7 +62,7 @@ export function evaluateScreen(film, screen, r = rubric) {
   const area = screen.widthM && screen.heightM ? screen.widthM * screen.heightM : null;
   const size = area === null
     ? crit('size', null, sf.some((f) => f.startsWith('IMAX')) ? 'IMAXスクリーンの寸法は公式の施設紹介に記載がないため不明' : 'スクリーン寸法が公式に記載されていないため不明')
-    : crit('size', 100 * Math.min(area / r.size.saturationM2, 1), `公式記載 ${screen.widthM}×${screen.heightM}m（${area.toFixed(1)}m²）。${r.size.saturationM2}m² で満点の暫定基準（最適な大きさを意味しない）`);
+    : crit('size', 100 * Math.min(area / r.size.saturationM2, 1), `${screen.sizeSource === 'pmil' ? 'シネママップ掲載' : '公式記載'} ${screen.widthM}×${screen.heightM}m（${area.toFixed(1)}m²）。${r.size.saturationM2}m² で満点の暫定基準（最適な大きさを意味しない）`);
 
   const tierLabel = { immersive: 'イマーシブ音響（ドルビーアトモス等）', imax_12ch: 'IMAX 12chサウンド', imax: 'IMAXサウンド', goon: '轟音シアター（強化した音響システム）', '7.1': '7.1ch', '5.1': '5.1ch' };
   const sv = screen.soundTier ? r.sound[screen.soundTier] ?? null : null;

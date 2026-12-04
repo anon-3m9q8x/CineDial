@@ -545,3 +545,22 @@ body { font-size: 15px; line-height: 1.6; }
 .op-field select, .op-field input, .op-field textarea { max-width: 100%; min-width: 0; width: 100%; }
 .op-filter .op-field { min-width: 0; max-width: 100%; }
 .op-pad > *, .op-top > * { min-width: 0; }
+
+/* ===== 作品の図版（公式画像の代わりに作品名から生成：映写の光・客席・フィルムの粒子） ===== */
+.film-art { position: relative; display: block; overflow: hidden; container-type: inline-size; background: var(--fa-deep, #111); color: var(--fa-ink, #fff); isolation: isolate; }
+.film-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.cd-tile:hover .film-art > svg, .op-tile:hover .film-art > svg { transform: scale(1.05); }
+.film-art .fa-title { position: absolute; left: 7%; right: 7%; bottom: 9%; z-index: 1; font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; font-weight: 700;
+  font-size: clamp(13px, 8.5cqw, 40px); line-height: 1.22; letter-spacing: .04em; overflow-wrap: anywhere; text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 0 18px var(--fa-deep);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.film-art .fa-title::before { content: ""; display: block; width: 2.2em; height: 2px; margin-bottom: .45em; background: var(--fa-light); opacity: .85; }
+.film-art.v .fa-title { left: auto; right: 9%; top: 9%; bottom: 9%; writing-mode: vertical-rl; display: block; max-width: 55%; font-size: clamp(12px, 7cqw, 40px); letter-spacing: .1em; }
+.film-art.v .fa-title::before { width: 2px; height: 2.2em; margin: 0 0 0 .45em; }
+.film-art .fa-badges { position: absolute; top: 7%; left: 6%; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; max-width: 70%; }
+.film-art.v .fa-badges { flex-direction: column; align-items: flex-start; }
+.fa-badge { font: 700 clamp(8px, 3.4cqw, 11px)/1 "Inter", system-ui, sans-serif; letter-spacing: .08em; padding: .45em .6em; border-radius: 3px; color: var(--fa-ink); border: 1px solid color-mix(in srgb, var(--fa-ink) 55%, transparent); background: color-mix(in srgb, var(--fa-deep) 55%, transparent); backdrop-filter: blur(4px); }
+.fa-badge.hi { background: var(--fa-light); color: var(--fa-deep); border-color: transparent; }
+.cd-img.film-art::after, .cd-img.film-art:empty::after { content: none; }
+:root[data-theme="light"] .film-art { box-shadow: 0 1px 2px rgba(20,34,53,.12), 0 6px 18px rgba(20,34,53,.10); }
+:root[data-theme="light"] .op-img.film-art { border-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .film-art > svg { transition: none; } }
