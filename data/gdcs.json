@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-06T22:20:30.133Z",
+  "fetchedAt": "2026-12-07T13:06:51.340Z",
   "now": [
     {
       "id": "2661",
@@ -384,6 +384,18 @@
       "releaseLabel": "2026/12/25(金)公開"
     },
     {
+      "id": "2636",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部・2部",
+      "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界」「  機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2636/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
       "id": "2617",
       "title": "ジュマンジ／オープンワールド",
       "subTitle": "",
@@ -444,6 +456,18 @@
       "releaseLabel": "2026/12/25(金)公開"
     },
     {
+      "id": "2637",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部・4部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火」「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2637/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
       "id": "2635",
       "title": "ジョン・レノン＆オノ・ヨーコ：One to One",
       "subTitle": "※IMAX®限定先行上映",
@@ -493,6 +517,18 @@
         "SCREENX",
         "ULTRA4DX",
         "PG12"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
+      "id": "2336",
+      "title": "スパイダーマン：（ブランド・ニュー）ブランド・ニュー・デイ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2336/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SMBNBND_JPN_poster_8495138391.webp",
+      "formats": [
+        "2D"
       ],
       "releaseDate": "2027-01-01",
       "releaseLabel": "2027/01/01(金)公開"
@@ -570,12 +606,28 @@
       "releaseLabel": "2027/01/08(金)公開"
     },
     {
+      "id": "2080",
+      "title": "機動戦士ガンダムSEED FREEDOM",
+      "subTitle": "※特別版 再上映",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2080/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "2D",
+        "IMAX"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
       "id": "2665",
       "title": "ビーキーパー2",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2665/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0115_2_f10d67cb2e.webp",
-      "formats": [],
+      "formats": [
+        "2D",
+        "R15+"
+      ],
       "releaseDate": "2027-01-15",
       "releaseLabel": "2027/01/15(金)公開"
     },
@@ -604,11 +656,23 @@
       "releaseLabel": "2027/01/15(金)公開"
     },
     {
+      "id": "2688",
+      "title": "KING OF PRISM-Your Endless Call-み～んなきらめけ！プリズム☆ツアーズ route5.5",
+      "subTitle": "【 route5.5愛しのCallingsステージ】",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2688/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0108_KING_OF_PRISM_Your_Endless_Call_route1_5_fcde73b8a7.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
       "id": "2657",
       "title": "韓国ミュージカル ON SCREEN『モンテ・クリスト伯』",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2657/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_monte_poster_ol_511184863f.webp",
       "formats": [],
       "releaseDate": "2027-01-22",
       "releaseLabel": "2027/01/22(金)公開"
@@ -715,7 +779,8 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2699/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
       "formats": [
-        "PG12"
+        "PG12",
+        "2D"
       ],
       "releaseDate": "2027-02-19",
       "releaseLabel": "2027/02/19(金)公開"
