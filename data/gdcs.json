@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-08T04:14:32.708Z",
+  "fetchedAt": "2026-12-08T14:13:58.550Z",
   "now": [
     {
       "id": "2661",
@@ -258,7 +258,6 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_hathaway2_kaikin_ph_v7_01_1211_small_6731932b70.webp",
       "formats": [
-        "2D",
         "4DX",
         "Dolby Vision+Atmos"
       ],
