@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-07T13:06:51.340Z",
+  "fetchedAt": "2026-12-08T04:14:32.708Z",
   "now": [
     {
       "id": "2661",
@@ -256,7 +256,7 @@
       "title": "映画『機動戦士ガンダム 閃光のハサウェイ キルケーの魔女』",
       "subTitle": "期間限定再上映",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__ece3a0ed18.webp",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_hathaway2_kaikin_ph_v7_01_1211_small_6731932b70.webp",
       "formats": [
         "2D",
         "4DX",
@@ -388,7 +388,7 @@
       "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部・2部",
       "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界」「  機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣」",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2636/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
       "formats": [
         "2D"
       ],
@@ -460,7 +460,7 @@
       "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部・4部",
       "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火」「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償」",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2637/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
       "formats": [
         "2D"
       ],
@@ -610,7 +610,7 @@
       "title": "機動戦士ガンダムSEED FREEDOM",
       "subTitle": "※特別版 再上映",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2080/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_GSF_revival_B1_cbe229a19a.webp",
       "formats": [
         "2D",
         "IMAX"
