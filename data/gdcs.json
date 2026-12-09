@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-09T01:15:56.066Z",
+  "fetchedAt": "2026-12-09T16:26:19.982Z",
   "now": [
     {
       "id": "2661",
@@ -648,6 +648,18 @@
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2608/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_GSFZ_MAIN_B1_JPN_RGB_1111_small_fde9a46eac.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-15",
+      "releaseLabel": "2027/01/15(金)公開"
+    },
+    {
+      "id": "1762",
+      "title": "ゼンブ・オブ・トーキョー",
+      "subTitle": "1/15（金）清水理央　バースデー記念 特別再上映",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1762/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_10_25_c60b220460.webp",
       "formats": [
         "2D"
       ],
