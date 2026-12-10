@@ -1,7 +1,60 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-10T05:39:06.285Z",
+  "fetchedAt": "2026-12-10T17:58:55.389Z",
   "now": [
+    {
+      "id": "2289",
+      "title": "【午前十時の映画祭16】マタンゴ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2289/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_19_0cf0a68b90.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2634",
+      "title": "映画『機動戦士ガンダム 閃光のハサウェイ キルケーの魔女』",
+      "subTitle": "期間限定再上映",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_hathaway2_kaikin_ph_v7_01_1211_small_6731932b70.webp",
+      "formats": [
+        "4DX",
+        "Dolby Vision+Atmos"
+      ]
+    },
+    {
+      "id": "2613",
+      "title": "NORMAL／ノーマル",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2613/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_NORMAL_a3190c0bb7.webp",
+      "formats": [
+        "2D",
+        "R15+"
+      ]
+    },
+    {
+      "id": "2602",
+      "title": "Vシネクスト「超宇宙刑事ギャバン インフィニティVSライヤ」",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2602/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_V_VS_8fc6695904.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2559",
+      "title": "劇場版 薬屋のひとりごと 亡妃の秘宝",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2559/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_31d8f3c33e.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ]
+    },
     {
       "id": "2661",
       "title": "VIVANT",
@@ -36,16 +89,6 @@
       ]
     },
     {
-      "id": "1890",
-      "title": "落下の王国 4Kデジタルリマスター",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1890/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_K_f254dd9e04.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2633",
       "title": "ワンダンス",
       "subTitle": "",
@@ -53,17 +96,6 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_FIX_b2014dcae0.webp",
       "formats": [
         "2D"
-      ]
-    },
-    {
-      "id": "2606",
-      "title": "三代目 J SOUL BROTHERS 15TH ANNIVERSARY STADIUM LIVE \"JSB FOREVER ～ONE～\" THE MOVIE",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2606/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1127_JSB_8526122ba5.webp",
-      "formats": [
-        "2D",
-        "SCREENX"
       ]
     },
     {
@@ -96,16 +128,6 @@
       "formats": [
         "2D",
         "R15+"
-      ]
-    },
-    {
-      "id": "2288",
-      "title": "【午前十時の映画祭16】ガス人間第1号",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2288/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_18_c76285ec46.webp",
-      "formats": [
-        "2D"
       ]
     },
     {
@@ -144,16 +166,6 @@
       ]
     },
     {
-      "id": "2483",
-      "title": "ないものねだりの君に光の花束を",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2483/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_9_3_7_5b8b9b16c7.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2631",
       "title": "ゴジラ-0.0",
       "subTitle": "※4DX版",
@@ -182,17 +194,6 @@
       "formats": [
         "2D",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2490",
-      "title": "GROTESQQQUE -グロテスク-",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2490/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_GROTESQQQUE_KV_3491811100.webp",
-      "formats": [
-        "2D",
-        "PG12"
       ]
     },
     {
@@ -239,69 +240,6 @@
     }
   ],
   "upcoming": [
-    {
-      "id": "2289",
-      "title": "【午前十時の映画祭16】マタンゴ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2289/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_19_0cf0a68b90.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-11",
-      "releaseLabel": "2026/12/11(金)公開"
-    },
-    {
-      "id": "2634",
-      "title": "映画『機動戦士ガンダム 閃光のハサウェイ キルケーの魔女』",
-      "subTitle": "期間限定再上映",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_hathaway2_kaikin_ph_v7_01_1211_small_6731932b70.webp",
-      "formats": [
-        "4DX",
-        "Dolby Vision+Atmos"
-      ],
-      "releaseDate": "2026-12-11",
-      "releaseLabel": "2026/12/11(金)公開"
-    },
-    {
-      "id": "2613",
-      "title": "NORMAL／ノーマル",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2613/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_NORMAL_a3190c0bb7.webp",
-      "formats": [
-        "2D",
-        "R15+"
-      ],
-      "releaseDate": "2026-12-11",
-      "releaseLabel": "2026/12/11(金)公開"
-    },
-    {
-      "id": "2602",
-      "title": "Vシネクスト「超宇宙刑事ギャバン インフィニティVSライヤ」",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2602/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_V_VS_8fc6695904.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-11",
-      "releaseLabel": "2026/12/11(金)公開"
-    },
-    {
-      "id": "2559",
-      "title": "劇場版 薬屋のひとりごと 亡妃の秘宝",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2559/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_31d8f3c33e.webp",
-      "formats": [
-        "2D",
-        "IMAX"
-      ],
-      "releaseDate": "2026-12-11",
-      "releaseLabel": "2026/12/11(金)公開"
-    },
     {
       "id": "2684",
       "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
