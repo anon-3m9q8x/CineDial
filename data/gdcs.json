@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-10T17:58:55.389Z",
+  "fetchedAt": "2026-12-11T07:34:39.289Z",
   "now": [
     {
       "id": "2289",
@@ -89,6 +89,16 @@
       ]
     },
     {
+      "id": "1890",
+      "title": "落下の王国 4Kデジタルリマスター",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1890/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_K_f254dd9e04.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
       "id": "2633",
       "title": "ワンダンス",
       "subTitle": "",
@@ -138,11 +148,9 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
       "formats": [
         "2D",
-        "IMAX",
         "4DX",
         "ULTRA4DX",
-        "SCREENX",
-        "Dolby Vision+Atmos"
+        "SCREENX"
       ]
     },
     {
@@ -309,6 +317,18 @@
       "releaseLabel": "2026/12/18(金)公開"
     },
     {
+      "id": "2726",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 2部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣 HDリマスター」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2726/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2026-12-25",
+      "releaseLabel": "2026/12/25(金)公開"
+    },
+    {
       "id": "2642",
       "title": "映画『文豪ストレイドッグス DEAD APPLE』",
       "subTitle": "",
@@ -322,8 +342,8 @@
     },
     {
       "id": "2636",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部・2部",
-      "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界」「  機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣」",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界 HDリマスター」",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2636/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
       "formats": [
@@ -393,9 +413,21 @@
       "releaseLabel": "2026/12/25(金)公開"
     },
     {
+      "id": "2727",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 4部",
+      "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償 HDリマスター」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2727/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
       "id": "2637",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部・4部",
-      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火」「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償」",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火 HDリマスター」",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2637/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
       "formats": [
@@ -605,6 +637,18 @@
       "releaseLabel": "2027/01/15(金)公開"
     },
     {
+      "id": "2697",
+      "title": "オン・ファイアー：ライヴ・アット・ザ・ボウル １９８２",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2697/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Queen_Live_At_The_Bowl_1982_Live_At_Wembley_Stadium_1986_7539b577d2.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
       "id": "2688",
       "title": "KING OF PRISM-Your Endless Call-み～んなきらめけ！プリズム☆ツアーズ route5.5",
       "subTitle": "【 route5.5愛しのCallingsステージ】",
@@ -622,7 +666,9 @@
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2657/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_monte_poster_ol_511184863f.webp",
-      "formats": [],
+      "formats": [
+        "2D"
+      ],
       "releaseDate": "2027-01-22",
       "releaseLabel": "2027/01/22(金)公開"
     },
