@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-11T07:34:39.289Z",
+  "fetchedAt": "2026-12-11T19:25:41.920Z",
   "now": [
     {
       "id": "2289",
@@ -425,6 +425,18 @@
       "releaseLabel": "2027/01/01(金)公開"
     },
     {
+      "id": "2717",
+      "title": "『超かぐや姫！』「ツクヨミ感謝祭」ライブ映像付上映",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2717/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__43baf84170.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
       "id": "2637",
       "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部",
       "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火 HDリマスター」",
@@ -791,6 +803,18 @@
       "releaseLabel": "2027/02/19(金)公開"
     },
     {
+      "id": "2650",
+      "title": "映画ドラえもん のび太の蒸気時間車",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2650/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0305_B1_out_RGB_74ad9423e2.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-03-05",
+      "releaseLabel": "2027/03/05(金)公開"
+    },
+    {
       "id": "2301",
       "title": "機動警察パトレイバー EZY　File 3",
       "subTitle": "",
@@ -801,6 +825,16 @@
       ],
       "releaseDate": "2027-03-05",
       "releaseLabel": "2027/03/05(金)公開"
+    },
+    {
+      "id": "2656",
+      "title": "劇場先行版 アニメ『ゴールデンカムイ』暴走列車編",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2656/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [],
+      "releaseDate": "2027-03-26",
+      "releaseLabel": "2027/03/26(金)公開"
     }
   ]
 }
