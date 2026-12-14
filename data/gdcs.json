@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-13T17:27:27.599Z",
+  "fetchedAt": "2026-12-14T05:33:56.557Z",
   "now": [
     {
       "id": "2289",
@@ -680,6 +680,31 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_monte_poster_ol_511184863f.webp",
       "formats": [
         "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
+      "id": "2646",
+      "title": "劇場版 40までにしたい10のこと",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2646/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4010_honpos_B1_1006_ol_4_RGB_204c1f57cc.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
+      "id": "2643",
+      "title": "キル・ビル ザ・ホール・ブラッディー・アフェア",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2643/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0122_d7752727bb.webp",
+      "formats": [
+        "2D",
+        "R18+"
       ],
       "releaseDate": "2027-01-22",
       "releaseLabel": "2027/01/22(金)公開"
