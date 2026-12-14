@@ -1,12 +1,12 @@
 {
  "source": "https://cinema.pmil.me/ja/landing/largest-screens",
- "fetchedAt": "2026-12-07T01:35:39.863Z",
+ "fetchedAt": "2026-12-14T08:50:55.886Z",
  "theaters": [
   {
    "id": "109-grandberrypark",
    "chainType": "109",
    "name": "109シネマズグランベリーパーク",
-   "address": "194-0004 東京都町田市鶴間3-4-1 グランベリーパーク内",
+   "address": "〒194-0004 東京都町田市鶴間3-4-1 グランベリーパーク内",
    "officialUrl": "https://109cinemas.net/grandberrypark/",
    "prefectureCode": "13",
    "lat": 35.510494,
@@ -123,7 +123,6 @@
    "closedDate": null,
    "features": [
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -225,9 +224,7 @@
    "closed": false,
    "closedDate": null,
    "features": [
-    "screenx",
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -315,7 +312,7 @@
    "id": "109-kawasaki",
    "chainType": "109",
    "name": "109シネマズ川崎",
-   "address": "212-8576 神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎プラザ5F",
+   "address": "〒212-8576 神奈川県川崎市幸区堀川町72-1 ラゾーナ川崎プラザ5F",
    "officialUrl": "https://109cinemas.net/kawasaki/",
    "prefectureCode": "14",
    "lat": 35.53322,
@@ -324,7 +321,9 @@
    "closedDate": null,
    "features": [
     "imax",
-    "digital_3d",
+    "screenx",
+    "4dx",
+    "saion",
     "premium",
     "premier_seat"
    ],
@@ -335,7 +334,10 @@
      "seats": 246,
      "widthM": null,
      "heightM": null,
-     "features": []
+     "features": [
+      "screenx",
+      "saion"
+     ]
     },
     {
      "name": "シアター2",
@@ -505,7 +507,7 @@
    "id": "109-kohoku",
    "chainType": "109",
    "name": "109シネマズ港北",
-   "address": "224-0032 神奈川県横浜市都筑区茅ケ崎中央5-1 港北 TOKYU S.C. 6F",
+   "address": "〒224-0032 横浜市都筑区茅ケ崎中央5-1 港北 TOKYU S.C. 6F",
    "officialUrl": "https://109cinemas.net/kohoku/",
    "prefectureCode": "14",
    "lat": 35.54383,
@@ -580,7 +582,7 @@
    "id": "109-meiwa",
    "chainType": "109",
    "name": "109シネマズ明和",
-   "address": "515-0348 三重県多気郡明和町中村1223番地 イオンモール明和内",
+   "address": "〒515-0348 三重県多気郡明和町中村1223番地 イオンモール明和内",
    "officialUrl": "https://109cinemas.net/meiwa/",
    "prefectureCode": "24",
    "lat": 34.58126,
@@ -667,7 +669,7 @@
    "id": "109-minoh",
    "chainType": "109",
    "name": "109シネマズ箕面",
-   "address": "562-0013 大阪府箕面市坊島4-1-24 みのおキューズモール内",
+   "address": "〒562-0013 大阪府箕面市坊島4-1-24 みのおキューズモール内",
    "officialUrl": "https://109cinemas.net/minoh/",
    "prefectureCode": "27",
    "lat": 34.83226,
@@ -678,7 +680,6 @@
     "screenx",
     "4dx",
     "saion",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -771,8 +772,8 @@
    "prefectureCode": "14",
    "lat": 35.46394,
    "lng": 139.61898,
-   "closed": false,
-   "closedDate": null,
+   "closed": true,
+   "closedDate": "2026-09-30",
    "features": [
     "digital_3d",
     "premium",
@@ -826,7 +827,7 @@
    "id": "109-nagoya",
    "chainType": "109",
    "name": "109シネマズ名古屋",
-   "address": "453-0872 愛知県名古屋市中村区平池町4丁目60-14 マーケットスクエアささしま2F",
+   "address": "〒453-0872 愛知県名古屋市中村区平池町4丁目60-14 マーケットスクエアささしま2F",
    "officialUrl": "https://109cinemas.net/nagoya/",
    "prefectureCode": "23",
    "lat": 35.16281,
@@ -838,7 +839,6 @@
     "screenx",
     "4dx",
     "saion",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -937,7 +937,7 @@
    "id": "109-osaka-expocity",
    "chainType": "109",
    "name": "109シネマズ大阪エキスポシティ",
-   "address": "565-0826 大阪府吹田市千里万博公園2-1 EXPOCITY内",
+   "address": "〒565-0826 大阪府吹田市千里万博公園2-1 EXPOCITY内",
    "officialUrl": "https://109cinemas.net/osaka-expocity/",
    "prefectureCode": "27",
    "lat": 34.80547,
@@ -948,7 +948,6 @@
     "imax",
     "4dx",
     "saion",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1111,7 +1110,7 @@
      "features": []
     },
     {
-     "name": "シアター6（ScreenX）",
+     "name": "シアター6（SCREENX）",
      "number": 6,
      "seats": 98,
      "widthM": null,
@@ -1152,7 +1151,6 @@
    "closedDate": null,
    "features": [
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1246,7 +1244,7 @@
    "id": "109-sano",
    "chainType": "109",
    "name": "109シネマズ佐野",
-   "address": "327-0821 栃木県佐野市高萩町1340番地 フェドラP&D SANO内",
+   "address": "〒327-0821 栃木県佐野市高萩町1340番地 フェドラP&D SANO内",
    "officialUrl": "https://109cinemas.net/sano/",
    "prefectureCode": "09",
    "lat": 36.29737,
@@ -1255,7 +1253,6 @@
    "closedDate": null,
    "features": [
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1349,7 +1346,7 @@
    "id": "109-shobu",
    "chainType": "109",
    "name": "109シネマズ菖蒲",
-   "address": "346-0106 埼玉県久喜市菖蒲町菖蒲6005番地1　モラージュ菖蒲3F",
+   "address": "〒346-0106 埼玉県久喜市菖蒲町菖蒲6005番地1　モラージュ菖蒲3F",
    "officialUrl": "https://109cinemas.net/shobu/",
    "prefectureCode": "11",
    "lat": 36.0762,
@@ -1359,7 +1356,6 @@
    "features": [
     "imax",
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1463,7 +1459,7 @@
    "id": "109-shonan",
    "chainType": "109",
    "name": "109シネマズ湘南",
-   "address": "251-0041 神奈川県藤沢市辻堂神台1-3-1 Terrace Mall 湘南 4F",
+   "address": "〒251-0041 神奈川県藤沢市辻堂神台1-3-1 Terrace Mall 湘南 4F",
    "officialUrl": "https://109cinemas.net/shonan/",
    "prefectureCode": "14",
    "lat": 35.33955,
@@ -1473,7 +1469,6 @@
    "features": [
     "imax",
     "saion",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1574,8 +1569,8 @@
    "prefectureCode": "10",
    "lat": 36.3224,
    "lng": 139.0036,
-   "closed": false,
-   "closedDate": null,
+   "closed": true,
+   "closedDate": "2025-08-31",
    "features": [
     "premium",
     "premier_seat"
@@ -1652,7 +1647,7 @@
    "id": "109-tomiya",
    "chainType": "109",
    "name": "109シネマズ富谷",
-   "address": "981-3329 宮城県富谷市大清水1丁目33番地1 イオンモール富谷別棟",
+   "address": "〒981-3329 宮城県富谷市大清水1丁目33番地1 イオンモール富谷別棟",
    "officialUrl": "https://109cinemas.net/tomiya/",
    "prefectureCode": "04",
    "lat": 38.365558,
@@ -1662,7 +1657,6 @@
    "features": [
     "screenx",
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1758,7 +1752,7 @@
    "id": "109-yokkaichi",
    "chainType": "109",
    "name": "109シネマズ四日市",
-   "address": "510-0075 三重県四日市市安島1-3-31 トナリエ四日市6F",
+   "address": "〒510-0075 三重県四日市市安島1-3-31 トナリエ四日市6F",
    "officialUrl": "https://109cinemas.net/yokkaichi/",
    "prefectureCode": "24",
    "lat": 34.96877,
@@ -1767,7 +1761,6 @@
    "closedDate": null,
    "features": [
     "4dx",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -1859,7 +1852,7 @@
    "id": "109-yumegaoka",
    "chainType": "109",
    "name": "109シネマズゆめが丘",
-   "address": "245-0019 神奈川県横浜市泉区ゆめが丘31番地　ゆめが丘ソラトス１ 3F",
+   "address": "〒245-0019 神奈川県横浜市泉区ゆめが丘31番地　ゆめが丘ソラトス１ 3F",
    "officialUrl": "https://109cinemas.net/yumegaoka/",
    "prefectureCode": "14",
    "lat": 35.40436,
@@ -1975,7 +1968,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2070,7 +2062,6 @@
     "digital_3d",
     "hfr",
     "4k",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2175,7 +2166,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2485,7 +2475,6 @@
     "4dx",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2605,7 +2594,6 @@
     "hfr",
     "premier_seat",
     "high_grade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2746,6 +2734,8 @@
    "features": [
     "digital_3d",
     "hfr",
+    "premium",
+    "premier_seat",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2819,7 +2809,6 @@
     "digital_3d",
     "hfr",
     "4k",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -2924,7 +2913,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -3254,7 +3242,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -3341,7 +3328,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -3466,7 +3452,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -3711,7 +3696,6 @@
     "premier_seat",
     "upgrade_seat",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -3970,7 +3954,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -4162,8 +4145,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "premier_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -4256,7 +4237,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless"
    ],
    "screens": [
@@ -4337,7 +4317,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -4476,7 +4455,6 @@
     "hfr",
     "upgrade_seat",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -4799,7 +4777,6 @@
     "ch_7_1",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -4946,7 +4923,6 @@
     "digital_3d",
     "hfr",
     "premier_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -5073,7 +5049,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -5384,6 +5359,14 @@
       "upgrade_seat",
       "triple_air_shield"
      ]
+    },
+    {
+     "name": "スクリーン11",
+     "number": 11,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
+     "features": []
     }
    ],
    "pmilUrl": "https://cinema.pmil.me/ja/aeon-kanazawaforus"
@@ -5536,7 +5519,6 @@
     "dolby_atmos",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -5692,7 +5674,6 @@
     "premier_seat",
     "upgrade_seat",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -6107,7 +6088,6 @@
     "digital_3d",
     "hfr",
     "gold_class",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -6257,7 +6237,6 @@
     "digital_3d",
     "hfr",
     "premier_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -6487,7 +6466,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -6682,7 +6660,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -6989,7 +6966,6 @@
     "digital_3d",
     "hfr",
     "premier_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -7186,7 +7162,6 @@
     "digital_3d",
     "hfr",
     "4k",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -7389,7 +7364,6 @@
     "digital_3d",
     "premium",
     "premier_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -7626,7 +7600,6 @@
     "hfr",
     "gold_class",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -7784,7 +7757,6 @@
     "digital_3d",
     "hfr",
     "4k",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -7916,7 +7888,6 @@
     "dolby_atmos",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -8066,7 +8037,6 @@
     "4dx",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -8307,7 +8277,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -8735,7 +8704,6 @@
     "premier_seat",
     "high_grade_seat",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -8873,7 +8841,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -8998,7 +8965,6 @@
     "imax",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -9187,7 +9153,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -9403,7 +9368,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -9524,7 +9488,6 @@
     "premier_seat",
     "upgrade_seat",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -9670,7 +9633,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -9870,7 +9832,6 @@
     "hfr",
     "4k",
     "cocoon",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -10106,7 +10067,6 @@
     "hfr",
     "premier_seat",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -10316,7 +10276,6 @@
    "closedDate": null,
    "features": [
     "digital_3d",
-    "mobile_order",
     "ticketless"
    ],
    "screens": [
@@ -10499,7 +10458,6 @@
     "high_grade_seat",
     "highgrade_comfort",
     "comfort",
-    "mobile_order",
     "ticketless"
    ],
    "screens": [
@@ -10592,7 +10550,6 @@
     "ch_7_1",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless"
    ],
    "screens": [
@@ -10693,7 +10650,6 @@
     "dts_surround_cinema",
     "digital_3d",
     "4k",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -10809,7 +10765,6 @@
     "digital_3d",
     "hfr",
     "4k",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -11005,7 +10960,6 @@
     "digital_3d",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -11127,7 +11081,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -11477,6 +11430,7 @@
     "thx",
     "digital_3d",
     "hfr",
+    "premier_seat",
     "ticketless",
     "triple_air_shield"
    ],
@@ -11710,7 +11664,6 @@
     "high_grade_seat",
     "highgrade_comfort",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -11810,7 +11763,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "kids_theater",
     "ticketless",
     "triple_air_shield"
    ],
@@ -11929,7 +11881,6 @@
     "v_sound",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -12052,7 +12003,6 @@
     "high_grade_seat",
     "highgrade_comfort",
     "comfort",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -12226,7 +12176,6 @@
    "features": [
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -12427,7 +12376,6 @@
     "hfr",
     "4k",
     "cocoon",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -12546,7 +12494,6 @@
     "hfr",
     "gold_class",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -12786,7 +12733,6 @@
     "dolby_atmos",
     "digital_3d",
     "hfr",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -12917,7 +12863,6 @@
     "efa_subwoofer",
     "hfr",
     "upgrade_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -13150,7 +13095,6 @@
     "4k",
     "premium",
     "premier_seat",
-    "mobile_order",
     "ticketless",
     "triple_air_shield"
    ],
@@ -13569,11 +13513,13 @@
    "closedDate": null,
    "features": [
     "4dx",
+    "dolby_atmos",
     "dtsx",
     "ch_7_1",
     "digital_3d",
     "masterimage_3d",
     "4k",
+    "2k",
     "premium",
     "premier_seat"
    ],
@@ -13694,7 +13640,8 @@
     "digital_3d",
     "4k",
     "premium",
-    "premier_seat"
+    "premier_seat",
+    "mobile_order"
    ],
    "screens": [
     {
@@ -13802,7 +13749,7 @@
     {
      "name": "シアター11 (10Fフロア)",
      "number": 11,
-     "seats": 174,
+     "seats": 173,
      "widthM": 10.4,
      "heightM": 5.6,
      "features": [
@@ -13812,7 +13759,7 @@
     {
      "name": "IMAX (12Fフロア)",
      "number": 12,
-     "seats": 538,
+     "seats": 532,
      "widthM": 25.8,
      "heightM": 18.9,
      "features": [
@@ -13837,11 +13784,14 @@
     "4dx",
     "dolby_atmos",
     "digital_3d",
-    "4k"
+    "4k",
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
-     "name": "DOLBY ATMOS",
+     "name": "アメイジング・サウンドシアター",
      "number": 1,
      "seats": 287,
      "widthM": 13.7,
@@ -13921,6 +13871,7 @@
     "ch_7_1",
     "digital_3d",
     "4k",
+    "2k",
     "premium",
     "premier_seat"
    ],
@@ -14032,8 +13983,13 @@
    "closedDate": null,
    "features": [
     "screenx",
+    "dolby_atmos",
+    "ch_7_1",
     "digital_3d",
     "4k",
+    "2k",
+    "premium",
+    "premier_seat",
     "mobile_order"
    ],
    "screens": [
@@ -14043,7 +13999,9 @@
      "seats": 95,
      "widthM": 7,
      "heightM": 3.8,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     },
     {
      "name": "シネマ2 / ScreenX",
@@ -14052,7 +14010,8 @@
      "widthM": 12.7,
      "heightM": 5.68,
      "features": [
-      "screenx"
+      "screenx",
+      "ch_7_1"
      ]
     },
     {
@@ -14061,7 +14020,9 @@
      "seats": 170,
      "widthM": 10.5,
      "heightM": 4.4,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     },
     {
      "name": "シネマ4",
@@ -14069,7 +14030,9 @@
      "seats": 170,
      "widthM": 10.5,
      "heightM": 4.4,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     },
     {
      "name": "シネマ5",
@@ -14077,7 +14040,9 @@
      "seats": 170,
      "widthM": 10.5,
      "heightM": 4.4,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     },
     {
      "name": "シネマ6",
@@ -14085,7 +14050,9 @@
      "seats": 312,
      "widthM": 14.7,
      "heightM": 6.1,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     },
     {
      "name": "シネマ7",
@@ -14093,7 +14060,9 @@
      "seats": 312,
      "widthM": 14.7,
      "heightM": 6.1,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     },
     {
      "name": "シネマ8",
@@ -14101,7 +14070,9 @@
      "seats": 95,
      "widthM": 7,
      "heightM": 3.8,
-     "features": []
+     "features": [
+      "ch_7_1"
+     ]
     }
    ],
    "pmilUrl": "https://cinema.pmil.me/ja/sunshine-kahoku"
@@ -14120,8 +14091,12 @@
    "features": [
     "imax_laser",
     "imax",
+    "dolby_atmos",
     "digital_3d",
-    "4k"
+    "4k",
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
@@ -14214,10 +14189,14 @@
    "closedDate": null,
    "features": [
     "4dx",
+    "dolby_atmos",
     "ch_7_1",
     "digital_3d",
     "masterimage_3d",
     "4k",
+    "2k",
+    "premium",
+    "premier_seat",
     "mobile_order"
    ],
    "screens": [
@@ -14321,10 +14300,12 @@
     "imax",
     "screenx",
     "4dx",
+    "dolby_atmos",
     "dtsx",
     "ch_7_1",
     "digital_3d",
     "4k",
+    "2k",
     "premium",
     "premier_seat"
    ],
@@ -14451,7 +14432,8 @@
     "ch_7_1",
     "digital_3d",
     "4k",
-    "premium"
+    "premium",
+    "mobile_order"
    ],
    "screens": [
     {
@@ -14565,6 +14547,7 @@
     "ch_7_1",
     "digital_3d",
     "4k",
+    "2k",
     "premium",
     "premier_seat",
     "mobile_order"
@@ -14681,11 +14664,11 @@
      ]
     },
     {
-     "name": "シアター12（BESTIA）",
+     "name": "シアター12(BESTIA IN Dolby Vision+Atmos)",
      "number": 12,
      "seats": 281,
      "widthM": 11.2,
-     "heightM": 4.69,
+     "heightM": 6.054,
      "features": [
       "dolby_atmos",
       "ch_7_1"
@@ -14757,8 +14740,12 @@
    "closed": false,
    "closedDate": null,
    "features": [
+    "dolby_atmos",
     "digital_3d",
-    "4k"
+    "4k",
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
@@ -14835,7 +14822,10 @@
     "screenx",
     "dolby_atmos",
     "digital_3d",
-    "4k"
+    "4k",
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
@@ -14912,7 +14902,7 @@
   {
    "id": "sunshine-tomakomai",
    "chainType": "sunshine",
-   "name": "ディノスシネマズ 苫小牧",
+   "name": "苫小牧",
    "address": "〒053-0053 北海道苫小牧市柳町3丁目1番20号 イオンモール苫小牧2階",
    "officialUrl": "https://www.cinemasunshine.co.jp/theater/tomakomai/",
    "prefectureCode": "01",
@@ -15013,8 +15003,12 @@
    "features": [
     "imax_laser",
     "imax",
+    "dolby_atmos",
     "digital_3d",
-    "4k"
+    "4k",
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
@@ -15109,11 +15103,14 @@
     "imax_laser",
     "imax",
     "4dx",
+    "dolby_atmos",
     "ch_7_1",
     "digital_3d",
     "masterimage_3d",
     "4k",
-    "mobile_order"
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
@@ -15222,8 +15219,12 @@
    "closed": false,
    "closedDate": null,
    "features": [
+    "dolby_atmos",
     "digital_3d",
-    "4k"
+    "4k",
+    "2k",
+    "premium",
+    "premier_seat"
    ],
    "screens": [
     {
@@ -17108,7 +17109,9 @@
    "lng": 139.3610273,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17220,7 +17223,9 @@
    "lng": 135.4293706,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1 [4階]",
@@ -17324,7 +17329,9 @@
    "lng": 139.3470708,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17412,7 +17419,9 @@
    "lng": 133.3832454,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17476,7 +17485,9 @@
    "lng": 132.4768,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "スクリーン1",
@@ -17564,7 +17575,9 @@
    "lng": 139.2329665,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17660,7 +17673,9 @@
    "lng": 139.8488739,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17756,7 +17771,9 @@
    "lng": 139.9496891,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17852,7 +17869,9 @@
    "lng": 139.7113045,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -17940,7 +17959,9 @@
    "lng": 130.6861821,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -18036,7 +18057,9 @@
    "lng": 133.7433374,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -18132,7 +18155,9 @@
    "lng": 135.765373,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1 [地下2階]",
@@ -18246,7 +18271,9 @@
    "lng": 139.7609905,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "丸の内ピカデリー1",
@@ -18263,6 +18290,16 @@
      "widthM": 16,
      "heightM": 6.7,
      "features": []
+    },
+    {
+     "name": "DOLBY CINEMA",
+     "number": null,
+     "seats": 255,
+     "widthM": 15,
+     "heightM": 7.13,
+     "features": [
+      "dolby_cinema"
+     ]
     }
    ],
    "pmilUrl": "https://cinema.pmil.me/ja/movix-marunouchi"
@@ -18278,7 +18315,9 @@
    "lng": 137.075693,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -18390,16 +18429,10 @@
    "lng": 139.6341914,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
-    {
-     "name": "シアター1",
-     "number": 1,
-     "seats": 339,
-     "widthM": 15.03,
-     "heightM": 6.3,
-     "features": []
-    },
     {
      "name": "シアター2",
      "number": 2,
@@ -18479,6 +18512,27 @@
      "widthM": 18.6,
      "heightM": 7.79,
      "features": []
+    },
+    {
+     "name": "DOLBY CINEMA",
+     "number": null,
+     "seats": 292,
+     "widthM": 13.92,
+     "heightM": 5.8,
+     "features": [
+      "dolby_cinema"
+     ]
+    },
+    {
+     "name": "トライコーンプレミアムLEDシアター",
+     "number": null,
+     "seats": 339,
+     "widthM": 16,
+     "heightM": 7.2,
+     "features": [
+      "premium",
+      "premier_seat"
+     ]
     }
    ],
    "pmilUrl": "https://cinema.pmil.me/ja/movix-saitama"
@@ -18606,7 +18660,9 @@
    "lng": 140.8744344,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1 [4階]",
@@ -18702,7 +18758,9 @@
    "lng": 138.4910889,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -18790,7 +18848,9 @@
    "lng": 139.7014212,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "スクリーン1 [4階]",
@@ -18902,7 +18962,9 @@
    "lng": 131.8602145,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -18974,7 +19036,9 @@
    "lng": 139.7659012,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "1スクリーン",
@@ -18998,7 +19062,9 @@
    "lng": 140.0824011,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "スクリーン1",
@@ -19086,7 +19152,9 @@
    "lng": 139.9050737,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -19182,7 +19250,9 @@
    "lng": 135.6034838,
    "closed": false,
    "closedDate": null,
-   "features": [],
+   "features": [
+    "ticketless"
+   ],
    "screens": [
     {
      "name": "シアター1",
@@ -19805,7 +19875,6 @@
     "imax",
     "screenx",
     "dolby_atmos",
-    "digital_3d",
     "premier_seat"
    ],
    "screens": [
@@ -19928,8 +19997,7 @@
    "closedDate": null,
    "features": [
     "dolby_atmos",
-    "dolby_cinema",
-    "digital_3d"
+    "dolby_cinema"
    ],
    "screens": [
     {
@@ -20036,9 +20104,7 @@
    "lng": 132.74754676552683,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -20105,7 +20171,6 @@
    "features": [
     "imax",
     "mx4d",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -20216,9 +20281,7 @@
    "lng": 132.75397291525053,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -20316,7 +20379,6 @@
    "closedDate": null,
    "features": [
     "imax",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -20417,9 +20479,7 @@
    "lng": 139.50722946557775,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "多目的ホールA",
@@ -20507,9 +20567,7 @@
    "lng": 130.5420373203686,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -20608,7 +20666,7 @@
    "features": [
     "screenx",
     "dolby_atmos",
-    "digital_3d"
+    "premier_seat"
    ],
    "screens": [
     {
@@ -20689,7 +20747,7 @@
     {
      "name": "シアター10",
      "number": 10,
-     "seats": 390,
+     "seats": 382,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -20724,9 +20782,7 @@
    "lng": 138.82417861558628,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -20902,9 +20958,7 @@
    "lng": 131.655979,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -20992,9 +21046,7 @@
    "lng": 130.874883,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -21074,9 +21126,7 @@
    "lng": 139.59274781555226,
    "closed": false,
    "closedDate": null,
-   "features": [
-    "digital_3d"
-   ],
+   "features": [],
    "screens": [
     {
      "name": "シアター1",
@@ -21166,8 +21216,7 @@
    "closedDate": null,
    "features": [
     "dolby_atmos",
-    "dolby_cinema",
-    "digital_3d"
+    "dolby_cinema"
    ],
    "screens": [
     {
@@ -21261,7 +21310,6 @@
    "features": [
     "screenx",
     "dolby_atmos",
-    "digital_3d",
     "4k",
     "premium",
     "premier_seat"
@@ -21381,8 +21429,8 @@
    "closed": false,
    "closedDate": null,
    "features": [
+    "imax_laser",
     "imax",
-    "digital_3d",
     "premium",
     "premier_seat"
    ],
@@ -21474,6 +21522,7 @@
      "widthM": null,
      "heightM": null,
      "features": [
+      "imax_laser",
       "imax"
      ]
     }
@@ -21494,7 +21543,6 @@
    "features": [
     "dolby_atmos",
     "dolby_cinema",
-    "digital_3d",
     "premier_seat"
    ],
    "screens": [
@@ -21572,7 +21620,6 @@
    "closedDate": null,
    "features": [
     "dolby_cinema",
-    "digital_3d",
     "4k"
    ],
    "screens": [
@@ -21665,18 +21712,16 @@
    "closed": false,
    "closedDate": null,
    "features": [
+    "imax_laser",
     "imax",
     "screenx",
-    "dolby_atmos",
-    "digital_3d",
-    "premium",
-    "premier_seat"
+    "dolby_atmos"
    ],
    "screens": [
     {
      "name": "シアター1",
      "number": 1,
-     "seats": 400,
+     "seats": 397,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -21724,10 +21769,11 @@
     {
      "name": "シアター7",
      "number": 7,
-     "seats": 356,
+     "seats": 355,
      "widthM": null,
      "heightM": null,
      "features": [
+      "imax_laser",
       "imax"
      ]
     },
@@ -25434,13 +25480,13 @@
    "closed": false,
    "closedDate": null,
    "features": [
+    "imax_laser",
     "imax",
     "dolby_atmos",
     "dolby_cinema",
     "ch_7_1",
     "digital_3d",
-    "premium",
-    "premier_seat"
+    "4k"
    ],
    "screens": [
     {
@@ -25470,6 +25516,7 @@
      "widthM": null,
      "heightM": null,
      "features": [
+      "imax_laser",
       "imax"
      ]
     },
@@ -30756,15 +30803,13 @@
    "features": [
     "imax_laser",
     "imax",
-    "4dx",
-    "premium",
-    "premier_seat"
+    "4dx"
    ],
    "screens": [
     {
      "name": "スクリーンNo.1",
      "number": 1,
-     "seats": 119,
+     "seats": 106,
      "widthM": 9,
      "heightM": 3.8,
      "features": []
@@ -30772,7 +30817,7 @@
     {
      "name": "スクリーンNo.2",
      "number": 2,
-     "seats": 129,
+     "seats": 125,
      "widthM": 7.2,
      "heightM": 3.1,
      "features": [
@@ -30782,7 +30827,7 @@
     {
      "name": "スクリーンNo.3",
      "number": 3,
-     "seats": 142,
+     "seats": 139,
      "widthM": 11.1,
      "heightM": 4.7,
      "features": []
@@ -30790,7 +30835,7 @@
     {
      "name": "スクリーンNo.4",
      "number": 4,
-     "seats": 123,
+     "seats": 121,
      "widthM": 8.9,
      "heightM": 3.8,
      "features": []
@@ -30798,7 +30843,7 @@
     {
      "name": "スクリーンNo.5",
      "number": 5,
-     "seats": 163,
+     "seats": 156,
      "widthM": 10.5,
      "heightM": 4.5,
      "features": []
@@ -30806,7 +30851,7 @@
     {
      "name": "スクリーンNo.6",
      "number": 6,
-     "seats": 120,
+     "seats": 117,
      "widthM": 8.6,
      "heightM": 3.7,
      "features": []
@@ -30814,7 +30859,7 @@
     {
      "name": "スクリーンNo.7",
      "number": 7,
-     "seats": 58,
+     "seats": 95,
      "widthM": 7.2,
      "heightM": 3.1,
      "features": []
@@ -30822,7 +30867,7 @@
     {
      "name": "スクリーンNo.8",
      "number": 8,
-     "seats": 146,
+     "seats": 139,
      "widthM": 11.1,
      "heightM": 4.7,
      "features": []
@@ -30830,7 +30875,7 @@
     {
      "name": "スクリーンNo.9",
      "number": 9,
-     "seats": 123,
+     "seats": 121,
      "widthM": 8.9,
      "heightM": 3.8,
      "features": []
@@ -30848,7 +30893,7 @@
     {
      "name": "スクリーンNo.11",
      "number": 11,
-     "seats": 120,
+     "seats": 116,
      "widthM": 8.6,
      "heightM": 3.7,
      "features": []
@@ -30856,7 +30901,7 @@
     {
      "name": "スクリーンNo.12",
      "number": 12,
-     "seats": 270,
+     "seats": 268,
      "widthM": null,
      "heightM": null,
      "features": [
@@ -30867,7 +30912,7 @@
     {
      "name": "スクリーンNo.13",
      "number": 13,
-     "seats": 375,
+     "seats": 367,
      "widthM": 12,
      "heightM": 6.5,
      "features": [
@@ -31116,10 +31161,12 @@
     {
      "name": "5番スクリーン",
      "number": 5,
-     "seats": 160,
+     "seats": 56,
      "widthM": 7,
      "heightM": 3.8,
-     "features": []
+     "features": [
+      "4dx"
+     ]
     },
     {
      "name": "6番スクリーン",
@@ -31280,55 +31327,51 @@
    "features": [],
    "screens": [
     {
-     "name": "1番スクリーン",
+     "name": "スクリーン1",
      "number": 1,
-     "seats": 97,
-     "widthM": 5.7,
-     "heightM": 2.5,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "2番スクリーン",
+     "name": "スクリーン2",
      "number": 2,
-     "seats": 129,
-     "widthM": 8.6,
-     "heightM": 3.8,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "3番スクリーン",
+     "name": "スクリーン3",
      "number": 3,
-     "seats": 107,
-     "widthM": 6.3,
-     "heightM": 3.5,
-     "features": [
-      "digital_3d"
-     ]
-    },
-    {
-     "name": "4番スクリーン",
-     "number": 4,
-     "seats": 181,
-     "widthM": 10,
-     "heightM": 4.9,
-     "features": [
-      "digital_3d"
-     ]
-    },
-    {
-     "name": "5番スクリーン",
-     "number": 5,
-     "seats": 250,
-     "widthM": 10,
-     "heightM": 4.8,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "6番スクリーン",
+     "name": "スクリーン4",
+     "number": 4,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
+     "features": []
+    },
+    {
+     "name": "スクリーン5",
+     "number": 5,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
+     "features": []
+    },
+    {
+     "name": "スクリーン6",
      "number": 6,
-     "seats": 145,
-     "widthM": 8.9,
-     "heightM": 4.5,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     }
    ],
@@ -31907,7 +31950,7 @@
   {
    "id": "united-kishiwada",
    "chainType": "united",
-   "name": "ユナイテッド・シネマ岸和田",
+   "name": "ローソン・ユナイテッドシネマ岸和田",
    "address": "〒596-0014 大阪府岸和田市港緑町3-1 岸和田カンカン ベイサイドモールWEST内",
    "officialUrl": "https://www.unitedcinemas.jp/kishiwada/index.html",
    "prefectureCode": "27",
@@ -31916,7 +31959,9 @@
    "closed": false,
    "closedDate": null,
    "features": [
-    "imax"
+    "imax_laser",
+    "imax",
+    "4dx"
    ],
    "screens": [
     {
@@ -31933,9 +31978,7 @@
      "seats": 233,
      "widthM": 11.1,
      "heightM": 4.6,
-     "features": [
-      "digital_3d"
-     ]
+     "features": []
     },
     {
      "name": "3番スクリーン",
@@ -31976,20 +32019,23 @@
     {
      "name": "7番スクリーン",
      "number": 7,
-     "seats": 366,
+     "seats": 291,
      "widthM": null,
      "heightM": null,
      "features": [
+      "imax_laser",
       "imax"
      ]
     },
     {
      "name": "8番スクリーン",
      "number": 8,
-     "seats": 216,
+     "seats": 56,
      "widthM": 8,
      "heightM": 3.5,
-     "features": []
+     "features": [
+      "4dx"
+     ]
     },
     {
      "name": "9番スクリーン",
@@ -34037,7 +34083,7 @@
   {
    "id": "united-toyosu",
    "chainType": "united",
-   "name": "ユナイテッド・シネマ豊洲",
+   "name": "ローソン・ユナイテッドシネマ豊洲",
    "address": "〒135-8614 東京都江東区豊洲2-4-9 三井ショッピングパーク アーバンドック ららぽーと豊洲 内",
    "officialUrl": "https://www.unitedcinemas.jp/toyosu/index.html",
    "prefectureCode": "13",
@@ -34052,7 +34098,7 @@
     {
      "name": "1番スクリーン",
      "number": 1,
-     "seats": 267,
+     "seats": 261,
      "widthM": null,
      "heightM": null,
      "features": [
@@ -34062,7 +34108,7 @@
     {
      "name": "2番スクリーン",
      "number": 2,
-     "seats": 109,
+     "seats": 106,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34070,7 +34116,7 @@
     {
      "name": "3番スクリーン",
      "number": 3,
-     "seats": 114,
+     "seats": 110,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34078,7 +34124,7 @@
     {
      "name": "4番スクリーン",
      "number": 4,
-     "seats": 118,
+     "seats": 115,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34086,7 +34132,7 @@
     {
      "name": "5番スクリーン",
      "number": 5,
-     "seats": 70,
+     "seats": 69,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34094,7 +34140,7 @@
     {
      "name": "6番スクリーン",
      "number": 6,
-     "seats": 70,
+     "seats": 69,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34112,7 +34158,7 @@
     {
      "name": "8番スクリーン",
      "number": 8,
-     "seats": 233,
+     "seats": 229,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34120,7 +34166,7 @@
     {
      "name": "9番スクリーン",
      "number": 9,
-     "seats": 102,
+     "seats": 98,
      "widthM": null,
      "heightM": null,
      "features": [
@@ -34130,7 +34176,7 @@
     {
      "name": "10番スクリーン",
      "number": 10,
-     "seats": 413,
+     "seats": 405,
      "widthM": null,
      "heightM": null,
      "features": [
@@ -34140,7 +34186,7 @@
     {
      "name": "11番スクリーン",
      "number": 11,
-     "seats": 78,
+     "seats": 76,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34148,7 +34194,7 @@
     {
      "name": "12番スクリーン",
      "number": 12,
-     "seats": 78,
+     "seats": 76,
      "widthM": null,
      "heightM": null,
      "features": []
@@ -34170,69 +34216,67 @@
    "features": [],
    "screens": [
     {
-     "name": "1番スクリーン",
+     "name": "スクリーン1",
      "number": 1,
-     "seats": 234,
-     "widthM": 12.6,
-     "heightM": 5.2,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "2番スクリーン",
+     "name": "スクリーン2",
      "number": 2,
-     "seats": 152,
-     "widthM": 9.3,
-     "heightM": 5,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "3番スクリーン",
+     "name": "スクリーン3",
      "number": 3,
-     "seats": 152,
-     "widthM": 9.3,
-     "heightM": 5,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "4番スクリーン",
+     "name": "スクリーン4",
      "number": 4,
-     "seats": 181,
-     "widthM": 9.7,
-     "heightM": 5.2,
-     "features": [
-      "digital_3d"
-     ]
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
+     "features": []
     },
     {
-     "name": "5番スクリーン",
+     "name": "スクリーン5",
      "number": 5,
-     "seats": 181,
-     "widthM": 9.7,
-     "heightM": 5.2,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "6番スクリーン",
+     "name": "スクリーン6",
      "number": 6,
-     "seats": 128,
-     "widthM": 8.3,
-     "heightM": 4.5,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "7番スクリーン",
+     "name": "スクリーン7",
      "number": 7,
-     "seats": 118,
-     "widthM": 7.5,
-     "heightM": 4.1,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     },
     {
-     "name": "8番スクリーン",
+     "name": "スクリーン8",
      "number": 8,
-     "seats": 367,
-     "widthM": 13.5,
-     "heightM": 5.6,
+     "seats": null,
+     "widthM": null,
+     "heightM": null,
      "features": []
     }
    ],

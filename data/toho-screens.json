@@ -1,6 +1,6 @@
 {
   "source": "https://www.tohotheater.jp/theater/find.html",
-  "fetchedAt": "2026-12-07T01:32:47.668Z",
+  "fetchedAt": "2026-12-14T08:48:19.753Z",
   "theaters": [
     {
       "id": "toho-003",
@@ -3559,16 +3559,16 @@
         },
         {
           "label": "SCREEN 3",
-          "seats": 371,
+          "seats": 343,
           "wheelchair": 2,
           "widthM": null,
           "heightM": null,
           "formats": [
-            "IMAX_DIGITAL"
+            "IMAX_LASER"
           ],
           "sound": null,
-          "soundTier": "imax",
-          "raw": "IMAX®デジタルシアター"
+          "soundTier": "imax_12ch",
+          "raw": "IMAX®レーザー"
         },
         {
           "label": "SCREEN 4",
