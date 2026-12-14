@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-14T05:33:56.557Z",
+  "fetchedAt": "2026-12-14T18:58:33.583Z",
   "now": [
     {
       "id": "2289",
@@ -587,6 +587,18 @@
       "releaseLabel": "2027/01/08(金)公開"
     },
     {
+      "id": "2619",
+      "title": "高校生家族",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2619/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0108_poster_fxd_S_cf3218754f.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
       "id": "2080",
       "title": "機動戦士ガンダムSEED FREEDOM",
       "subTitle": "※特別版 再上映",
@@ -710,6 +722,18 @@
       "releaseLabel": "2027/01/22(金)公開"
     },
     {
+      "id": "2604",
+      "title": "ミュージカル『刀剣乱舞』 ～静かなる夜半の寝ざめ～ 4DX",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2604/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0122_858a946e40.webp",
+      "formats": [
+        "4DX"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
       "id": "2478",
       "title": "アイカツスターズ！ ～星々のProgress～",
       "subTitle": "",
@@ -809,10 +833,10 @@
       "title": "ガチャ-廻世界-",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2699/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_11_18_13_00_Gacha_Poster_2303336019.webp",
       "formats": [
-        "PG12",
-        "2D"
+        "2D",
+        "PG12"
       ],
       "releaseDate": "2027-02-19",
       "releaseLabel": "2027/02/19(金)公開"
@@ -856,8 +880,10 @@
       "title": "劇場先行版 アニメ『ゴールデンカムイ』暴走列車編",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2656/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
-      "formats": [],
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0326_30015504da.webp",
+      "formats": [
+        "2D"
+      ],
       "releaseDate": "2027-03-26",
       "releaseLabel": "2027/03/26(金)公開"
     }
