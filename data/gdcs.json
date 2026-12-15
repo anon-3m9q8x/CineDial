@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-14T18:58:33.583Z",
+  "fetchedAt": "2026-12-15T11:57:25.209Z",
   "now": [
     {
       "id": "2289",
@@ -643,7 +643,8 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2608/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_GSFZ_MAIN_B1_JPN_RGB_1111_small_fde9a46eac.webp",
       "formats": [
-        "2D"
+        "2D",
+        "IMAX"
       ],
       "releaseDate": "2027-01-15",
       "releaseLabel": "2027/01/15(金)公開"
@@ -765,6 +766,19 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__4f98942d4f.webp",
       "formats": [
         "2D"
+      ],
+      "releaseDate": "2027-01-29",
+      "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
+      "id": "2600",
+      "title": "ワイルド・ホース・ナイン",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2600/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0129_B1_POSTER_7001b39f75.webp",
+      "formats": [
+        "2D",
+        "R15+"
       ],
       "releaseDate": "2027-01-29",
       "releaseLabel": "2027/01/29(金)公開"
