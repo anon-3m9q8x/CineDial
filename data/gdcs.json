@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-15T22:55:31.951Z",
+  "fetchedAt": "2026-12-16T07:21:35.149Z",
   "now": [
     {
       "id": "2289",
@@ -315,6 +315,19 @@
       ],
       "releaseDate": "2026-12-18",
       "releaseLabel": "2026/12/18(金)公開"
+    },
+    {
+      "id": "2063",
+      "title": "ラブ・アクチュアリー ４Kデジタルリマスター",
+      "subTitle": "2日間限定",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2063/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__e5d14b2b48.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ],
+      "releaseDate": "2026-12-24",
+      "releaseLabel": "2026/12/24(木)公開"
     },
     {
       "id": "2726",
@@ -662,6 +675,30 @@
       "releaseLabel": "2027/01/15(金)公開"
     },
     {
+      "id": "2711",
+      "title": "『香港映画黄金期傑作選』プロジェクトA2史上最大の標的 4K",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2711/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
+      "id": "2710",
+      "title": "『香港映画黄金期傑作選』プロジェクトA 4K",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2710/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
       "id": "2697",
       "title": "オン・ファイアー：ライヴ・アット・ザ・ボウル １９８２",
       "subTitle": "",
@@ -829,6 +866,30 @@
       ],
       "releaseDate": "2027-02-05",
       "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2713",
+      "title": "『香港映画黄金期傑作選』男たちの挽歌Ⅱ4K",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2713/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-06",
+      "releaseLabel": "2027/02/06(土)公開"
+    },
+    {
+      "id": "2712",
+      "title": "『香港映画黄金期傑作選』男たちの挽歌 4K",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2712/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-06",
+      "releaseLabel": "2027/02/06(土)公開"
     },
     {
       "id": "2544",
