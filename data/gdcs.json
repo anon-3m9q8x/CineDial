@@ -1,7 +1,65 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-17T09:38:53.718Z",
+  "fetchedAt": "2026-12-17T19:39:59.758Z",
   "now": [
+    {
+      "id": "2684",
+      "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2684/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_top_lgh_bb71a7f334.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2599",
+      "title": "デューン 砂の惑星PART3",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2599/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_DUNE_PART_3_dune3_pos_f_hires_5cc494bf3b.webp",
+      "formats": [
+        "2D",
+        "IMAX",
+        "4DX",
+        "Dolby Vision+Atmos"
+      ]
+    },
+    {
+      "id": "2598",
+      "title": "シークレット・エージェント",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2598/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_11_17_AM_11_d5c9989c80.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ]
+    },
+    {
+      "id": "2510",
+      "title": "人生を変えたコント",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2510/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_10_30_FIX_a87db942f9.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2506",
+      "title": "アベンジャーズ／ドゥームズデイ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2506/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_ADD_PAYOFF_JPN_B1_RGB_fix_3fff79db74.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "SCREENX",
+        "ULTRA4DX",
+        "Dolby Vision+Atmos"
+      ]
+    },
     {
       "id": "2289",
       "title": "【午前十時の映画祭16】マタンゴ",
@@ -84,39 +142,7 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_60f008744d.webp",
       "formats": [
         "2D",
-        "4DX",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "1890",
-      "title": "落下の王国 4Kデジタルリマスター",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/1890/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_K_f254dd9e04.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
-      "id": "2633",
-      "title": "ワンダンス",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2633/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_FIX_b2014dcae0.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
-      "id": "2558",
-      "title": "映画『タコピーの原罪 -ありがとう、また明日-』",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2558/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_tkp_movie_KV_rgb_OL_biling_3f6906c91e.webp",
-      "formats": [
-        "2D",
-        "PG12"
       ]
     },
     {
@@ -147,49 +173,6 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2522/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
       "formats": [
-        "2D",
-        "4DX",
-        "ULTRA4DX",
-        "SCREENX"
-      ]
-    },
-    {
-      "id": "2520",
-      "title": "装甲騎兵ボトムズ 灰色の魔女",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2520/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1023_70b454fa07.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
-      "id": "2517",
-      "title": "ファーザー マザー シスター ブラザー",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2517/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__6930bf0176.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
-      "id": "2631",
-      "title": "ゴジラ-0.0",
-      "subTitle": "※4DX版",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2631/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_261002_G_0_0_PLF_poster_4_DX_2babdbae99.webp",
-      "formats": [
-        "4DX"
-      ]
-    },
-    {
-      "id": "2565",
-      "title": "クリスマス・キャロル／3人のゴーストたち",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2565/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_CC_Japanese_Teaser_pos_199409b7ff.webp",
-      "formats": [
         "2D"
       ]
     },
@@ -216,17 +199,6 @@
       ]
     },
     {
-      "id": "2432",
-      "title": "汝、星のごとく",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2432/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__f27e81ae7d.webp",
-      "formats": [
-        "2D",
-        "PG12"
-      ]
-    },
-    {
       "id": "2382",
       "title": "ママがもうこの世界にいなくても　私の命の日記",
       "subTitle": "",
@@ -248,74 +220,6 @@
     }
   ],
   "upcoming": [
-    {
-      "id": "2684",
-      "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2684/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_top_lgh_bb71a7f334.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-18",
-      "releaseLabel": "2026/12/18(金)公開"
-    },
-    {
-      "id": "2599",
-      "title": "デューン 砂の惑星PART3",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2599/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_DUNE_PART_3_dune3_pos_f_hires_5cc494bf3b.webp",
-      "formats": [
-        "2D",
-        "IMAX",
-        "4DX",
-        "Dolby Vision+Atmos"
-      ],
-      "releaseDate": "2026-12-18",
-      "releaseLabel": "2026/12/18(金)公開"
-    },
-    {
-      "id": "2598",
-      "title": "シークレット・エージェント",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2598/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_11_17_AM_11_d5c9989c80.webp",
-      "formats": [
-        "2D",
-        "PG12"
-      ],
-      "releaseDate": "2026-12-18",
-      "releaseLabel": "2026/12/18(金)公開"
-    },
-    {
-      "id": "2510",
-      "title": "人生を変えたコント",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2510/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_10_30_FIX_a87db942f9.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-18",
-      "releaseLabel": "2026/12/18(金)公開"
-    },
-    {
-      "id": "2506",
-      "title": "アベンジャーズ／ドゥームズデイ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2506/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_ADD_PAYOFF_JPN_B1_RGB_fix_3fff79db74.webp",
-      "formats": [
-        "2D",
-        "4DX",
-        "SCREENX",
-        "ULTRA4DX",
-        "Dolby Vision+Atmos"
-      ],
-      "releaseDate": "2026-12-18",
-      "releaseLabel": "2026/12/18(金)公開"
-    },
     {
       "id": "2063",
       "title": "ラブ・アクチュアリー ４Kデジタルリマスター",
