@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-16T22:35:14.041Z",
+  "fetchedAt": "2026-12-17T09:38:53.718Z",
   "now": [
     {
       "id": "2289",
@@ -19,8 +19,8 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_hathaway2_kaikin_ph_v7_01_1211_small_6731932b70.webp",
       "formats": [
-        "4DX",
-        "Dolby Vision+Atmos"
+        "2D",
+        "4DX"
       ]
     },
     {
@@ -866,30 +866,6 @@
       ],
       "releaseDate": "2027-02-05",
       "releaseLabel": "2027/02/05(金)公開"
-    },
-    {
-      "id": "2713",
-      "title": "『香港映画黄金期傑作選』男たちの挽歌Ⅱ4K",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2713/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-02-06",
-      "releaseLabel": "2027/02/06(土)公開"
-    },
-    {
-      "id": "2712",
-      "title": "『香港映画黄金期傑作選』男たちの挽歌 4K",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2712/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-02-06",
-      "releaseLabel": "2027/02/06(土)公開"
     },
     {
       "id": "2544",
