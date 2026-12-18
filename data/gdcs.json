@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-17T19:39:59.758Z",
+  "fetchedAt": "2026-12-18T09:26:04.026Z",
   "now": [
     {
       "id": "2684",
@@ -120,8 +120,7 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2661/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_VIVANT_65a3537fe8.webp",
       "formats": [
-        "2D",
-        "IMAX"
+        "2D"
       ]
     },
     {
@@ -383,7 +382,7 @@
       "title": "陽だまりの歌が聴こえる",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2618/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1_51f32faaa6.webp",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_new_B2_poster_6c6196b669.webp",
       "formats": [
         "2D"
       ],
@@ -533,7 +532,7 @@
       "title": "ビーキーパー2",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2665/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0115_2_f10d67cb2e.webp",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0115_2_2089b6c72d.webp",
       "formats": [
         "2D",
         "R15+"
@@ -736,18 +735,6 @@
       ],
       "releaseDate": "2027-01-29",
       "releaseLabel": "2027/01/29(金)公開"
-    },
-    {
-      "id": "2293",
-      "title": "【午前十時の映画祭16】ミッション：インポッシブル",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2293/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_23_4bdf5bfaa2.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-02-05",
-      "releaseLabel": "2027/02/05(金)公開"
     },
     {
       "id": "2640",
