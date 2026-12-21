@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-20T19:14:26.987Z",
+  "fetchedAt": "2026-12-21T10:24:04.741Z",
   "now": [
     {
       "id": "2684",
@@ -792,6 +792,16 @@
       "formats": [],
       "releaseDate": "2027-02-19",
       "releaseLabel": "2027/02/19(金)公開"
+    },
+    {
+      "id": "2695",
+      "title": "ベヒモス！人生の組曲",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2695/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [],
+      "releaseDate": "2027-03-05",
+      "releaseLabel": "2027/03/05(金)公開"
     },
     {
       "id": "2650",
