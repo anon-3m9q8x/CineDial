@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-21T22:30:20.754Z",
+  "fetchedAt": "2026-12-22T10:01:55.423Z",
   "now": [
     {
       "id": "2684",
@@ -443,6 +443,18 @@
       "releaseLabel": "2027/01/08(金)公開"
     },
     {
+      "id": "2742",
+      "title": "装甲騎兵 ボトムズ 灰色の魔女",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2742/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_4_DX_1c2c02bac6.webp",
+      "formats": [
+        "4DX"
+      ],
+      "releaseDate": "2027-01-08",
+      "releaseLabel": "2027/01/08(金)公開"
+    },
+    {
       "id": "2696",
       "title": "ライヴ・アット・ウェンブリー・スタジアム １９８６",
       "subTitle": "",
@@ -699,6 +711,18 @@
       "releaseLabel": "2027/01/22(金)公開"
     },
     {
+      "id": "2647",
+      "title": "カイジ 人生リベンジゲーム",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2647/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0129_WEB_03b0415f8c.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-29",
+      "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
       "id": "2627",
       "title": "無用の人",
       "subTitle": "",
@@ -735,6 +759,19 @@
       ],
       "releaseDate": "2027-01-29",
       "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
+      "id": "2705",
+      "title": "2PM Concert “THE RETURN” in Cinemas",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2705/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_2_PM_Concert_THE_RETURN_in_Cinemas_75376cdc78.webp",
+      "formats": [
+        "2D",
+        "ULTRA4DX"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
     },
     {
       "id": "2640",
