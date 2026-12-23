@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-22T20:46:39.446Z",
+  "fetchedAt": "2026-12-23T09:50:00.046Z",
   "now": [
     {
       "id": "2684",
@@ -275,7 +275,10 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2617/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_Ver_6ff013bbca.webp",
       "formats": [
-        "2D"
+        "2D",
+        "SCREENX",
+        "4DX",
+        "ULTRA4DX"
       ],
       "releaseDate": "2026-12-25",
       "releaseLabel": "2026/12/25(金)公開"
@@ -329,6 +332,20 @@
       "releaseLabel": "2026/12/25(金)公開"
     },
     {
+      "id": "2743",
+      "title": "映画ちいかわ 人魚の島のひみつ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2743/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_09fa2f1088.webp",
+      "formats": [
+        "SCREENX",
+        "ULTRA4DX",
+        "Dolby Vision+Atmos"
+      ],
+      "releaseDate": "2027-01-01",
+      "releaseLabel": "2027/01/01(金)公開"
+    },
+    {
       "id": "2727",
       "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 4部",
       "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償 HDリマスター」",
@@ -345,7 +362,7 @@
       "title": "『超かぐや姫！』「ツクヨミ感謝祭」ライブ映像付上映",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2717/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__43baf84170.webp",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_rgb_fix_95a01635c6.webp",
       "formats": [
         "2D"
       ],
@@ -590,6 +607,19 @@
       "releaseLabel": "2027/01/15(金)公開"
     },
     {
+      "id": "2719",
+      "title": "ゴジラ-0.0／C",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2719/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0_0_C_3462c4b3df.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ],
+      "releaseDate": "2027-01-22",
+      "releaseLabel": "2027/01/22(金)公開"
+    },
+    {
       "id": "2711",
       "title": "『香港映画黄金期傑作選』プロジェクトA2史上最大の標的 4K",
       "subTitle": "",
@@ -759,19 +789,6 @@
       ],
       "releaseDate": "2027-01-29",
       "releaseLabel": "2027/01/29(金)公開"
-    },
-    {
-      "id": "2705",
-      "title": "2PM Concert “THE RETURN” in Cinemas",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2705/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_2_PM_Concert_THE_RETURN_in_Cinemas_75376cdc78.webp",
-      "formats": [
-        "2D",
-        "ULTRA4DX"
-      ],
-      "releaseDate": "2027-02-05",
-      "releaseLabel": "2027/02/05(金)公開"
     },
     {
       "id": "2640",
