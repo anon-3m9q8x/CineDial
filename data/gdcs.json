@@ -1,7 +1,18 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-23T09:50:00.046Z",
+  "fetchedAt": "2026-12-23T20:34:11.470Z",
   "now": [
+    {
+      "id": "2063",
+      "title": "ラブ・アクチュアリー ４Kデジタルリマスター",
+      "subTitle": "2日間限定",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2063/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__e5d14b2b48.webp",
+      "formats": [
+        "2D",
+        "PG12"
+      ]
+    },
     {
       "id": "2684",
       "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
@@ -219,19 +230,6 @@
     }
   ],
   "upcoming": [
-    {
-      "id": "2063",
-      "title": "ラブ・アクチュアリー ４Kデジタルリマスター",
-      "subTitle": "2日間限定",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2063/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__e5d14b2b48.webp",
-      "formats": [
-        "2D",
-        "PG12"
-      ],
-      "releaseDate": "2026-12-24",
-      "releaseLabel": "2026/12/24(木)公開"
-    },
     {
       "id": "2726",
       "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 2部",
