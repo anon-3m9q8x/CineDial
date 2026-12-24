@@ -1,7 +1,90 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-24T10:08:28.917Z",
+  "fetchedAt": "2026-12-24T20:33:49.954Z",
   "now": [
+    {
+      "id": "2726",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 2部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣 HDリマスター」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2726/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2642",
+      "title": "映画『文豪ストレイドッグス DEAD APPLE』",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2642/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_DEAD_APPLE_ee764fd023.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2636",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界 HDリマスター」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2636/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2617",
+      "title": "ジュマンジ／オープンワールド",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2617/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_Ver_6ff013bbca.webp",
+      "formats": [
+        "2D",
+        "SCREENX",
+        "4DX",
+        "ULTRA4DX"
+      ]
+    },
+    {
+      "id": "2574",
+      "title": "巨頭ｵ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2574/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_6a5a35ff7f.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2560",
+      "title": "SUKIYAKI 上を向いて歩こう",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2560/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_SUKIYAKI_WEB_4c446ea01c.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2525",
+      "title": "BYE BYE LOVE 探偵はBARにいる",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2525/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_FIX_rgb_BBL_Main_Poster_lowres_f9bc0407e3.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2290",
+      "title": "【午前十時の映画祭16】オペラ座の怪人",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2290/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20_41ec2616f9.webp",
+      "formats": [
+        "2D"
+      ]
+    },
     {
       "id": "2063",
       "title": "ラブ・アクチュアリー ４Kデジタルリマスター",
@@ -69,16 +152,6 @@
         "SCREENX",
         "ULTRA4DX",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2289",
-      "title": "【午前十時の映画祭16】マタンゴ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2289/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_19_0cf0a68b90.webp",
-      "formats": [
-        "2D"
       ]
     },
     {
@@ -156,16 +229,6 @@
       ]
     },
     {
-      "id": "2546",
-      "title": "君の話",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2546/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1127_WEB_kimino_honposter_RGB_eb9ce04bb6.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2521",
       "title": "ハウスメイド",
       "subTitle": "",
@@ -184,17 +247,6 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_3_29187dab0f.webp",
       "formats": [
         "2D"
-      ]
-    },
-    {
-      "id": "2209",
-      "title": "楽園追放 心のレゾナンス",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2209/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_KV_6_image_03e0d2d80f.webp",
-      "formats": [
-        "2D",
-        "Dolby Vision+Atmos"
       ]
     },
     {
@@ -230,105 +282,6 @@
     }
   ],
   "upcoming": [
-    {
-      "id": "2726",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 2部",
-      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣 HDリマスター」",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2726/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2642",
-      "title": "映画『文豪ストレイドッグス DEAD APPLE』",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2642/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_DEAD_APPLE_ee764fd023.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2636",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部",
-      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界 HDリマスター」",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2636/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2617",
-      "title": "ジュマンジ／オープンワールド",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2617/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_Ver_6ff013bbca.webp",
-      "formats": [
-        "2D",
-        "SCREENX",
-        "4DX",
-        "ULTRA4DX"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2574",
-      "title": "巨頭ｵ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2574/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_6a5a35ff7f.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2560",
-      "title": "SUKIYAKI 上を向いて歩こう",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2560/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_SUKIYAKI_WEB_4c446ea01c.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2525",
-      "title": "BYE BYE LOVE 探偵はBARにいる",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2525/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_FIX_rgb_BBL_Main_Poster_lowres_f9bc0407e3.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
-    {
-      "id": "2290",
-      "title": "【午前十時の映画祭16】オペラ座の怪人",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2290/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_20_41ec2616f9.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2026-12-25",
-      "releaseLabel": "2026/12/25(金)公開"
-    },
     {
       "id": "2743",
       "title": "映画ちいかわ 人魚の島のひみつ",
