@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-23T20:34:11.470Z",
+  "fetchedAt": "2026-12-24T10:08:28.917Z",
   "now": [
     {
       "id": "2063",
@@ -789,9 +789,24 @@
       "releaseLabel": "2027/01/29(金)公開"
     },
     {
+      "id": "2705",
+      "title": "2PM Concert “THE RETURN” in Cinemas",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2705/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_2_PM_Concert_THE_RETURN_in_Cinemas_75376cdc78.webp",
+      "formats": [
+        "2D",
+        "4DX",
+        "ULTRA4DX",
+        "SCREENX"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
       "id": "2640",
       "title": "映画『ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章』",
-      "subTitle": "",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2640/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_261007_niji_movie03_KV_poster_B2_ol_33333ffea5.webp",
       "formats": [],
@@ -809,6 +824,30 @@
       ],
       "releaseDate": "2027-02-05",
       "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2620",
+      "title": "存在のすべてを",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2620/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_74fba44eb8.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2648",
+      "title": "リバイアサン",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2648/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0211_ver_b478289e1d.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-11",
+      "releaseLabel": "2027/02/11(木)公開"
     },
     {
       "id": "2544",
