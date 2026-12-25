@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-24T20:33:49.954Z",
+  "fetchedAt": "2026-12-25T10:17:10.173Z",
   "now": [
     {
       "id": "2726",
@@ -40,9 +40,10 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1225_Ver_6ff013bbca.webp",
       "formats": [
         "2D",
+        "4DX 3D",
+        "ULTRA4DX",
         "SCREENX",
-        "4DX",
-        "ULTRA4DX"
+        "Dolby Vision+Atmos"
       ]
     },
     {
@@ -791,6 +792,16 @@
       "releaseLabel": "2027/02/05(金)公開"
     },
     {
+      "id": "2666",
+      "title": "ナルニア：魔術師のおい",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2666/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0211_2fa1899a2d.webp",
+      "formats": [],
+      "releaseDate": "2027-02-11",
+      "releaseLabel": "2027/02/11(木)公開"
+    },
+    {
       "id": "2648",
       "title": "リバイアサン",
       "subTitle": "",
@@ -838,6 +849,41 @@
       "releaseLabel": "2027/02/19(金)公開"
     },
     {
+      "id": "2715",
+      "title": "劇場版ウルトラマンテオ 逆襲のメネシアス",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2715/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [],
+      "releaseDate": "2027-02-23",
+      "releaseLabel": "2027/02/23(火)公開"
+    },
+    {
+      "id": "2729",
+      "title": "ブレイズ・オブ・ガーディアンズ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2729/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "PG12"
+      ],
+      "releaseDate": "2027-02-26",
+      "releaseLabel": "2027/02/26(金)公開"
+    },
+    {
+      "id": "2724",
+      "title": "国境",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2724/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "2D",
+        "PG12"
+      ],
+      "releaseDate": "2027-02-26",
+      "releaseLabel": "2027/02/26(金)公開"
+    },
+    {
       "id": "2695",
       "title": "ベヒモス！人生の組曲",
       "subTitle": "",
@@ -870,6 +916,16 @@
       ],
       "releaseDate": "2027-03-05",
       "releaseLabel": "2027/03/05(金)公開"
+    },
+    {
+      "id": "2708",
+      "title": "アイ・プレイ・ロッキー 伝説のはじまり",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2708/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [],
+      "releaseDate": "2027-03-12",
+      "releaseLabel": "2027/03/12(金)公開"
     },
     {
       "id": "2656",
