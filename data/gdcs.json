@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-25T10:17:10.173Z",
+  "fetchedAt": "2026-12-25T20:29:49.377Z",
   "now": [
     {
       "id": "2726",
@@ -87,17 +87,6 @@
       ]
     },
     {
-      "id": "2063",
-      "title": "ラブ・アクチュアリー ４Kデジタルリマスター",
-      "subTitle": "2日間限定",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2063/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__e5d14b2b48.webp",
-      "formats": [
-        "2D",
-        "PG12"
-      ]
-    },
-    {
       "id": "2684",
       "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
       "subTitle": "",
@@ -153,17 +142,6 @@
         "SCREENX",
         "ULTRA4DX",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2634",
-      "title": "映画『機動戦士ガンダム 閃光のハサウェイ キルケーの魔女』",
-      "subTitle": "期間限定再上映",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2634/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_hathaway2_kaikin_ph_v7_01_1211_small_6731932b70.webp",
-      "formats": [
-        "2D",
-        "4DX"
       ]
     },
     {
