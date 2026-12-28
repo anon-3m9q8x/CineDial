@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-27T19:36:34.389Z",
+  "fetchedAt": "2026-12-28T11:13:10.185Z",
   "now": [
     {
       "id": "2726",
@@ -671,6 +671,18 @@
       "releaseLabel": "2027/01/22(金)公開"
     },
     {
+      "id": "2746",
+      "title": "ラーマーヤナ　伝説誕生",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2746/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0129_ccfca76237.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-01-29",
+      "releaseLabel": "2027/01/29(金)公開"
+    },
+    {
       "id": "2647",
       "title": "カイジ 人生リベンジゲーム",
       "subTitle": "",
@@ -721,6 +733,43 @@
       "releaseLabel": "2027/01/29(金)公開"
     },
     {
+      "id": "2293",
+      "title": "【午前十時の映画祭16】ミッション：インポッシブル",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2293/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_23_4bdf5bfaa2.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2747",
+      "title": "ファイト・オア・フライト",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2747/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2733",
+      "title": "オリシャ戦記　失われた魔法",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2733/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_468c3fc4de.webp",
+      "formats": [
+        "2D",
+        "IMAX"
+      ],
+      "releaseDate": "2027-02-05",
+      "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
       "id": "2705",
       "title": "2PM Concert “THE RETURN” in Cinemas",
       "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
@@ -748,7 +797,7 @@
     {
       "id": "2625",
       "title": "ハッピーリスト",
-      "subTitle": "",
+      "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2625/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0205_hpl_tsr_20260910_FIX_RGB_9b3f0b5557.webp",
       "formats": [
@@ -768,6 +817,30 @@
       ],
       "releaseDate": "2027-02-05",
       "releaseLabel": "2027/02/05(金)公開"
+    },
+    {
+      "id": "2713",
+      "title": "『香港映画黄金期傑作選』男たちの挽歌Ⅱ4K",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2713/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-06",
+      "releaseLabel": "2027/02/06(土)公開"
+    },
+    {
+      "id": "2712",
+      "title": "『香港映画黄金期傑作選』男たちの挽歌 4K",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2712/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_image001_d5cbe16e28.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-06",
+      "releaseLabel": "2027/02/06(土)公開"
     },
     {
       "id": "2666",
@@ -817,6 +890,18 @@
       "releaseLabel": "2027/02/19(金)公開"
     },
     {
+      "id": "2649",
+      "title": "殺人の門",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2649/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0219_0821bc2bf5.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-19",
+      "releaseLabel": "2027/02/19(金)公開"
+    },
+    {
       "id": "2568",
       "title": "劇場版『メダリスト』",
       "subTitle": "",
@@ -835,6 +920,18 @@
       "formats": [],
       "releaseDate": "2027-02-23",
       "releaseLabel": "2027/02/23(火)公開"
+    },
+    {
+      "id": "2731",
+      "title": "ゼンブ・オブ・ワールド",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2731/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__85e365fa91.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-26",
+      "releaseLabel": "2027/02/26(金)公開"
     },
     {
       "id": "2729",
