@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-29T00:09:10.742Z",
+  "fetchedAt": "2026-12-29T10:46:47.046Z",
   "now": [
     {
       "id": "2726",
@@ -749,9 +749,10 @@
       "title": "ファイト・オア・フライト",
       "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2747/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_Poster_6a2f6b6e33.webp",
       "formats": [
-        "2D"
+        "2D",
+        "R15+"
       ],
       "releaseDate": "2027-02-05",
       "releaseLabel": "2027/02/05(金)公開"
@@ -790,7 +791,10 @@
       "subTitle": "※グランドシネマサンシャイン 池袋は2月6日（土）より上映いたします。",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2640/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_261007_niji_movie03_KV_poster_B2_ol_33333ffea5.webp",
-      "formats": [],
+      "formats": [
+        "2D",
+        "4DX"
+      ],
       "releaseDate": "2027-02-05",
       "releaseLabel": "2027/02/05(金)公開"
     },
@@ -848,7 +852,9 @@
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2666/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0211_2fa1899a2d.webp",
-      "formats": [],
+      "formats": [
+        "2D"
+      ],
       "releaseDate": "2027-02-11",
       "releaseLabel": "2027/02/11(木)公開"
     },
@@ -906,8 +912,10 @@
       "title": "劇場版『メダリスト』",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2568/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_260828_medalist_poster_B2_RGB_7e090ebc59.webp",
-      "formats": [],
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0219_c612c6625c.webp",
+      "formats": [
+        "2D"
+      ],
       "releaseDate": "2027-02-19",
       "releaseLabel": "2027/02/19(金)公開"
     },
@@ -916,8 +924,10 @@
       "title": "劇場版ウルトラマンテオ 逆襲のメネシアス",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2715/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
-      "formats": [],
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__23945afe47.webp",
+      "formats": [
+        "2D"
+      ],
       "releaseDate": "2027-02-23",
       "releaseLabel": "2027/02/23(火)公開"
     },
@@ -938,8 +948,9 @@
       "title": "ブレイズ・オブ・ガーディアンズ",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2729/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__d325d62a77.webp",
       "formats": [
+        "2D",
         "PG12"
       ],
       "releaseDate": "2027-02-26",
@@ -950,7 +961,7 @@
       "title": "国境",
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2724/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/small_poster_noimage_c7dd2e0983.jpg",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1208_OL_d23a41a744.webp",
       "formats": [
         "2D",
         "PG12"
