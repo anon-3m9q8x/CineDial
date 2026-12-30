@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-30T10:34:26.554Z",
+  "fetchedAt": "2026-12-30T23:49:15.554Z",
   "now": [
     {
       "id": "2726",
@@ -187,16 +187,6 @@
       ]
     },
     {
-      "id": "2605",
-      "title": "お姉ちゃんの翠くん",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2605/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1204_pos_fix_RGB_light_0728_c0f86ea73e.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
       "id": "2472",
       "title": "ビリーと魔法のはじまり",
       "subTitle": "",
@@ -205,17 +195,6 @@
       "formats": [
         "2D",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2521",
-      "title": "ハウスメイド",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2521/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__27657013ad.webp",
-      "formats": [
-        "2D",
-        "R15+"
       ]
     },
     {
