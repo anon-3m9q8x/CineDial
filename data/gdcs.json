@@ -1,13 +1,101 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-31T10:36:47.128Z",
+  "fetchedAt": "2026-12-31T21:19:01.638Z",
   "now": [
     {
-      "id": "2726",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 2部",
-      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションII それぞれの剣 HDリマスター」",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2726/",
+      "id": "2743",
+      "title": "映画ちいかわ 人魚の島のひみつ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2743/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_09fa2f1088.webp",
+      "formats": [
+        "SCREENX",
+        "ULTRA4DX",
+        "Dolby Vision+Atmos"
+      ]
+    },
+    {
+      "id": "2727",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 4部",
+      "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償 HDリマスター」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2727/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2717",
+      "title": "『超かぐや姫！』「ツクヨミ感謝祭」ライブ映像付上映",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2717/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_rgb_fix_95a01635c6.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2637",
+      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部",
+      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火 HDリマスター」",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2637/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2635",
+      "title": "ジョン・レノン＆オノ・ヨーコ：One to One",
+      "subTitle": "※IMAX®限定先行上映",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2635/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_B1_0101_IMAX_4ca78391cb.webp",
+      "formats": [
+        "IMAX",
+        "PG12"
+      ]
+    },
+    {
+      "id": "2618",
+      "title": "陽だまりの歌が聴こえる",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2618/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_new_B2_poster_6c6196b669.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2601",
+      "title": "グリーンランド ―地球最後の希望―",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2601/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__4ccf595575.webp",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "2580",
+      "title": "コロニー／群体",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2580/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0101_e08caf033a.webp",
+      "formats": [
+        "2D",
+        "IMAX",
+        "4DX",
+        "SCREENX",
+        "ULTRA4DX",
+        "PG12"
+      ]
+    },
+    {
+      "id": "2336",
+      "title": "スパイダーマン：（ブランド・ニュー）ブランド・ニュー・デイ",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2336/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SMBNBND_JPN_poster_8495138391.webp",
       "formats": [
         "2D"
       ]
@@ -18,16 +106,6 @@
       "subTitle": "",
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2642/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_DEAD_APPLE_ee764fd023.webp",
-      "formats": [
-        "2D"
-      ]
-    },
-    {
-      "id": "2636",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 1部",
-      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディション 砕かれた世界 HDリマスター」",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2636/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
       "formats": [
         "2D"
       ]
@@ -108,17 +186,6 @@
       ]
     },
     {
-      "id": "2598",
-      "title": "シークレット・エージェント",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2598/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_11_17_AM_11_d5c9989c80.webp",
-      "formats": [
-        "2D",
-        "PG12"
-      ]
-    },
-    {
       "id": "2510",
       "title": "人生を変えたコント",
       "subTitle": "",
@@ -140,17 +207,6 @@
         "SCREENX",
         "ULTRA4DX",
         "Dolby Vision+Atmos"
-      ]
-    },
-    {
-      "id": "2613",
-      "title": "NORMAL／ノーマル",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2613/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_NORMAL_a3190c0bb7.webp",
-      "formats": [
-        "2D",
-        "R15+"
       ]
     },
     {
@@ -237,122 +293,6 @@
     }
   ],
   "upcoming": [
-    {
-      "id": "2743",
-      "title": "映画ちいかわ 人魚の島のひみつ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2743/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_WEB_09fa2f1088.webp",
-      "formats": [
-        "SCREENX",
-        "ULTRA4DX",
-        "Dolby Vision+Atmos"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2727",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 4部",
-      "subTitle": "「 機動戦士ガンダムSEED DESTINY スペシャルエディション完結編 自由の代償 HDリマスター」",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2727/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2717",
-      "title": "『超かぐや姫！』「ツクヨミ感謝祭」ライブ映像付上映",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2717/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_rgb_fix_95a01635c6.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2637",
-      "title": "機動戦士ガンダムSEED DESTINY スペシャルエディション 3部",
-      "subTitle": "「機動戦士ガンダムSEED DESTINY スペシャルエディションIII 運命の業火 HDリマスター」",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2637/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SEEDDESTINY_SPED_POSTER_2026_layer_63f5c95d04.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2635",
-      "title": "ジョン・レノン＆オノ・ヨーコ：One to One",
-      "subTitle": "※IMAX®限定先行上映",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2635/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_B1_0101_IMAX_4ca78391cb.webp",
-      "formats": [
-        "IMAX",
-        "PG12"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2618",
-      "title": "陽だまりの歌が聴こえる",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2618/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_new_B2_poster_6c6196b669.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2601",
-      "title": "グリーンランド ―地球最後の希望―",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2601/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small__4ccf595575.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2580",
-      "title": "コロニー／群体",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2580/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_0101_e08caf033a.webp",
-      "formats": [
-        "2D",
-        "IMAX",
-        "4DX",
-        "SCREENX",
-        "ULTRA4DX",
-        "PG12"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
-    {
-      "id": "2336",
-      "title": "スパイダーマン：（ブランド・ニュー）ブランド・ニュー・デイ",
-      "subTitle": "",
-      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2336/",
-      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_SMBNBND_JPN_poster_8495138391.webp",
-      "formats": [
-        "2D"
-      ],
-      "releaseDate": "2027-01-01",
-      "releaseLabel": "2027/01/01(金)公開"
-    },
     {
       "id": "2291",
       "title": "【午前十時の映画祭16】レ・ミゼラブル",
@@ -896,6 +836,18 @@
       "releaseLabel": "2027/02/19(金)公開"
     },
     {
+      "id": "2294",
+      "title": "【午前十時の映画祭16】ペーパー・ムーン",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2294/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_24_73550cfdab.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-02-19",
+      "releaseLabel": "2027/02/19(金)公開"
+    },
+    {
       "id": "2715",
       "title": "劇場版ウルトラマンテオ 逆襲のメネシアス",
       "subTitle": "",
@@ -944,6 +896,18 @@
       ],
       "releaseDate": "2027-02-26",
       "releaseLabel": "2027/02/26(金)公開"
+    },
+    {
+      "id": "2295",
+      "title": "【午前十時の映画祭16】ラスト・ショー 【ディレクターズ・カット版】",
+      "subTitle": "",
+      "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2295/",
+      "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_25_f3443bcdb3.webp",
+      "formats": [
+        "2D"
+      ],
+      "releaseDate": "2027-03-05",
+      "releaseLabel": "2027/03/05(金)公開"
     },
     {
       "id": "2695",
