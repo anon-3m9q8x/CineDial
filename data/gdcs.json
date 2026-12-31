@@ -1,6 +1,6 @@
 {
   "source": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/",
-  "fetchedAt": "2026-12-30T23:49:15.554Z",
+  "fetchedAt": "2026-12-31T10:36:47.128Z",
   "now": [
     {
       "id": "2726",
@@ -104,9 +104,7 @@
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1218_DUNE_PART_3_dune3_pos_f_hires_5cc494bf3b.webp",
       "formats": [
         "2D",
-        "IMAX",
-        "4DX",
-        "Dolby Vision+Atmos"
+        "IMAX"
       ]
     },
     {
@@ -172,8 +170,7 @@
       "url": "https://www.cinemasunshine.co.jp/theater/gdcs/movies/2559/",
       "image": "https://portal.cinemasunshine.smart-spoke.com/uploads/webp/small_1211_31d8f3c33e.webp",
       "formats": [
-        "2D",
-        "IMAX"
+        "2D"
       ]
     },
     {
